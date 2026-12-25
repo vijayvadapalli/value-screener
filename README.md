@@ -882,9 +882,15 @@ Font License). Install these only if you use the feature:
 library, which the browser loads once. Each run replaces a list's folder, so companies that left the list disappear:
 
 ```bash
-git add reports/
-git commit -m "Reports 13 Nov 2026" && git push
+tools/commit_run.sh --dry-run   # what would go in, and what is left out
+tools/commit_run.sh --push      # commit the run's files as "Run 25 Dec 2026: prices and reports", then push
 ```
+
+**Keep runs and code apart.** A run changes hundreds of files – the price in every company file and every report –
+so `commit_run.sh` commits only run output: `reports/`, the company files (`data/companies`, `data/<list>/companies`),
+`data/longterm` and `data/etfs`. Code, tests, docs, list files and config are listed as left out; commit them yourself,
+before or after, with a message that says what changed (`git add valuescreen/ tests/ && git commit -m "…"`). It
+refuses to run while anything is already staged, so nothing rides along by accident.
 
 GitHub Pages (Settings → Pages → Deploy from a branch → main, / root) serves them at the links under "Latest reports"
 about a minute after the push. Each push replaces the previous version on the site; older versions stay only in the git
