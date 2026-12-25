@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value Screener – reports</title>
+<meta name="description" content="Value vs price for miners, oil and gas, tech, US large caps and Indian companies – from each company's latest results, no forecasts.">
+<style>
+:root{--bg:#fff;--ink:#14171C;--ink2:#4B5361;--muted:#8B93A1;--line:#E3E6EB;--soft:#F5F6F8;--card:#fff;--blue:#2F64CF}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--ink:#ECEEF2;--ink2:#B4BAC5;--muted:#868D99;--line:#2A2E35;--soft:#1B1E23;--card:#171A1E;--blue:#7DA2F0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:36px 18px 60px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--ink2);max-width:720px;margin:0 0 28px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:30px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);
+text-decoration:none;transition:border-color .15s,background .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--blue);background:var(--soft);outline:none}
+a.card b{display:block;font-size:16px;margin-bottom:3px}
+a.card span{color:var(--ink2);font-size:13.5px}
+.how{margin-top:34px;padding:16px 18px;background:var(--soft);border-radius:10px;color:var(--ink2);font-size:14px}
+.how b{color:var(--ink)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer p{margin:0 0 8px;max-width:820px}
+</style>
+</head>
+<body>
+<main>
+<h1>Value Screener</h1>
+<p class="lede">Is a share cheap or expensive right now? Each company is valued only from its latest results – no
+forecasts, no analyst targets – and that value is compared with today's share price. Miners are also re-priced to
+today's metal prices.</p>
+
+<h2>Full valuations</h2>
+<div class="grid">
+<a class="card" href="core.html"><b>Core</b><span>Miners, royalties and uranium from the Valuation Playbook, valued at today's metal prices</span></a>
+<a class="card" href="tech.html"><b>Big tech, chips &amp; energy</b><span>Apple to ASML, plus a few energy names – value vs price and a growth screen with backtest</span></a>
+<a class="card" href="oil.html"><b>Oil &amp; gas</b><span>Majors, producers, services and royalties, valued from their latest results</span></a>
+<a class="card" href="miners.html"><b>Miners</b><span>Full valuations of the miners promoted from the screen</span></a>
+<a class="card" href="watchlist.html"><b>Metals watchlist</b><span>Gold, silver and uranium names worth watching for a buy level</span></a>
+</div>
+
+<h2>Screens</h2>
+<div class="grid">
+<a class="card" href="us-screen.html"><b>S&amp;P 500 + Nasdaq-100</b><span>About 520 US large caps from their own SEC filings, plus a growth screen and backtest</span></a>
+<a class="card" href="miners-screen.html"><b>Miners screen</b><span>About 270 miners from seven mining ETFs – a quick first pass</span></a>
+</div>
+
+<h2>India</h2>
+<div class="grid">
+<a class="card" href="nifty50.html"><b>Nifty 50</b><span>Growth screen, value vs price and growth priced in</span></a>
+<a class="card" href="midcap150.html"><b>Nifty Midcap 150</b><span>Growth screen of the midcaps, with company pages</span></a>
+</div>
+
+<h2>Model portfolios</h2>
+<div class="grid">
+<a class="card" href="model-portfolio.html"><b>Balanced</b><span>US quality value, miners, energy, uranium and a defensive sleeve – at most 15 names</span></a>
+<a class="card" href="model-resources.html"><b>Resources, value first</b><span>Miners and royalties first, then energy and uranium – scored mostly on value</span></a>
+</div>
+
+<div class="how"><b>Reading a report:</b> green means the price is below our buy level, blue is watch / hold, red is
+expensive or has no valid value. Figures from the previous run are shown in (brackets), and a flag marks any company whose data is out of
+date. Prices update after each market closes.</div>
+
+<footer>
+<p><b>Disclaimer.</b> For education and research only – not investment advice, a recommendation, or an offer to buy
+or sell any security. Figures come from company filings and public data providers and may be wrong, late or
+incomplete; values come from a mechanical model and are not forecasts. Past results, backtests included, do not
+predict future returns. Do your own research, and talk to a licensed adviser before you invest. The author may hold
+positions in companies shown.</p>
+<p>© 2026 Vijay Vadapalli. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

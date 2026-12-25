@@ -893,6 +893,10 @@ is ~10 MB), so commit when something has changed rather than after every run. Th
 so the published reports – including the core list – can be seen by anyone. (Do not move the HTML reports to Git
 LFS: GitHub Pages cannot serve LFS files.)
 
+**Cloudflare:** `wrangler.jsonc` serves `reports/` as static assets (`npx wrangler deploy`), with `reports/index.html`
+as the home page linking every report – add a card there when a new list gets a report. Wrangler uploads from disk,
+not from git, so `reports/.assetsignore` keeps the private `portfolio.html` off the site.
+
 ## Code map
 
 The full picture, with diagrams and status: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
