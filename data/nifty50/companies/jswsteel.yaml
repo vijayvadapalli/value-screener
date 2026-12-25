@@ -13,9 +13,9 @@ balance:
   cash: 496390.0
   debt: 1190790.0
 price:
-  value: 1311.9
+  value: 1307.2
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance JSWSTEEL.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/JSWSTEEL/consolidated/'

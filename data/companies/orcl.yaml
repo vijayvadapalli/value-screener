@@ -15,9 +15,9 @@ balance:
   cash: 37080
   debt: 125340
 price:
-  value: 114.35
+  value: 120.04
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance ORCL
 sources:
 - Oracle FQ1-2027 release

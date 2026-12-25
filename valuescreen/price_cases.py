@@ -36,7 +36,7 @@ def metals_for(c: dict, r: dict, cfg: dict) -> list[str]:
     if r["model"] == "developer":
         metal = c["npv_curve"]["metal"]
     elif r["model"] == "physical":
-        metal = c["holdings"]["metal"]
+        metal = r.get("primary_metal")      # the metal worth most; a gold and silver trust's other metal stays at spot
     else:
         return []
     return [metal] if metal in known else []

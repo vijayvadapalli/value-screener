@@ -21,9 +21,9 @@ holdings:
   units: 1.256
 debt: 0
 price:
-  value: 5.83
+  value: 5.95
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance UEC
 comment: Speculative – most of the price pays for projects.
 sources:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 5067.0
+  value: 5321.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance ALKEM.NS
 shares_m: 119.659
 v2:

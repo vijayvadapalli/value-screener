@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1723.6
+  value: 1700.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance TATACOMM.NS
 shares_m: 285.162
 v2:

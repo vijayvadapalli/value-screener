@@ -27,9 +27,9 @@ metals:
   aisc: 2293
 tax_rate: 0.4366
 price:
-  value: 8.74
+  value: 9.67
   currency: CAD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance DSV.TO
 projects:
 - name: Cordero silver project (after-tax study NPV)

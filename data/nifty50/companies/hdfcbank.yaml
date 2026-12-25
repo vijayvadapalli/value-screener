@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 817.8
+  value: 865.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance HDFCBANK.NS
 shares_m: 15451.386
 v2:

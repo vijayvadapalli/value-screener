@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 176.97
+  value: 206.7
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance SWIGGY.NS
 shares_m: 2751.571
 v2:

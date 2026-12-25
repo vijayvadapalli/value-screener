@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 35.86
+  value: 31.3
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance SUZLON.NS
 shares_m: 13647.326
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 3800.6001
+  value: 3568.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance KEI.NS
 shares_m: 95.634
 v2:

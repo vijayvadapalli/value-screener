@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 483.1
+  value: 476.3
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance HEXT.NS
 shares_m: 611.583
 v2:

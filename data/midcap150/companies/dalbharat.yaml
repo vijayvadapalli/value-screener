@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1564.4
+  value: 1309.7
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance DALBHARAT.NS
 shares_m: 188.277
 v2:

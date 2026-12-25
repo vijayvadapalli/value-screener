@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 158.16
+  value: 146.97
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance HUDCO.NS
 shares_m: 2006.442
 v2:

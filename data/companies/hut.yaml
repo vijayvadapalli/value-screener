@@ -11,9 +11,9 @@ period:
   reported: '2026-11-04'
 shares_m: 120.037556
 price:
-  value: 54.135
+  value: 58.9
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance HUT
 balance:
   cash: 156.865

@@ -15,9 +15,9 @@ balance:
   cash: 15776
   debt: 7079
 price:
-  value: 458.76
+  value: 481.1
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance AMD
 sources:
 - AMD Q3-2026 release

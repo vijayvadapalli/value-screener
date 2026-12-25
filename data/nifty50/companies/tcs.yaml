@@ -13,9 +13,9 @@ balance:
   cash: 413730.0
   debt: 112830.0
 price:
-  value: 2460.0
+  value: 2500.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance TCS.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/TCS/consolidated/'

@@ -356,7 +356,7 @@ def chart_block(t: str, p: dict | None) -> str:
            '<i style="border-color:var(--red)"></i>resistance (auto)</span><span><i style="border-color:#4299E1"></i><i style="border-color:#B794F4">'
            '</i>trend lines (auto) · E results · D dividend · S split')
     return f"""<div class="pc" id="pc-{e(t)}" data-pc="pcd-{e(t)}">
-<div class="pc-bar"><button data-iv="D">D</button><button data-iv="W">W</button><button data-iv="M">M</button><span class="sep"></span>
+<div class="pc-bar"><button data-iv="H" style="display:none" title="One candle an hour – shown when the page brings hourly prices (portfolio-manager's holdings)">H</button><button data-iv="D">D</button><button data-iv="W">W</button><button data-iv="M">M</button><span class="sep"></span>
 {''.join(f'<button data-rg="{x}">{x}</button>' for x in ('6M', '1Y', '3Y', '5Y', '10Y') + (('Max',) if p.get('mode') == 'research' or p.get('max_range') else ()))}<span class="sep"></span>
 <button data-ma title="20-, 50- and 200-day averages and the automatic trend lines">Averages &amp; trends</button>
 <button data-pat title="Chart patterns drawn in the report (shown on the monthly view)">Patterns</button>

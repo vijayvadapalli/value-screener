@@ -15,9 +15,9 @@ balance:
   cash: 114200
   debt: 180300
 price:
-  value: 257.27
+  value: 274.21
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance AMZN
 sources:
 - Amazon Q3-2026 release; 10-Q analysis (sec-api)

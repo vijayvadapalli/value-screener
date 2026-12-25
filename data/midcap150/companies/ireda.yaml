@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 132.2
+  value: 116.74
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance IREDA.NS
 shares_m: 2809.483
 v2:

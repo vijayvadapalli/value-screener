@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2370.7
+  value: 2881.3
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance LAURUSLABS.NS
 shares_m: 541.207
 v2:

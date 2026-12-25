@@ -20,9 +20,9 @@ metals:
   realised: 4262
 tax_rate: 0.202
 price:
-  value: 234.725
+  value: 260.06
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance RGLD
 sources:
 - Royal Gold Q3-2026 earnings release, 4 Nov 2026

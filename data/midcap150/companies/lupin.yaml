@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1975.6
+  value: 2153.3
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance LUPIN.NS
 shares_m: 457.294
 v2:

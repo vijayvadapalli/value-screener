@@ -89,7 +89,7 @@ class NavKind(Kind):
 
     def heat_grid(self, r, c, cfg):
         shares = [0.5, 0.7, 0.8, 1.0, 1.2]
-        metal = (c.get("npv_curve") or c["holdings"])["metal"]
+        metal = c["npv_curve"]["metal"] if c.get("npv_curve") else r["primary_metal"]   # physical: the metal worth most
         return ("Value if the market pays a share of NAV, by metal price", [f"{k:.1f}× NAV" for k in shares],
                 [f"{metal} {cfg['spot'][metal] * (1 + s):,.0f}" for s in cfg["metal_scenarios"]],
                 [[k * nav for nav, _ in r["scenarios"]] for k in shares])
@@ -136,15 +136,28 @@ class PhysicalKind(NavKind):
     zone_keys = ("physical_buy_pnav", "physical_sell_pnav")
 
     def check(self, c):
-        return None if "holdings" in c else "physical model needs holdings"
+        if "holdings" not in c:
+            return "physical model needs holdings"
+        hs = c["holdings"] if isinstance(c["holdings"], list) else [c["holdings"]]
+        if not hs or any(not isinstance(h, dict) or "metal" not in h or "units" not in h for h in hs):
+            return "each physical holding needs metal and units"
+        if len(hs) > 1 and "nav_ref" in c and not isinstance(c["nav_ref"].get("spot"), dict):
+            return "nav_ref.spot must give a price for each metal ({metal: price}) when holdings has several"
+        return None
 
     def steps(self, r, c):
-        return ["<b>The company holds the metal</b>: NAV = holdings × today's spot + other net assets, per share.",
+        mix = r.get("metal_mix") or {}
+        held = (" (" + ", ".join(f"{m} {w:.0%}" for m, w in sorted(mix.items(), key=lambda kv: -kv[1])) + " of the metal)"
+                if len(mix) > 1 else "")
+        return [f"<b>The company holds the metal</b>{held}: NAV = holdings × today's spot + other net assets, per share.",
                 "<b>Rule</b>: BUY ≤ 0.85× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.1×, SELL above."]
 
     def curve(self, ax, r, c, cfg):
-        h = c["holdings"]
-        spot = cfg["spot"][h["metal"]]
-        metal_share = h["units"] * spot / (h["units"] * spot + c.get("other_net_assets", 0.0))
+        from ..models import physical_holdings  # noqa: PLC0415
+        hs = physical_holdings(c)
+        metal = r["primary_metal"]
+        spot = cfg["spot"][metal]
+        total = sum(h["units"] * cfg["spot"][h["metal"]] for h in hs) + c.get("other_net_assets", 0.0)
+        share = sum(h["units"] * spot for h in hs if h["metal"] == metal) / total   # the other metals held at spot
         xs = np.linspace(spot * 0.6, spot * 1.6, 50)
-        return nav_curve(ax, r, xs, [r["nav"] * (1 + (x / spot - 1) * metal_share) for x in xs], h["metal"], spot)
+        return nav_curve(ax, r, xs, [r["nav"] * (1 + (x / spot - 1) * share) for x in xs], metal, spot)

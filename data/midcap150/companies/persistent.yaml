@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 6282.5
+  value: 6230.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance PERSISTENT.NS
 shares_m: 165.917
 v2:

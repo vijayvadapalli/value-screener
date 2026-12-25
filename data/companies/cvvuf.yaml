@@ -16,9 +16,9 @@ liquid_assets:
   amount: 25.08
 debt: 0.55
 price:
-  value: 0.14
+  value: 0.17
   currency: USD
-  date: '2026-11-20'
+  date: '2026-12-23'
   source: yfinance CVVUF
 comment: Explorer / project generator – no resource study, no earnings. The price pays for exploration upside.
 sources:

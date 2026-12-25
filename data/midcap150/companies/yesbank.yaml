@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 17.73
+  value: 18.47
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance YESBANK.NS
 shares_m: 31335.556
 v2:

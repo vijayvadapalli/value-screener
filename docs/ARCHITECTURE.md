@@ -155,6 +155,7 @@ flowchart LR
 | `research.py` | build the private research report (`output/private/research.html`) |
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
+| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete old dated report copies (newest 15 of each kept). Run by launchd: daily (core, watchlist) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00 |
 
 ## 4. Banks and other lenders
 

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 67.4
+  value: 65.44
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance NMDC.NS
 shares_m: 8781.858
 v2:

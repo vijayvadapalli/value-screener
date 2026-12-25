@@ -94,6 +94,7 @@ class ProducerFields(TypedDict, total=False):
 
 
 class NavFields(TypedDict, total=False):
+    metal_mix: dict                # physical holders: each metal's share of the metal held, at spot
     nav: float
     pnav: float                    # price ÷ NAV
     nav_extrapolated: bool

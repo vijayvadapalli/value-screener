@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 958.15
+  value: 933.05
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance JYOTIRES.NS
 shares_m: 12.018
 v2:

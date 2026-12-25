@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 502.55
+  value: 484.75
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance JSWENERGY.NS
 shares_m: 1839.922
 v2:

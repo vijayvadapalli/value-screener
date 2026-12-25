@@ -2,8 +2,12 @@
 
     export SEC_USER_AGENT="Your Name your.email@example.com"   # once, in ~/.zshrc – the SEC requires a contact
     python tools/screen_us.py              # first run: ~1–1.5 GB SEC download + 6 years of prices (10–20 minutes)
-    python tools/screen_us.py              # later runs: SEC file refreshed weekly, prices daily (a minute or two)
+    python tools/screen_us.py              # later runs: SEC figures refreshed weekly, prices daily (a minute or two)
     python tools/screen_us.py --refresh    # download the SEC file again now
+
+The SEC file is only an input: once our companies' figures are in the database it is deleted (it is ~1.4 GB). The
+database records when the figures were downloaded, and the file is fetched again after a week, with --refresh, or
+when new SEC fields are wanted.
 
 Writes output/us/US_Screen_<date>.html and copies it to reports/us-screen.html. The database is output/us/us_facts.sqlite
 (rebuildable, not committed). Method: valuescreen/us_screen.py; figures: valuescreen/us_fundamentals.py.
@@ -31,21 +35,38 @@ BULK = OUT / "companyfacts.zip"
 CHUNK = 100   # tickers per Yahoo price download
 
 
-def load_facts(con, entries, refreshed: bool):
-    """Copies our companies' figures from the SEC bulk file into the database when the file is newer than the last load."""
-    tags = wanted_tags()
-    stamp = str(int(BULK.stat().st_mtime))
-    tag_set = str(sum(len(t) for ns in tags.values() for t in ns))   # changes when tags are added, e.g. lenders' loan figures
-    if not refreshed and factsdb.get_meta(con, "facts_from") == stamp and factsdb.get_meta(con, "facts_tags") == tag_set:
+def _tag_set(tags) -> str:
+    return str(sum(len(t) for ns in tags.values() for t in ns))   # changes when tags are added, e.g. lenders' loan figures
+
+
+def facts_due(con, refresh: bool, now: float | None = None) -> bool:
+    """True when the SEC figures in the database should be downloaded again: asked to, new tags wanted, never loaded,
+    or the last download is more than a week old. Older databases recorded the file's date as facts_from."""
+    if refresh or factsdb.get_meta(con, "facts_tags") != _tag_set(wanted_tags()):
+        return True
+    got = factsdb.get_meta(con, "facts_downloaded") or factsdb.get_meta(con, "facts_from")
+    try:
+        return (now or time.time()) - float(got) > sec.MAX_AGE_DAYS * 86400
+    except (TypeError, ValueError):
+        return True
+
+
+def load_facts(con, entries, refresh: bool):
+    """Copies our companies' figures from the SEC bulk file into the database when they are due, then deletes the file.
+    A file left by an interrupted run that is still under a week old is used instead of downloading again."""
+    if not facts_due(con, refresh):
         return 0
+    sec.download_bulk(BULK, refresh)
+    tags = wanted_tags()
     ciks = [e["cik"] for e in entries if not e["foreign"]]
     n = 0
     for cik, facts in sec.iter_companyfacts(BULK, ciks):
         factsdb.save_facts(con, cik, facts, tags)
         n += 1
-    factsdb.set_meta(con, "facts_from", stamp)
-    factsdb.set_meta(con, "facts_tags", tag_set)
+    factsdb.set_meta(con, "facts_downloaded", str(int(BULK.stat().st_mtime)))
+    factsdb.set_meta(con, "facts_tags", _tag_set(tags))
     con.commit()
+    BULK.unlink()
     return n
 
 
@@ -127,8 +148,7 @@ def main():
     entries = us_universe.universe(sec.company_tickers(OUT / "company_tickers.json"))
     factsdb.save_companies(con, entries)
     print(f"{len(entries)} companies in the S&P 500 and Nasdaq-100")
-    refreshed = sec.download_bulk(BULK, args.refresh)
-    loaded = load_facts(con, entries, refreshed)
+    loaded = load_facts(con, entries, args.refresh)
     print(f"SEC figures: {'loaded for ' + str(loaded) + ' companies' if loaded else 'up to date'}")
     load_prices(con, entries)
     load_splits(con, entries)

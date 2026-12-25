@@ -13,9 +13,9 @@ balance:
   cash: 501982.0
   debt: 1954117.0
 price:
-  value: 2128.5
+  value: 1990.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance BHARTIARTL.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/BHARTIARTL/consolidated/'

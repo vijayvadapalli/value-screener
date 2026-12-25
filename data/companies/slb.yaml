@@ -16,9 +16,9 @@ shares_m: 1497
 balance:
   net_cash: -9249
 price:
-  value: 46.795
+  value: 47.03
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance SLB
 sources:
 - SLB Q3-2026 results, 23 Oct 2026

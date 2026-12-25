@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 353.55
+  value: 325.25
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance JSWINFRA.NS
 shares_m: 2331.696
 v2:

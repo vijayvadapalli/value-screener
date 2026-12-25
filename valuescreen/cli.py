@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 from . import growth_data, growth_screen, history, html_report, loader, longterm, markets, price_chart, pricedb, prices, report
-from . import buy_zone, price_cases, research, resource_screen, technicals
+from . import buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
 from .wording import list_title
 from .engine import etf_lookthrough, ranked, run
@@ -50,7 +50,12 @@ def _parser():
                                  "nothing is copied to reports/")
     r.add_argument("--config", help="path to config.yaml")
     r.add_argument("--no-profit", action="store_true", help="skip the profit-vs-price figures (no Yahoo / Screener.in calls)")
+    r.add_argument("--pages", metavar="NAME", help="multi-page report: a summary page plus <out>/NAME/<ticker>.html per company "
+                                                   "and <out>/assets/ (as a list with `layout: pages`); used by portfolio-manager")
     sub.add_parser("validate", help="check every company file")
+    e = sub.add_parser("etf-holdings", help="an ETF's holdings from the fund company's daily file, as JSON on stdout "
+                                            "(used by portfolio-manager's market maps)")
+    e.add_argument("etfs", nargs="+", help=f"any of {', '.join(etf_holdings.FUNDS)}")
     b = sub.add_parser("backtest", help="how the growth screen's rules did: picks on a past date, returns since")
     b.add_argument("--list", required=True, help="a list with the growth screen (midcap150, nifty50, tech) or us (the S&P 500 + Nasdaq-100 screen)")
     b.add_argument("--years", type=int, default=5, help="the earliest start, in years before today (default 5; then every year to 2)")
@@ -242,10 +247,30 @@ def _print_summary(cfg, vals, grow, lookthroughs, log, files):
     print("\nReports: " + " · ".join(str(f) for f in files))
 
 
+def _etf_holdings_json(etfs):
+    """{ETF: [{ticker, exchange, name, weight, yahoo}]} on stdout; a fund that cannot be read is left out, with the
+    reason on stderr."""
+    import json  # noqa: PLC0415
+    out = {}
+    for etf in etfs:
+        try:
+            rows = etf_holdings.holdings(etf)
+        except Exception as e:  # noqa: BLE001 - one fund's site failing must not lose the others
+            print(f"{etf}: {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        out[etf.upper()] = [{"ticker": r["ticker"], "exchange": r["exchange"], "name": r.get("name", ""),
+                             "weight": r.get("weight"), "yahoo": etf_holdings.yahoo_symbol(r["ticker"], r["exchange"])}
+                            for r in rows if r["ticker"] not in etf_holdings.CASH_CODES]
+    print(json.dumps(out))
+    return 0 if out else 1
+
+
 def main(argv=None):
     a = _parser().parse_args(argv)
     if a.cmd == "validate":
         return _validate()
+    if a.cmd == "etf-holdings":
+        return _etf_holdings_json(a.etfs)
     if a.cmd == "backtest":
         from . import backtest  # noqa: PLC0415
         cfg = loader.with_screen_rules(loader.load_config(), a.list if a.list != "us" else None)
@@ -340,7 +365,7 @@ def main(argv=None):
                                           backtest=_backtest(a.list, companies, cfg, settings, log),
                                           index_name={"nifty50": "Nifty 50", "midcap150": "Nifty Midcap 150", "tech": "Nasdaq-100"}.get(a.list or "", "Index"),
                                           chart_dpi=settings.get("chart_dpi"),
-                                          pages=name if settings.get("layout") == "pages" else None,
+                                          pages=a.pages or (name if settings.get("layout") == "pages" else None),
                                           buy_zone=bz_rows, decisions=decisions)
         files.append(html_report.build(results, companies, cfg, profit_rows, out / html_report.file_name(name, cfg["as_of"]), title,
                                        extras))

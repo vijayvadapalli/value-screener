@@ -15,9 +15,9 @@ balance:
   cash: 73480
   debt: 5180
 price:
-  value: 712.272
+  value: 760.19
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance MU
 sources:
 - Micron FQ4-2026 release

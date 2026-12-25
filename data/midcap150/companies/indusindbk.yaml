@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 963.0
+  value: 993.35
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance INDUSINDBK.NS
 shares_m: 774.863
 v2:

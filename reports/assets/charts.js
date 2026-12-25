@@ -121,7 +121,8 @@ function pcInit(box) {
   let rows = [], iv = 'D', range = '1Y';
   const show = r => { if (!r) return; const i = rows.findIndex(x => x[0] === r[0]), prev = i > 0 ? rows[i - 1][4] : r[1];
     const ch = (r[4] / prev - 1) * 100;
-    legend.innerHTML = `<b>${r[0]}</b> O <b>${fmt(r[1])}</b> H <b>${fmt(r[2])}</b> L <b>${fmt(r[3])}</b> C <b>${fmt(r[4])}</b> ` +
+    const when = typeof r[0] === 'number' ? new Date(r[0] * 1000).toISOString().slice(0, 16).replace('T', ' ') : r[0];
+    legend.innerHTML = `<b>${when}</b> O <b>${fmt(r[1])}</b> H <b>${fmt(r[2])}</b> L <b>${fmt(r[3])}</b> C <b>${fmt(r[4])}</b> ` +
       `<span class="${ch >= 0 ? 'pos' : 'neg'}">${ch >= 0 ? '+' : ''}${ch.toFixed(2)}%</span> Vol <b>${vfmt(r[5])}</b>`; };
   main.subscribeCrosshairMove(p => { const b = p.time ? rows.find(x => x[0] === p.time) : null; show(b || rows[rows.length - 1]); });
   const snap = date => { const i = rows.findIndex(x => x[0] >= date); return i < 0 ? -1 : i; };
@@ -142,22 +143,28 @@ function pcInit(box) {
       s.setData([{time: rows[i0][0], value: at(rows[i0][0])}, {time: rows[i1][0], value: at(rows[i1][0])}]); });
     const seen = new Set(), marks = [];
     d.markers.forEach(m => { const i = snap(m.date); if (i < 0) return; const key = rows[i][0] + m.kind; if (seen.has(key)) return; seen.add(key);
-      marks.push({time: rows[i][0], position: m.kind === 'E' ? 'aboveBar' : 'belowBar', shape: m.kind === 'E' ? 'square' : 'circle',
-                  color: m.kind === 'E' ? col.blue : m.kind === 'S' ? col.red : col.muted, text: m.kind}); });
+      marks.push({time: rows[i][0], position: m.position || (m.kind === 'E' ? 'aboveBar' : 'belowBar'),   // a marker may bring its own
+                  shape: m.shape || (m.kind === 'E' ? 'square' : 'circle'),                              // position, shape, colour and label
+                  color: m.color || (m.kind === 'E' ? col.blue : m.kind === 'S' ? col.red : col.muted),  // (portfolio-manager's trades)
+                  text: m.label || m.kind}); });
     candle.setMarkers(marks.sort((a, b) => a.time < b.time ? -1 : 1));
     box.querySelectorAll('[data-iv]').forEach(b => b.classList.toggle('on', b.dataset.iv === iv));
     candle.priceScale().applyOptions({mode: iv === 'M' ? 1 : 0});   // monthly = log scale, like long-term charts
+    main.applyOptions({timeScale: {timeVisible: iv === 'H', secondsVisible: false}});   // hourly: times on the axis
     if (showWatched) drawWatched();
     drawPatterns();
     show(rows[rows.length - 1]);
   }
   function setRange(next) {
+    if (iv === 'H') { main.timeScale().fitContent(); box.querySelectorAll('[data-rg]').forEach(b => b.classList.remove('on')); return; }
     range = next; const end = rows[rows.length - 1][0], from = new Date(Date.parse(end) - PC_RANGE[range] * 365.25 * 864e5).toISOString().slice(0, 10);
     if (from <= rows[0][0]) main.timeScale().fitContent(); else main.timeScale().setVisibleRange({from, to: end});
     box.querySelectorAll('[data-rg]').forEach(b => b.classList.toggle('on', b.dataset.rg === range));
   }
   box.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => { setIv(b.dataset.iv); setRange(range); });
   box.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { if (PC_AUTO_IV[b.dataset.rg] !== iv) setIv(PC_AUTO_IV[b.dataset.rg]); setRange(b.dataset.rg); });
+  const hb = box.querySelector('[data-iv=H]');   // hourly bars, when the page brings them (d.H: [seconds, o, h, l, c, v])
+  if (hb && d.H && d.H.length > 1) hb.style.display = '';
   const vb = box.querySelector('[data-vol]');
   if (vb) { if ([...d.D, ...d.M].some(r => r[5] > 0)) vb.onclick = toggleVol; else vb.style.display = 'none'; }   // ratios: no volume
   const mab = btn('data-ma'); if (mab) mab.onclick = () => setOverlays(!mab.classList.contains('on'));

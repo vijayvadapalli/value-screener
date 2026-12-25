@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1416.5
+  value: 1349.6
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance DEEPAKFERT.NS
 shares_m: 126.341
 v2:

@@ -25,9 +25,9 @@ multiples:
 - 13
 cyclical: true
 price:
-  value: 207.442
+  value: 209.73
   currency: USD
-  date: '2026-11-23'
+  date: '2026-12-24'
   source: yfinance CVX
 sources:
 - Chevron Q3-2026 earnings, 30 Oct 2026; Q3-2025 for normal-oil basis

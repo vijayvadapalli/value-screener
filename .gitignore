@@ -9,3 +9,7 @@ __pycache__/
 # Private research and holdings – never committed (docs/ARCHITECTURE.md, 'Public and private')
 data/private/
 
+
+# Company files for stocks held or traded in portfolio-manager, never committed (they show what was traded)
+data/portfolio/
+reports/portfolio.html

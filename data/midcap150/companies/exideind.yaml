@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 401.85
+  value: 404.15
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance EXIDEIND.NS
 shares_m: 848.607
 v2:

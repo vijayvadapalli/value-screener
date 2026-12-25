@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1722.0
+  value: 1893.5
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance BHARATFORG.NS
 shares_m: 487.837
 v2:

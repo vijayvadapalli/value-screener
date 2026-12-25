@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1687.0
+  value: 1677.4
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance PRESTIGE.NS
 shares_m: 431.696
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 82.3
+  value: 79.12
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance NTPCGREEN.NS
 shares_m: 8429.405
 v2:

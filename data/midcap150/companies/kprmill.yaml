@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1206.9
+  value: 1247.6
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance KPRMILL.NS
 shares_m: 341.817
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2025-12-31'
   per_year: 4
 price:
-  value: 751.0
+  value: 812.4
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance FACT.NS
 shares_m: 645.277
 v2:

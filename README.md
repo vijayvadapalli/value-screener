@@ -113,10 +113,25 @@ prices, price history, every report with live metal prices, the screens, the mod
 report and the tests, then a short brief (signal changes, results due, names near our buy levels, research rules near
 or triggered) in `output/private/weekly-brief.md`. In Claude Code, `/weekly` (`.claude/skills/weekly/SKILL.md`) also
 reads new results into the company files, checks the news and captures the weekly research report before running it.
-The individual steps, if you want to run them one by one:
+Just the four main lists – prices, price history, then the core, watchlist, oil and tech reports – is
+`tools/update.sh` (or `tools/update.sh core tech` for only those). The individual steps, if you want to run them one by one:
 
 Share prices update after each market closes – for US listings that is about 9 pm UK time; before that you get the
 previous day's close.
+
+**On a schedule (macOS launchd, local to this Mac):** `~/Library/LaunchAgents/com.valuescreener.daily.plist` runs
+`tools/update.sh core watchlist` Monday–Friday at 22:30, and `com.valuescreener.weekly.plist` runs `tools/weekly.py`
+on Saturdays at 08:00. Both then run `tools/prune_reports.py`, and log to `output/logs/`. A run missed while the Mac
+slept runs when it wakes; each job runs under `caffeinate -i` so the Mac does not idle-sleep halfway through (closing
+the lid still sleeps it). launchd does not read `~/.zshrc`: the US screen's `SEC_USER_AGENT` goes in each plist's
+`EnvironmentVariables`. Run one now with `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`; stop one with
+`launchctl bootout gui/$(id -u)/com.valuescreener.daily`. The scheduled weekly run is the script only – reading
+results, the news check and the research capture still need `/weekly`.
+
+**Old reports:** every run leaves a dated copy in `output/` (`Core_Value_vs_Price_23Dec2026.html` …).
+`python tools/prune_reports.py` keeps the newest 15 of each (`--keep 10`, `--dry-run` to see the list). It touches only
+those dated HTML copies – never the databases, price history, caches, backups or `output/private/`. Nothing reads the
+old copies: the changes since the last run come from `runs.json` and `signals_log.csv`.
 
 ```bash
 source .venv/bin/activate
@@ -453,8 +468,9 @@ open reports/us-screen.html
 ```
 
 - **Universe:** the S&P 500 and Nasdaq-100 constituents from their Wikipedia lists (~520 companies, sectors included).
-- **Figures:** each company's own SEC filings, from the SEC's bulk "company facts" file (~1–1.5 GB, downloaded once a
-  week; `--refresh` forces it). Quarters are worked out from year-to-date figures, Q4 = the year − nine months. Foreign
+- **Figures:** each company's own SEC filings, from the SEC's bulk "company facts" file (~1.4 GB, downloaded at most
+  once a week – the database records when – and deleted once our companies' figures are in the database; `--refresh`
+  forces it). Quarters are worked out from year-to-date figures, Q4 = the year − nine months. Foreign
   filers (ASML, Arm, PDD and a few others file 20-F reports) use Yahoo's figures instead, flagged in the report.
 - **Database:** `output/us/us_facts.sqlite` (not committed, rebuildable) holds every stored figure with the date it was
   filed (restatements kept beside the originals), six years of daily prices and splits, and each run's verdicts – the

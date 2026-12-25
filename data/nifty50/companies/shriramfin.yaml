@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 995.9
+  value: 874.3
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance SHRIRAMFIN.NS
 shares_m: 2350.34
 v2:

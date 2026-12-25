@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 4034.8
+  value: 3923.3999
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance CRISIL.NS
 shares_m: 73.194
 v2:

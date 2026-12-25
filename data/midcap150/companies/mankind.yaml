@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2615.1001
+  value: 2840.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance MANKIND.NS
 shares_m: 410.803
 v2:

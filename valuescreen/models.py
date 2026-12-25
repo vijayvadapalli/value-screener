@@ -191,25 +191,44 @@ def value_developer(c, cfg, spot):
     return r
 
 
-def value_physical(c, cfg, spot):
+def physical_holdings(c) -> list:
+    """A physical holder's metal: `holdings` is one {metal, units} (Yellow Cake, SPUT) or a list of them (a trust that
+    holds gold and silver, such as CEF). Units in Moz / Mlb, as elsewhere."""
     h = c["holdings"]
+    return list(h) if isinstance(h, list) else [h]
+
+
+def _ref_spots(c, hs) -> dict:
+    """The spot prices behind nav_ref: one number for a single metal, {metal: price} for several."""
+    s = c["nav_ref"]["spot"]
+    return dict(s) if isinstance(s, dict) else {hs[0]["metal"]: s}
+
+
+def value_physical(c, cfg, spot):
+    hs = physical_holdings(c)
     pc = _pc(c)
     other = c.get("other_net_assets", 0.0)
+    other_usd = other * fx(cfg, c["currency"], "USD")
+
+    def metal_usd(prices, mult=1.0):
+        return sum(h["units"] * prices[h["metal"]] * mult for h in hs)
 
     def nav_at(mult):
-        gross = h["units"] * spot[h["metal"]] * mult + other * fx(cfg, c["currency"], "USD")
+        gross = metal_usd(spot, mult) + other_usd
         if "nav_ref" in c:
-            ref = c["nav_ref"]
-            base = h["units"] * ref["spot"] + other * fx(cfg, c["currency"], "USD")
-            return ref["value"] * gross / base
+            base = metal_usd(_ref_spots(c, hs)) + other_usd
+            return c["nav_ref"]["value"] * gross / base
         return gross * fx(cfg, "USD", pc) / c["units_m"]
 
     nav = nav_at(1.0)
     price = c["price"]["value"]
-    other_usd = other * fx(cfg, c["currency"], "USD")
-    implied = (price / nav * (h["units"] * spot[h["metal"]] + other_usd) - other_usd) / h["units"]
+    # the primary metal is the one worth most; the price it implies holds the other metals at spot
+    primary = max(hs, key=lambda h: h["units"] * spot[h["metal"]])
+    rest = metal_usd(spot) - primary["units"] * spot[primary["metal"]]
+    implied = (price / nav * (metal_usd(spot) + other_usd) - other_usd - rest) / primary["units"]
     r = dict(nav=nav, v_low=nav, v_high=nav, pnav=price / nav, implied_metal_lo=implied, implied_metal_hi=implied,
-             primary_metal=h["metal"], oe=None, nc=None, exp=None)
+             primary_metal=primary["metal"], oe=None, nc=None, exp=None,
+             metal_mix={h["metal"]: h["units"] * spot[h["metal"]] / metal_usd(spot) for h in hs})
     r["scenarios"] = [(nav_at(1 + s),) * 2 for s in cfg["metal_scenarios"]]
     r["coverage_lo"] = r["coverage_hi"] = nav / price
     return r

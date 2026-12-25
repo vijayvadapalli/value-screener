@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 957.35
+  value: 1071.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance ANTHEM.NS
 shares_m: 564.082
 v2:

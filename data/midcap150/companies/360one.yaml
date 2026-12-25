@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1201.15
+  value: 1262.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance 360ONE.NS
 shares_m: 428.711
 v2:

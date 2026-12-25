@@ -13,9 +13,9 @@ balance:
   cash: 84090.0
   debt: 14780.0
 price:
-  value: 2019.1
+  value: 2189.0
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance HINDUNILVR.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/HINDUNILVR/consolidated/'

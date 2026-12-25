@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 97.56
+  value: 89.9
   currency: INR
-  date: '2026-11-23'
+  date: '2026-12-23'
   source: yfinance MAHABANK.NS
 shares_m: 7691.522
 v2:
