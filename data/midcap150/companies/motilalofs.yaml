@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1306.9
+  value: 1289.4
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance MOTILALOFS.NS
 shares_m: 602.975
 v2:

@@ -13,9 +13,9 @@ balance:
   cash: 73097.6
   debt: 632361.6
 price:
-  value: 1823.9
+  value: 1797.3
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance ADANIPORTS.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/ADANIPORTS/consolidated/'

@@ -12,4 +12,9 @@ data/private/
 
 # Company files for stocks held or traded in portfolio-manager, never committed (they show what was traded)
 data/portfolio/
-reports/portfolio.html
+
+# Site data for private pages (research, decisions, holdings) – local only, never committed or deployed
+web/data-private/
+
+# Wrangler's local state (wrangler dev)
+.wrangler/

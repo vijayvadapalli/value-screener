@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .. import plot
+from .. import curve_spec as cs
 from .. import style as S
 from ..fmt import esc, money
 from ..settings import fx
@@ -22,23 +22,15 @@ def nav_zone(r, buy, sell):
                 buy_level=buy * r["nav"], add_level=None)
 
 
-def nav_curve(ax, r, xs, navs, metal, spot):
-    """NAV per share against the metal price, with the metal price at which NAV equals the share price."""
+def nav_curve_data(r, xs, navs, metal, spot) -> dict:
+    """nav_curve as data."""
     ccy = r["price_ccy"]
-    ax.plot(xs, navs, color=S.SIGNAL["blue"], lw=1.6)
-    plot.price_line(ax, r["price"], ccy)
-    ax.axvline(spot, color=S.MUTED, lw=0.8, ls=":")
-    ax.text(spot, 1.0, f" spot {spot:,.0f}" if spot >= 100 else f" spot {spot:.2f}", transform=ax.get_xaxis_transform(),
-            fontsize=6.5, color=S.MUTED, va="top")
     crossing = next((x for x, a, b in zip(xs, navs, navs[1:]) if (a - r["price"]) * (b - r["price"]) <= 0), None)
-    if crossing is not None:
-        plot.mark(ax, crossing, r["price"], f"{crossing:,.1f}")
-    ax.set_xlabel(f"{metal.title()} price (US$)")
-    plot.per_share_axis(ax, ccy)
-    plot.title(ax, f"NAV per share against the {metal} price")
-    ax.text(0, -0.30, "Dot: the metal price at which NAV equals today's share price.", transform=ax.transAxes,
-            fontsize=6.3, color=S.MUTED)
-    return True
+    return cs.xy(f"NAV per share against the {metal} price", f"{metal.title()} price (US$)", cs.per_share(ccy),
+                 series=[cs.line("NAV per share", xs, navs)], hlines=[cs.price_rule(r["price"], ccy)],
+                 vlines=[cs.spot_rule(spot)],
+                 marks=[cs.mark(crossing, r["price"], f"{crossing:,.1f}")] if crossing is not None else [],
+                 note="Dot: the metal price at which NAV equals today's share price.")
 
 
 class NavKind(Kind):
@@ -115,7 +107,7 @@ class DeveloperKind(NavKind):
                 "<b>Add cash, subtract debt</b>, divide by shares = NAV per share. The study NPV is a ceiling, not a floor.",
                 "<b>Rule</b>: BUY ≤ 0.8× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.5×, SELL above."]
 
-    def curve(self, ax, r, c, cfg):
+    def curve_data(self, r, c, cfg):
         npv = c["npv_curve"]
         metal, ccy = npv["metal"], r["price_ccy"]
         own, conv = npv.get("ownership", 1.0), fx(cfg, npv.get("currency", c["currency"]), ccy)
@@ -126,7 +118,7 @@ class DeveloperKind(NavKind):
         def nav(x):
             held = hold["units"] * x * fx(cfg, "USD", ccy) if hold and hold["metal"] == metal else 0.0
             return (interp(npv["points"], x)[0] * own * conv + held) / c["shares_m"] + net_cash_ps(c, cfg)
-        return nav_curve(ax, r, xs, [nav(x) for x in xs], metal, cfg["spot"][metal])
+        return nav_curve_data(r, xs, [nav(x) for x in xs], metal, cfg["spot"][metal])
 
 
 class PhysicalKind(NavKind):
@@ -152,12 +144,12 @@ class PhysicalKind(NavKind):
         return [f"<b>The company holds the metal</b>{held}: NAV = holdings × today's spot + other net assets, per share.",
                 "<b>Rule</b>: BUY ≤ 0.85× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.1×, SELL above."]
 
-    def curve(self, ax, r, c, cfg):
+    def curve_data(self, r, c, cfg):
         from ..models import physical_holdings  # noqa: PLC0415
         hs = physical_holdings(c)
         metal = r["primary_metal"]
         spot = cfg["spot"][metal]
         total = sum(h["units"] * cfg["spot"][h["metal"]] for h in hs) + c.get("other_net_assets", 0.0)
-        share = sum(h["units"] * spot for h in hs if h["metal"] == metal) / total   # the other metals held at spot
+        share = sum(h["units"] * spot for h in hs if h["metal"] == metal) / total
         xs = np.linspace(spot * 0.6, spot * 1.6, 50)
-        return nav_curve(ax, r, xs, [r["nav"] * (1 + (x / spot - 1) * share) for x in xs], metal, spot)
+        return nav_curve_data(r, xs, [r["nav"] * (1 + (x / spot - 1) * share) for x in xs], metal, spot)

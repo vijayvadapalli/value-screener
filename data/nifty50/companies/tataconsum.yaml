@@ -13,9 +13,9 @@ balance:
   cash: 43199.2
   debt: 28195.1
 price:
-  value: 1159.7
+  value: 1140.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance TATACONSUM.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/TATACONSUM/consolidated/'

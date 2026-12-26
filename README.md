@@ -4,35 +4,36 @@ Is a share cheap or expensive right now? Value vs price, the Rick Rule way: each
 latest results – no forecasts, no analyst targets – and that value is compared with today's share price. It covers
 miners, oil and gas, tech and Indian (Nifty) companies; miners are also re-priced to today's metal prices.
 
-Every run writes one HTML report per list: a sortable summary table, then a section per company with its signal, buy
-levels, charts and the full calculation, plus a grade for whether profits have kept up with the share price. A flag
-shows whenever the data is out of date.
+Every run writes each list's figures as page data, and the site – a Svelte app in `web/` – shows them: a sortable
+summary table per list, then a page per company with its signal, buy levels, charts and the full calculation, plus a
+grade for whether profits have kept up with the share price. A flag shows whenever the data is out of date.
 
 **Contents:** [Latest reports](#latest-reports) · [How to read a report](#how-to-read-a-report) ·
 [Quick start](#quick-start) · [Every time](#every-time) · [Screening a big list](#screening-a-big-list-first-nifty-50-and-other-nse-indexes) ·
 [Screening the miners](#screening-all-the-miners-etf-holdings) · [Keeping the data current](#keeping-the-data-current) ·
 [Adding a company](#adding-a-company) · [Models](#models) · [Signals and zones](#signals-and-zones) ·
-[Publishing](#publishing-the-reports) · [Code map](#code-map)
+[Publishing](#publishing-the-site) · [Code map](#code-map)
 
 ## Latest reports
 
-| List | Report |
-|---|---|
-| Core | [core.html](https://vijayvadapalli.github.io/value-screener/reports/core.html) |
-| Tech | [tech.html](https://vijayvadapalli.github.io/value-screener/reports/tech.html) |
-| Oil & gas | [oil.html](https://vijayvadapalli.github.io/value-screener/reports/oil.html) |
-| Miners – full valuations | [miners.html](https://vijayvadapalli.github.io/value-screener/reports/miners.html) |
-| Miners screen (~270) | [miners-screen.html](https://vijayvadapalli.github.io/value-screener/reports/miners-screen.html) |
-| S&P 500 + Nasdaq-100 screen | [us-screen.html](https://vijayvadapalli.github.io/value-screener/reports/us-screen.html) |
-| Model portfolio – balanced | [model-portfolio.html](https://vijayvadapalli.github.io/value-screener/reports/model-portfolio.html) |
-| Model portfolio – resources, value first | [model-resources.html](https://vijayvadapalli.github.io/value-screener/reports/model-resources.html) |
-| Nifty 50 | [nifty50.html](https://vijayvadapalli.github.io/value-screener/reports/nifty50.html) |
-| Nifty Midcap 150 – growth screen | [midcap150.html](https://vijayvadapalli.github.io/value-screener/reports/midcap150.html) |
+The site (Cloudflare) has a home page linking every report, at these addresses:
 
-Each run replaces these with the newest version, so the links never change; the date is inside each report.
-The two big lists – Nifty 50 and Midcap 150 – are **multi-page**: a light summary page (the screen, the summary table,
-the indexes; under half a MB) that links to one page per company (about 100 KB each), so they open quickly on a phone.
-The other reports are single files you can send as one attachment.
+| List | Page |
+|---|---|
+| Core | `/core` |
+| Tech | `/tech` |
+| Oil & gas | `/oil` |
+| Miners – full valuations | `/miners` |
+| Miners screen (~270) | `/miners-screen` |
+| S&P 500 + Nasdaq-100 screen | `/us-screen` |
+| Model portfolio – balanced | `/model/balanced` |
+| Model portfolio – resources, value first | `/model/resources` |
+| Nifty 50 | `/nifty50` |
+| Nifty Midcap 150 – growth screen | `/midcap150` |
+
+Each publish replaces these with the newest version, so the links never change; the date is on each page. Every
+company has its own page under its list (`/core/AEM`, `/us-screen/ACN`). The old report addresses still work:
+`/core.html` goes to `/core`, `/model-portfolio.html` to `/model/balanced`.
 
 ## How to read a report
 
@@ -49,9 +50,9 @@ The other reports are single files you can send as one attachment.
 Every report opens with the answer: the screen's pages (tech, US) say who passes all five rules today, who misses by
 one, and what the same rules returned in the backtest; the core report says what is in the buy zone. The method sits
 folded under *How the values are worked out*. Then the summary table: click a column to sort, filter by signal or
-grade, and click a ticker to jump to that company's section.
+grade, and click a ticker to open that company's page.
 
-The Nifty 50 and Midcap 150 pages open in **three tabs** (the open tab is kept in the address, e.g. `midcap150.html#values`):
+The Nifty 50 and Midcap 150 pages open in **three tabs** (the open tab is kept in the address, e.g. `/midcap150#values`):
 **Dr. Gupta's screen · N** – his screen (N = how many pass, following the panel), the answer and the backtest; **Value vs price** – our summary table,
 signals, grades and profit vs price, with the companies list folded; **Growth priced in** – our reverse-DCF table: how much growth
 today's price already assumes. Markets and the run log sit below all three. Anything folded (the five rules, the full
@@ -128,10 +129,11 @@ the lid still sleeps it). launchd does not read `~/.zshrc`: the US screen's `SEC
 `launchctl bootout gui/$(id -u)/com.valuescreener.daily`. The scheduled weekly run is the script only – reading
 results, the news check and the research capture still need `/weekly`.
 
-**Old reports:** every run leaves a dated copy in `output/` (`Core_Value_vs_Price_23Dec2026.html` …).
-`python tools/prune_reports.py` keeps the newest 15 of each (`--keep 10`, `--dry-run` to see the list). It touches only
-those dated HTML copies – never the databases, price history, caches, backups or `output/private/`. Nothing reads the
-old copies: the changes since the last run come from `runs.json` and `signals_log.csv`.
+**Old reports:** runs before the switch to the app left dated HTML copies in `output/`
+(`Core_Value_vs_Price_23Dec2026.html` …); runs no longer write them. `python tools/prune_reports.py` keeps the newest
+15 of each (`--keep 10`, `--dry-run` to see the list). It touches only those dated HTML copies – never the databases,
+price history, caches, backups or `output/private/`. Nothing reads the old copies: the changes since the last run come
+from `runs.json` and `signals_log.csv`.
 
 ```bash
 source .venv/bin/activate
@@ -141,17 +143,15 @@ python tools/update_prices.py                    # core, watchlist, tech, oil (d
 python tools/update_prices.py --folder nifty50   # Nifty 50
 python tools/update_history.py                   # daily price history for the charts (first run ~15 s, then ~5 s)
 
-# 2. reports: one HTML per list (dated copies in output/, the latest in reports/)
+# 2. reports: each list's page data, in web/data/
 python -m valuescreen run --list core --live        # --live also fetches today's gold, silver and copper
 python -m valuescreen run --list tech
 python -m valuescreen run --list oil
 python -m valuescreen run --list watchlist
 python -m valuescreen run --list nifty50            # first run each day ≈ 4–5 min (Screener.in), then cached
 
-# 3. read them
-open reports/core.html                              # Windows: start reports\core.html
-open reports/tech.html
-open reports/nifty50.html
+# 3. read them in the app (needs Node; npm install in web/ once)
+cd web && npm run dev                               # http://localhost:5173 – /core, /tech, /nifty50 …
 ```
 
 Uranium has no free price feed: set `spot.uranium` in `config.yaml` when it moves. To rerun a past day, pass
@@ -173,22 +173,17 @@ python -m pytest -q                                       # the tests, incl. rep
 The tests read a frozen copy of the 4 Nov 2026 data in `tests/fixtures/nov2026/`, so updating the live files in
 `data/` never breaks them.
 
-Every run writes dated reports and working files to `output/` (`output/nifty50/` for the Nifty), which git ignores, so
-your history stays on your computer. It also copies the latest reports to `reports/` under fixed names
-(`core.html`, `tech.html`, ... – one per list) – the only reports git tracks and the site publishes. There are no
-PDFs: the HTML report holds everything, opens offline and prints from the browser.
+Every run writes the list's page data to `web/data/lists/` – `<list>.json` (the summary, screens, markets) and a
+file per company in `web/data/lists/<list>/` – which git tracks and the site is built from. The list page has a
+summary table (click a column to sort; filter by signal or grade; search by name) where every ticker links to its
+company page: the headline, the "how to read" cards, the valuation band, charts, key figures, the calculation, the
+profit-vs-price comparison, notes and linked sources, with links back to the list and to the previous and next
+company.
 
-What each run writes:
+Working files go to `output/` (`output/nifty50/` for the Nifty), which git ignores, so your history stays on your
+computer:
 
-- `<List>_Value_vs_Price_<date>.html` – **the report to read.** One page with both views: a summary table (click a column
-  to sort; filter by signal or grade; search by name) where every ticker links to its company section. Each section has
-  the headline, the "how to read" cards, the valuation band, charts, key figures, the calculation, the profit-vs-price
-  comparison, notes and linked sources, with links back to the summary and to the previous and next company. One file
-  with the charts inside, so it opens offline and can be shared as it is.
-
-Working files (in `output/`):
-
-- `ranked.csv`, `heatmap_metals.png`, `heatmap_growth.png`, the profit-vs-price cache.
+- `ranked.csv`, the profit-vs-price cache.
 - `signals_log.csv` – appended every run; use it after 4–6 quarters to see whether the BUY zone beat GDX/SIL.
 - `runs.json` – each run's key figures, so the next report shows the previous run's figure in (brackets).
 
@@ -214,9 +209,8 @@ companies in `data/companies/` and `output/`:
 | | Metals / tech (default) | NIFTY 50 |
 |---|---|---|
 | Company files | `data/companies/` | `data/nifty50/companies/` |
-| Latest reports (tracked by git, published) | `reports/<list>.html` etc. | `reports/nifty50.html` etc. |
-| Dated reports (local history) | `output/` | `output/nifty50/` |
-| Working files (`ranked.csv`, `signals_log.csv`, `runs.json`, heatmaps, caches) | `output/` | `output/nifty50/` |
+| Page data (tracked by git, published) | `web/data/lists/<list>.json` etc. | `web/data/lists/nifty50.json` etc. |
+| Working files (`ranked.csv`, `signals_log.csv`, `runs.json`, caches) | `output/` | `output/nifty50/` |
 | Screen table and cached Yahoo data | | `output/nifty50/screen_nifty50.csv`, `output/nifty50/screen_cache/` |
 | Backups from `update_results.py` | `output/backups/` | `output/nifty50/backups/` |
 
@@ -307,7 +301,7 @@ statements for a date (they cannot pass).
 | **Quality** (a column) | banks and NBFCs: 5-year ROE over P/B – or P/ABV, book less bad loans not provided for – against the fair multiple, and their NPA; the rest: 5-year cash conversion. Cyclicals and state-owned companies show as pills on shortlist and near-miss rows |
 
 **Shortlist** = passes everything. **Near miss** = one thing short: a P/E of 15–20 with growth met, growth of 15–20%
-with the P/E met, or only the return bar. The screen is the first tab of `reports/midcap150.html`; every company's full
+with the P/E met, or only the return bar. The screen is the first tab of `/midcap150`; every company's full
 working is on its own page. The usual green / blue / red signal is unchanged and shown beside it.
 
 ```bash
@@ -354,14 +348,14 @@ return (0–25%), holding years (1–10), exit multiple (5–30x), min promoter 
 added), excluding cyclicals and showing every company. The funnel sentence shows how many companies survive each step (start →
 after guards → + growth → + P/E → + 5-yr return, then the promoter and government-owned rules when they are switched
 on), and the five rules, the answer at the top and the near-miss line follow the sliders. The settings are kept in the
-address, so a link opens with them, e.g. `midcap150.html?pe=20&growth=15&promoters=50&prule=1&psu=1#screen`;
+address, so a link opens with them, e.g. `/midcap150?pe=20&growth=15&promoters=50&prule=1&psu=1#screen`;
 **Reset to Dr. Gupta's rules** goes back to the defaults in `config.yaml`. On the India pages the promoter rule
 and *Midcap 150 only* start on, *Exclude government-owned*, *Exclude cyclicals* and *Show all* off
 (`growth_screen.default_filters`). The table, the funnel, the answer and the backtest the server writes use the same
 defaults (`growth_screen.apply_filters`, `backtest.with_filters`), so the page reads the same with or without
 JavaScript. A list with no promoter holding in its files (the Nifty 50) starts with the promoter rule off – it would
 leave out every company. Turn the switches off (`?prule=0&mid=0`) to see the five rules alone. The browser recomputes exactly as
-`growth_screen.py` does (`valuescreen/assets/screen.js`; `tests/test_screen_panel.py` runs it in Node against Python for
+`growth_screen.py` does (`web/src/lib/screen.ts`; `tests/test_screen_panel.py` runs it in Node against Python for
 many settings). *Holding years* change only the return of the hold – the growth figures stay 5 and 3 years. Without
 JavaScript, or at the default rules, the page shows the table the server wrote. A setting typed into the address is
 kept within the slider's range. On the US screen page and in the tech report the panel has the US rules and no promoter,
@@ -423,11 +417,11 @@ other lists: its own list (`data/lists/miners.yaml`), company folder (`data/mine
 ```bash
 python tools/make_etf_list.py miners GDX GDXJ SIL SILJ COPX URNM URNJ   # the universe (~270 companies); re-run to refresh
 python tools/screen_miners.py                  # screen them all (~5 minutes the first time each day, then cached)
-open reports/miners-screen.html                # the report
+# the page: /miners-screen in the app
 python tools/screen_miners.py --promote        # draft company files for the shortlist, in data/miners/companies
 python tools/screen_miners.py --promote BTG,OGC,KGC   # ... or for chosen tickers (existing files are never overwritten)
 python tools/update_results.py --folder miners --tickers BTG,KGC --force --dry-run   # fill in the reported quarter
-python -m valuescreen run --list miners --live # full valuations of the companies that have files → reports/miners.html
+python -m valuescreen run --list miners --live # full valuations of the companies that have files → /miners
 python tools/model_portfolio.py                # the model portfolios then use the full valuation instead of the quick one
 ```
 
@@ -464,7 +458,7 @@ until the reported quarter replaces them; any figure the release does not give i
 export SEC_USER_AGENT="Your Name your.email@example.com"   # once, in ~/.zshrc – the SEC requires a contact in every request
 pip install beautifulsoup4 lxml yfinance                    # if not installed yet
 python tools/screen_us.py                                   # first run 10–20 minutes, later runs a minute or two
-open reports/us-screen.html
+# the page: /us-screen in the app
 ```
 
 - **Universe:** the S&P 500 and Nasdaq-100 constituents from their Wikipedia lists (~520 companies, sectors included).
@@ -563,10 +557,10 @@ splits and not others (with two splits, sometimes for the first only), so each y
 the share count behind it: net income ÷ EPS shows which splits it already includes (`us_screen.eps_today_basis`).
 
 **Pages for the interesting companies only** – the shortlist, the near misses and every green signal (about 85) –
-at `reports/us-screen/<ticker>.html`: the screen's verdict and working, the key SEC figures, a 10-year EPS chart and
+at `/us-screen/<ticker>`: the screen's verdict and working, the key SEC figures, a 10-year EPS chart and
 an interactive price chart with up to **20 years** of history (a *Max* range button) and our value lines. Their
-insider ownership comes from Yahoo. The rest of the 518 companies stay rows in the table, as before. About 6 MB of
-pages; the screen page itself is under 1 MB. `python tools/screen_us.py` (and `/weekly`) builds them.
+insider ownership comes from Yahoo. The rest of the 518 companies stay rows in the table, as before.
+`python tools/screen_us.py` (and `/weekly`) writes their data to `web/data/us-screen/`.
 
 ## Price history (for charts and technical analysis)
 
@@ -607,7 +601,7 @@ time `python -m valuescreen run` runs – update the history first.
   level found; *Volume*. Averages: 20-day light grey, 50-day green, 200-day dark red (the longer, the thicker); markers for results (E), dividends (D) and splits (S). A caption gives the price
   against its 50- and 200-day averages, RSI, the 52-week range and the nearest support and resistance.
 - Charts use TradingView's open-source [Lightweight Charts](https://github.com/tradingview/lightweight-charts)
-  (Apache 2.0, `valuescreen/vendor/`), embedded so reports work offline and on GitHub Pages. A company without price
+  (Apache 2.0): the app's own copy from npm, and `valuescreen/vendor/` for the private pages. A company without price
   history simply has no chart; the run log says which.
 
 ### Markets in a list (price only)
@@ -650,7 +644,7 @@ python tools/decide.py FNV buy "first third at support" --price 181.40 --public
 ```
 
 Decisions: buy, add, hold, wait, skip, trim, sell, review. Only entries with `--public` (`public: true` in the file)
-appear in the published report; each run also writes the whole log with both lists to
+appear on the published page; each run also writes the whole log with both lists to
 `output/private/core-decisions.html`. A company's latest decision shows under its name in the lists.
 
 ## Private research (your weekly report – never committed)
@@ -664,7 +658,7 @@ open output/private/research.html
 
 - **Capture:** one YAML file per report – for each stock, ETF, metal or index: support and resistance (a price or a
   `[low, high]` zone), targets, stance and notes, plus the IF / THEN rules, themes and macro notes.
-  `data/private/` and `output/` are git-ignored, and `loader.publish` refuses private files.
+  `data/private/` and `output/` are git-ignored, and the site is built only from `web/data/`.
 - **Report:** how close each IF / THEN rule is to triggering (triggered / near within 3% / waiting); every asset's
   price against its nearest support and resistance next to our signal, with **agree** (their support within 5% of our
   buy level or value) and **conflict** (they are keen while our valuation says expensive, or the reverse); a section
@@ -696,7 +690,7 @@ open output/private/research.html
 ```bash
 python tools/model_portfolio.py                      # both profiles, from today's screens (a few seconds)
 python tools/model_portfolio.py --profile resources  # just one: balanced | resources
-open reports/model-portfolio.html reports/model-resources.html
+# the pages: /model/balanced and /model/resources in the app
 ```
 
 Run the screens first (core, oil and tech lists, `screen_us.py`, `screen_miners.py`); the model portfolios read their
@@ -862,8 +856,8 @@ undated prices, high costs, one-off quarters, cyclicals, conglomerates and insur
 
 ## Optional packages
 
-`requirements.txt` has the core packages. The report uses the Inter typeface, included in `valuescreen/fonts/` (SIL Open
-Font License). Install these only if you use the feature:
+`requirements.txt` has the core packages. The diagram in `docs/` uses the Inter typeface, included in `docs/fonts/` (SIL
+Open Font License). Install these only if you use the feature:
 
 | Package | Needed for |
 |---|---|
@@ -872,36 +866,62 @@ Font License). Install these only if you use the feature:
 | `lxml` | Yahoo's earnings calendar in `tools/update_results.py` |
 | `anthropic` | Claude drafting updates in `tools/update_results.py` |
 | `google-genai` | Gemini drafting updates in `tools/update_results.py --provider gemini` |
-| `reportlab` | rebuilding the guides in `docs/` (`docs/build_*.py`) |
+| `matplotlib`, `reportlab` | rebuilding the guides and the diagram in `docs/` (`docs/build_*.py`) |
 
-## Publishing the reports
+## Publishing the site
 
-`reports/` holds only the latest report for each list, so committing it publishes just those. A multi-page list
-(`layout: pages` in its list file) also has a folder of company pages, `reports/<list>/<ticker>.html` (plus
-`heatmaps.html`), and every multi-page list shares `reports/assets/` – the stylesheet, the scripts and the charting
-library, which the browser loads once. Each run replaces a list's folder, so companies that left the list disappear:
+The site is the Svelte app in `web/`, built to static pages from the page data in `web/data/`. Cloudflare builds and
+publishes it on every push to GitHub (`wrangler.jsonc`: `cd web && npm ci && npm run build`, then the pages in
+`web/build/`; Node from `.node-version`). So publishing a run is committing its output and pushing:
 
 ```bash
 tools/commit_run.sh --dry-run   # what would go in, and what is left out
 tools/commit_run.sh --push      # commit the run's files as "Run 25 Dec 2026: prices and reports", then push
 ```
 
-**Keep runs and code apart.** A run changes hundreds of files – the price in every company file and every report –
-so `commit_run.sh` commits only run output: `reports/`, the company files (`data/companies`, `data/<list>/companies`),
+**Keep runs and code apart.** A run changes hundreds of files – the price in every company file and in the page data –
+so `commit_run.sh` commits only run output: `web/data/`, the company files (`data/companies`, `data/<list>/companies`),
 `data/longterm` and `data/etfs`. Code, tests, docs, list files and config are listed as left out; commit them yourself,
 before or after, with a message that says what changed (`git add valuescreen/ tests/ && git commit -m "…"`). It
 refuses to run while anything is already staged, so nothing rides along by accident.
 
-GitHub Pages (Settings → Pages → Deploy from a branch → main, / root) serves them at the links under "Latest reports"
-about a minute after the push. Each push replaces the previous version on the site; older versions stay only in the git
-history and in your local `output/` folder. Each commit of all lists adds about 20 MB to the repository (the Nifty HTML
-is ~10 MB), so commit when something has changed rather than after every run. The repository is public,
-so the published reports – including the core list – can be seen by anyone. (Do not move the HTML reports to Git
-LFS: GitHub Pages cannot serve LFS files.)
+Each push replaces the previous version of the site; older versions stay only in the git history. The repository is
+public, so the published pages – including the core list – can be seen by anyone. Nothing private can reach the site:
+it is built from `web/data/` only, and private pages' data goes to `web/data-private/`, which git ignores.
+`web/static/_redirects` sends the old model-portfolio addresses to the new ones; every other old `….html` address is
+redirected by Cloudflare itself (`html_handling`).
 
-**Cloudflare:** `wrangler.jsonc` serves `reports/` as static assets (`npx wrangler deploy`), with `reports/index.html`
-as the home page linking every report – add a card there when a new list gets a report. Wrangler uploads from disk,
-not from git, so `reports/.assetsignore` keeps the private `portfolio.html` off the site.
+**The page data:** every run writes its pages as JSON to `web/data/` – `lists/<list>.json` with
+`lists/<list>/<ticker>.json` per company, `us-screen.json` with `us-screen/<ticker>.json`, `miners-screen.json` and
+`model/<profile>.json`; price-chart data sits beside each company as `<ticker>.chart.json`. Each file is checked
+against `valuescreen/site/schema.py` as it is written. After changing the schema, run `python tools/site_types.py`
+to regenerate the app's TypeScript types (a test fails until you do). Python writes every figure and every sentence;
+the app only lays them out.
+
+**The app (`web/`):** a SvelteKit site that reads `web/data/` and prerenders every page to static HTML: the home
+page, every list report (`/core`, `/tech`, … with a page per company, `/core/AEM`), the Indian lists with their screen
+on tabs, the US screen and its company pages, the miners screen and the model portfolios. Charts are drawn in the
+browser from the data: the interactive price chart (loaded as it scrolls into view, from `/charts/…`), and each
+model's own charts – value curve, band, sensitivity grid, EPS history, the lease bridge – from the data
+`valuescreen/curve_spec.py` describes. Needs Node 20+:
+
+```sh
+cd web && npm install   # once
+npm run dev             # live preview at http://localhost:5173
+npm run build           # static site in web/build/ (npm run preview serves it)
+npm run check           # type check;  npm test  unit tests
+```
+
+`VS_DATA_DIR` points the build at another data folder (the private build will use `web/data-private/`). Shared pieces
+live in `web/src/lib/`: `format.ts` (numbers written the same way everywhere), `sort.ts`, `richtext.ts`, and
+components (`web/README.md` says how a page is put together). `web/src/lib/reports.ts` lists the reports for the home
+page and navigation – add a line there when a new list gets a page.
+
+**Company pages for portfolio-manager:** `python -m valuescreen run --pages companies --out <folder> …` writes one
+file per company, `<folder>/companies/<ticker>.json` (its page and price chart), and `<folder>/assets/vs-company.js`,
+a single script built from the app's own company components (`npm run build:embed` in `web/` rebuilds it into
+`valuescreen/embed/`; a test fails when it is older than its sources). Another page draws a company with
+`ValueScreener.mountCompany(element, file)`, and can put its own parts in the places the page leaves for them.
 
 ## Code map
 
@@ -920,24 +940,32 @@ valuescreen/resource_screen.py  the resource screen (core, oil, miners): fair va
 valuescreen/buy_zone.py    buy-zone and review lists for core (green + near support + RSI < 30) and the private decision log
 valuescreen/price_cases.py  value at fixed metal prices (config price_cases:), on the pages of lists with price_cases: true
 valuescreen/forward.py     owner earnings for coming years from the company's own estimates (forward: in a company file)
-valuescreen/us_pages.py   pages for the interesting US companies: the screen's working, SEC figures, EPS and 20-year price charts
 valuescreen/kinds/        one class per valuation model (producer, developer, physical, growth, leases, liquid): its zone,
-                           headline, steps, worked example, key figures, cards, chart, heatmap and price-chart lines.
+                           headline, steps, worked example, key figures, cards, chart data, heatmap and price-chart lines.
                            A new model is one new file here, registered in kinds/__init__.py
 valuescreen/engine.py      runs models + rules over a set of companies
-valuescreen/wording.py     the shared parts of what the report says (the model's own words come from kinds/)
-valuescreen/charts.py      the band, heatmap and EPS charts (the model draws its own curve); plot.py the chart basics,
-                           fmt.py the text formatting, style.py the fonts and colours
-valuescreen/html_report.py the HTML report;  profit_vs_price.py the profit-vs-price method and grades
-valuescreen/page.py        the page shell every report shares; valuescreen/assets/ holds all the CSS and JavaScript
-                           (report.css is filled with the palette from style.py)
+valuescreen/wording.py     the shared parts of what the report says (the model's own words come from kinds/);
+                           fmt.py the text formatting, style.py the colours
+valuescreen/site/          the page data for the app: schema.py (every page's shape), lists.py, screens.py,
+                           portfolios.py, parts.py (shared pieces), out.py (checks and writes web/data/)
+valuescreen/curve_spec.py  each model's own chart as data (value curve, NAV curve, lease bridge)
+valuescreen/profit_vs_price.py  the profit-vs-price method and grades
+valuescreen/page.py        the page shell of the private pages (research, decision logs) until they join the app;
+                           valuescreen/assets/ holds their CSS and the price-chart script
+valuescreen/embed/         vs-company.js, the company page as one script for portfolio-manager (built from web/)
 valuescreen/growth_data.py profit-vs-price figures from Yahoo / Screener.in (screener.py reads Screener pages)
-valuescreen/report.py      ranked CSV, signal log, cross-company heatmaps
+valuescreen/report.py      ranked CSV, signal log, the cross-company scenario grids
 valuescreen/technicals.py  200-day average, RSI, MACD;  history.py  previous-run figures
 valuescreen/miner_screen.py, etf_holdings.py   the miners quick screen and the ETF holdings it starts from
 valuescreen/pricedb.py   daily price history (output/prices.sqlite) for charts and technical analysis
 valuescreen/chart_levels.py, price_chart.py   moving averages, RSI, support / resistance, trend lines; the chart data for the HTML report
 valuescreen/vendor/         Lightweight Charts (TradingView, Apache 2.0) for the interactive charts
+valuescreen/site/           the pages as JSON for the Svelte app (web/data/): schema.py (every shape, typed), lists.py,
+                           screens.py, portfolios.py; out.py checks each file against the schema and writes it.
+                           tools/site_types.py turns the schema into web/src/lib/types.ts
+valuescreen/curve_spec.py   a model's own charts as data (lines, marks, zones, bars) – each kind's curve_data / extra_data
+web/                        the Svelte app: src/routes/ (pages), src/lib/ (formatting, sorting, shared components,
+                           types.ts generated from the schema), src/lib/server/data.ts reads web/data/
 valuescreen/longterm.py   long-term monthly gold, silver (World Bank), uranium (IMF) and uranium spot (Cameco) for the long-term charts
 valuescreen/markets.py    price-only list entries (commodities, DXY, ETFs): price facts and charts for the Markets section
 valuescreen/research.py   private weekly research: levels, rules, agree / conflict with our valuation, the private report

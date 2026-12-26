@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 282.4
+  value: 279.85
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance RECLTD.NS
 shares_m: 2634.06
 v2:

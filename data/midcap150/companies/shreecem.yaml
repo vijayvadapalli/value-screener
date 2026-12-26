@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 22280.0
+  value: 21995.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance SHREECEM.NS
 shares_m: 36.147
 v2:

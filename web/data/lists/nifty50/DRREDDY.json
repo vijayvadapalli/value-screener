@@ -1,0 +1,597 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "DRREDDY",
+ "display_ticker": "DRREDDY",
+ "name": "Dr. Reddy's Laboratories Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance DRREDDY.NS"
+ },
+ "screener_url": "https://www.screener.in/company/DRREDDY/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,329.50",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹419.03",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹515.78",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+29.8%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹1,329.50** (24 Dec 2026) Dr. Reddy's Laboratories Ltd. is worth **₹419.03** a share with no growth. The price needs earnings to grow **+29.8%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 515.777602,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 419.025409,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 631.395431,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 930.394803,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1120.0074,
+   "kind": "sell"
+  }
+ ],
+ "price": 1329.5,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    294.462037,
+    361.913896,
+    442.887231,
+    539.416768,
+    653.735322,
+    788.283083,
+    945.716889
+   ],
+   [
+    338.653837,
+    419.025409,
+    515.777602,
+    631.395431,
+    768.606975,
+    930.394803,
+    1120.0074
+   ],
+   [
+    382.845638,
+    476.136922,
+    588.667973,
+    723.374093,
+    883.478627,
+    1072.50652,
+    1294.2979
+   ]
+  ],
+  "gaps": [
+   [
+    -0.778516708,
+    -0.727781951,
+    -0.666876848,
+    -0.594270953,
+    -0.508284827,
+    -0.407083052,
+    -0.288667251
+   ],
+   [
+    -0.745277294,
+    -0.684824815,
+    -0.612051447,
+    -0.525088055,
+    -0.421882682,
+    -0.30019195,
+    -0.157572474
+   ],
+   [
+    -0.712037881,
+    -0.641867678,
+    -0.557226045,
+    -0.455905157,
+    -0.335480536,
+    -0.193300848,
+    -0.0264776974
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      272.409519
+     ],
+     [
+      -9.23728814,
+      281.684827
+     ],
+     [
+      -8.47457627,
+      291.248051
+     ],
+     [
+      -7.71186441,
+      301.1062
+     ],
+     [
+      -6.94915254,
+      311.266394
+     ],
+     [
+      -6.18644068,
+      321.735872
+     ],
+     [
+      -5.42372881,
+      332.521987
+     ],
+     [
+      -4.66101695,
+      343.632212
+     ],
+     [
+      -3.89830508,
+      355.074138
+     ],
+     [
+      -3.13559322,
+      366.855476
+     ],
+     [
+      -2.37288136,
+      378.984056
+     ],
+     [
+      -1.61016949,
+      391.467832
+     ],
+     [
+      -0.847457627,
+      404.314878
+     ],
+     [
+      -0.0847457627,
+      417.533394
+     ],
+     [
+      0.677966102,
+      431.131702
+     ],
+     [
+      1.44067797,
+      445.118251
+     ],
+     [
+      2.20338983,
+      459.501615
+     ],
+     [
+      2.96610169,
+      474.290496
+     ],
+     [
+      3.72881356,
+      489.493724
+     ],
+     [
+      4.49152542,
+      505.120259
+     ],
+     [
+      5.25423729,
+      521.179189
+     ],
+     [
+      6.01694915,
+      537.679734
+     ],
+     [
+      6.77966102,
+      554.631247
+     ],
+     [
+      7.54237288,
+      572.043212
+     ],
+     [
+      8.30508475,
+      589.925248
+     ],
+     [
+      9.06779661,
+      608.287108
+     ],
+     [
+      9.83050847,
+      627.138682
+     ],
+     [
+      10.5932203,
+      646.489995
+     ],
+     [
+      11.3559322,
+      666.351211
+     ],
+     [
+      12.1186441,
+      686.732632
+     ],
+     [
+      12.8813559,
+      707.644698
+     ],
+     [
+      13.6440678,
+      729.097993
+     ],
+     [
+      14.4067797,
+      751.103238
+     ],
+     [
+      15.1694915,
+      773.671299
+     ],
+     [
+      15.9322034,
+      796.813186
+     ],
+     [
+      16.6949153,
+      820.540051
+     ],
+     [
+      17.4576271,
+      844.863191
+     ],
+     [
+      18.220339,
+      869.794052
+     ],
+     [
+      18.9830508,
+      895.344223
+     ],
+     [
+      19.7457627,
+      921.525445
+     ],
+     [
+      20.5084746,
+      948.349605
+     ],
+     [
+      21.2711864,
+      975.828741
+     ],
+     [
+      22.0338983,
+      1003.97504
+     ],
+     [
+      22.7966102,
+      1032.80085
+     ],
+     [
+      23.559322,
+      1062.31865
+     ],
+     [
+      24.3220339,
+      1092.5411
+     ],
+     [
+      25.0847458,
+      1123.48099
+     ],
+     [
+      25.8474576,
+      1155.15129
+     ],
+     [
+      26.6101695,
+      1187.5651
+     ],
+     [
+      27.3728814,
+      1220.7357
+     ],
+     [
+      28.1355932,
+      1254.67651
+     ],
+     [
+      28.8983051,
+      1289.40113
+     ],
+     [
+      29.6610169,
+      1324.9233
+     ],
+     [
+      30.4237288,
+      1361.25693
+     ],
+     [
+      31.1864407,
+      1398.41609
+     ],
+     [
+      31.9491525,
+      1436.41502
+     ],
+     [
+      32.7118644,
+      1475.26812
+     ],
+     [
+      33.4745763,
+      1514.98995
+     ],
+     [
+      34.2372881,
+      1555.59524
+     ],
+     [
+      35.0,
+      1597.09888
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1329.5,
+    "label": "price ₹1,330",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 29.7580424,
+    "y": 1329.5,
+    "label": "needs +29.8%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   27.43,
+   24.98,
+   15.59,
+   11.41,
+   23.49,
+   24.38,
+   23.47,
+   26.23,
+   54.14,
+   66.87,
+   67.77,
+   50.27
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.28826764,
+   1.30641225,
+   0.814449624,
+   0.811004367,
+   1.36459836
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹33.55",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹33.55",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹53.06",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹12.53",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹419.03 / ₹631.40 / ₹930.39",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+29.8%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "39.3",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "106%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$11.8bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 33.55.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹33.55 (12-month EPS 33.55) × 12.1 (no-growth multiple at 12%) + ₹12.53 net cash = **₹419.03**. To be worth ₹1,329.50, earnings must grow **+29.8%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.11,
+  "profit_growth": -0.04,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 4507.0,
+  "profit_now": 2760.0,
+  "price_growth": 0.05,
+  "price_change_1y": 0.05,
+  "pe_change": 0.308441162,
+  "pe_now": 39.7,
+  "roe": 0.16,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "C",
+  "comment": "Profits -4%/yr vs price +5%/yr – P/E up 31% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/DRREDDY/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/DRREDDY/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "COALINDIA",
+  "next": "EICHERMOT"
+ },
+ "chart": "lists/nifty50/DRREDDY.chart.json"
+}

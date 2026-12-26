@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2319.3999
+  value: 2267.3
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance BALKRISIND.NS
 shares_m: 193.348
 v2:

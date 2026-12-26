@@ -17,7 +17,7 @@ Pure functions: no files, no network.
     evaluate(r, c, cfg, extra=None) → one screen row        rows(results, companies, cfg, extras) → rows, best first
     filters(s) → the settings panel's switches at their defaults (config `default_filters`)
     apply_filters(rows, s) → the rows the page shows by default: out-of-list names and cyclicals left out, low
-                             promoter holding and government-owned held back from the shortlist (as assets/screen.js)
+                             promoter holding and government-owned held back from the shortlist (as the app's screen.ts)
 """
 from __future__ import annotations
 
@@ -115,7 +115,7 @@ def judge(x: dict, s: dict) -> dict:
             "every_year_positive": positive, "growth_needed": x.get("growth_needed"), "assumed_growth": assumed,
             "expected_return": ret, "promoters": x.get("owners"), "signal": x["signal"], "action": x["action"],
             "price": price, "price_ccy": x["price_ccy"], "checks": checks,
-            # for the report's settings panel (assets/screen.js recomputes the tiers in the browser)
+            # for the settings panel (the app's screen.ts recomputes the tiers in the browser)
             "eps": x.get("eps"), "nc": x.get("nc"), "state_owned": state_owned, "cyclical": bool(x.get("cyclical")),
             "pledged": x.get("pledged"), "extra": None,
             "roe": x.get("roe"), "de": x.get("de"), "financial": bool(x.get("financial")), "quality_year": x.get("quality_year")}
@@ -239,7 +239,7 @@ def quality_on(q: dict) -> bool:
 
 
 def quality_guards(row: dict, q: dict) -> list[str]:
-    """What the quality check holds against a row (screen.js qualityGuards writes the same)."""
+    """What the quality check holds against a row (screen.ts qualityGuards writes the same)."""
     if not quality_on(q):
         return []
     fin = q["fin"] and row.get("financial")
@@ -280,7 +280,7 @@ def in_universe(row: dict, f: dict) -> bool:
 
 
 def filter_guards(row: dict, f: dict, min_promoter: float, known_only: bool = False) -> list[str]:
-    """What the promoter and government-owned rules hold against a row – screen.js judgeRow writes the same. With
+    """What the promoter and government-owned rules hold against a row – screen.ts judge writes the same. With
     `known_only` (the backtest) an unknown holding is not held against it."""
     out, p = [], row.get("promoters")
     if f["prule"] and not (known_only and p is None) and (p is None or p < min_promoter):

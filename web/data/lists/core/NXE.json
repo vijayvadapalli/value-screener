@@ -1,0 +1,568 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "NXE",
+ "display_ticker": "NXE",
+ "name": "NexGen Energy",
+ "model": "developer",
+ "model_label": "Developer – study NAV",
+ "tier": "C",
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "FS-2024 / Q2-2026 balance",
+  "period_end": "2026-06-30",
+  "period_reported": "2026-08-01",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance NXE"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$7.41",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value (NAV)",
+   "value": "$6.94",
+   "caption": "per share · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−7%",
+   "caption": "1.07× NAV · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $5.55",
+   "caption": "0.8× NAV",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **$7.41** (24 Dec 2026) NexGen Energy trades at **1.07× NAV** (NAV $6.94 a share). Margin of safety **−7%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy level",
+   "value": 5.5532326,
+   "kind": "buy"
+  },
+  {
+   "label": "NAV",
+   "value": 6.94154075,
+   "kind": "value"
+  },
+  {
+   "label": "Sell level",
+   "value": 10.4123111,
+   "kind": "sell"
+  }
+ ],
+ "price": 7.41,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value if the market pays a share of NAV, by metal price",
+  "rows": [
+   "0.5× NAV",
+   "0.7× NAV",
+   "0.8× NAV",
+   "1.0× NAV",
+   "1.2× NAV"
+  ],
+  "cols": [
+   "uranium 69",
+   "uranium 83",
+   "uranium 92",
+   "uranium 106",
+   "uranium 120"
+  ],
+  "values": [
+   [
+    2.31391622,
+    3.00254785,
+    3.47077038,
+    4.16727452,
+    4.86420574
+   ],
+   [
+    3.23948271,
+    4.20356699,
+    4.85907853,
+    5.83418432,
+    6.80988803
+   ],
+   [
+    3.70226596,
+    4.80407656,
+    5.5532326,
+    6.66763923,
+    7.78272918
+   ],
+   [
+    4.62783245,
+    6.0050957,
+    6.94154075,
+    8.33454903,
+    9.72841148
+   ],
+   [
+    5.55339894,
+    7.20611484,
+    8.3298489,
+    10.0014588,
+    11.6740938
+   ]
+  ],
+  "gaps": [
+   [
+    -0.687730604,
+    -0.594797861,
+    -0.531609936,
+    -0.437614775,
+    -0.343561979
+   ],
+   [
+    -0.562822846,
+    -0.432717006,
+    -0.34425391,
+    -0.212660685,
+    -0.0809867699
+   ],
+   [
+    -0.500368967,
+    -0.351676578,
+    -0.250575897,
+    -0.10018364,
+    0.0503008344
+   ],
+   [
+    -0.375461208,
+    -0.189595722,
+    -0.0632198717,
+    0.12477045,
+    0.312876043
+   ],
+   [
+    -0.25055345,
+    -0.0275148667,
+    0.124136154,
+    0.34972454,
+    0.575451252
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "NAV per share against the uranium price",
+  "x_label": "Uranium price (US$)",
+  "y_label": "Per share ($)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "NAV per share",
+    "points": [
+     [
+      45.0,
+      2.24472357
+     ],
+     [
+      46.9067797,
+      2.43405955
+     ],
+     [
+      48.8135593,
+      2.62339553
+     ],
+     [
+      50.720339,
+      2.81273151
+     ],
+     [
+      52.6271186,
+      3.00206749
+     ],
+     [
+      54.5338983,
+      3.19140347
+     ],
+     [
+      56.440678,
+      3.38073945
+     ],
+     [
+      58.3474576,
+      3.57007544
+     ],
+     [
+      60.2542373,
+      3.75941142
+     ],
+     [
+      62.1610169,
+      3.9487474
+     ],
+     [
+      64.0677966,
+      4.13808338
+     ],
+     [
+      65.9745763,
+      4.32741936
+     ],
+     [
+      67.8813559,
+      4.51675534
+     ],
+     [
+      69.7881356,
+      4.70609132
+     ],
+     [
+      71.6949153,
+      4.8954273
+     ],
+     [
+      73.6016949,
+      5.08476328
+     ],
+     [
+      75.5084746,
+      5.27409926
+     ],
+     [
+      77.4152542,
+      5.46343524
+     ],
+     [
+      79.3220339,
+      5.65277122
+     ],
+     [
+      81.2288136,
+      5.84516855
+     ],
+     [
+      83.1355932,
+      6.03925489
+     ],
+     [
+      85.0423729,
+      6.23334124
+     ],
+     [
+      86.9491525,
+      6.42742759
+     ],
+     [
+      88.8559322,
+      6.62151393
+     ],
+     [
+      90.7627119,
+      6.81560028
+     ],
+     [
+      92.6694915,
+      7.00968662
+     ],
+     [
+      94.5762712,
+      7.20377297
+     ],
+     [
+      96.4830508,
+      7.39574804
+     ],
+     [
+      98.3898305,
+      7.58711989
+     ],
+     [
+      100.29661,
+      7.77868176
+     ],
+     [
+      102.20339,
+      7.97127513
+     ],
+     [
+      104.110169,
+      8.16386851
+     ],
+     [
+      106.016949,
+      8.35646188
+     ],
+     [
+      107.923729,
+      8.54905525
+     ],
+     [
+      109.830508,
+      8.74164863
+     ],
+     [
+      111.737288,
+      8.934242
+     ],
+     [
+      113.644068,
+      9.12683538
+     ],
+     [
+      115.550847,
+      9.31942875
+     ],
+     [
+      117.457627,
+      9.51202212
+     ],
+     [
+      119.364407,
+      9.7046155
+     ],
+     [
+      121.271186,
+      9.89720887
+     ],
+     [
+      123.177966,
+      10.0898022
+     ],
+     [
+      125.084746,
+      10.2823956
+     ],
+     [
+      126.991525,
+      10.474989
+     ],
+     [
+      128.898305,
+      10.6675824
+     ],
+     [
+      130.805085,
+      10.8601757
+     ],
+     [
+      132.711864,
+      11.0527691
+     ],
+     [
+      134.618644,
+      11.2453625
+     ],
+     [
+      136.525424,
+      11.4379559
+     ],
+     [
+      138.432203,
+      11.6305492
+     ],
+     [
+      140.338983,
+      11.8231426
+     ],
+     [
+      142.245763,
+      12.015736
+     ],
+     [
+      144.152542,
+      12.2083294
+     ],
+     [
+      146.059322,
+      12.4009227
+     ],
+     [
+      147.966102,
+      12.5935161
+     ],
+     [
+      149.872881,
+      12.7861095
+     ],
+     [
+      151.779661,
+      12.9787029
+     ],
+     [
+      153.686441,
+      13.1712962
+     ],
+     [
+      155.59322,
+      13.3638896
+     ],
+     [
+      157.5,
+      13.556483
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 7.41,
+    "label": "price $7.41",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 92.0,
+    "label": "spot 92.00",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 96.4830508,
+    "y": 7.41,
+    "label": "96.5",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dot: the metal price at which NAV equals today's share price."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "NAV per share",
+   "value": "$6.94",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ NAV",
+   "value": "1.07",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−7%",
+   "bold": true
+  },
+  {
+   "label": "Buy level",
+   "value": "$5.55",
+   "bold": false
+  },
+  {
+   "label": "Sell level",
+   "value": "$10.41",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [
+  {
+   "metal": "uranium",
+   "unit": "lb",
+   "kind": "nav",
+   "headers": [
+    "NAV / share",
+    "Price ÷ NAV"
+   ],
+   "rows": [
+    {
+     "price": 70,
+     "spot": false,
+     "values": [
+      4.72712865
+     ],
+     "price_to_nav": 1.56754778
+    },
+    {
+     "price": 90,
+     "spot": false,
+     "values": [
+      6.73796574
+     ],
+     "price_to_nav": 1.09973845
+    },
+    {
+     "price": 92.0,
+     "spot": true,
+     "values": [
+      6.94154075
+     ],
+     "price_to_nav": 1.06748635
+    },
+    {
+     "price": 120,
+     "spot": false,
+     "values": [
+      9.76881329
+     ],
+     "price_to_nav": 0.758536353
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "forward": null,
+ "steps": [
+  "**No earnings yet**: value comes from the feasibility study – the after-tax NPV at several metal prices.",
+  "**Read the NPV at today's metal price** (straight line between the study's cases), × ownership.",
+  "**Add cash, subtract debt**, divide by shares = NAV per share. The study NPV is a ceiling, not a floor.",
+  "**Rule**: BUY ≤ 0.8× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.5×, SELL above."
+ ],
+ "example": "**Worked example:** price $7.41 ÷ NAV $6.94 = **1.07× NAV**; buy at or below $5.55.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": 0.153835457,
+  "eps_now": -0.222508012,
+  "profit_then": 80816000.0,
+  "profit_now": -146580000.0,
+  "price_growth": 0.020923183,
+  "price_change_1y": -0.215873016,
+  "pe_change": null,
+  "pe_now": null,
+  "roe": -0.10276,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "n/m",
+  "comment": "Not comparable: a developer, valued on its study NAV, not profits. Price +2%/yr. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "CAD",
+  "unit": "m"
+ },
+ "notes": [],
+ "sources": [
+  "Rook I updated FS economics, 1 Aug 2024 (2023 dollars, after-tax NPV 8%)",
+  "Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "NEM",
+  "next": "PAAS"
+ },
+ "chart": "lists/core/NXE.chart.json"
+}

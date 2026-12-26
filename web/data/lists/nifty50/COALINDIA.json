@@ -1,0 +1,592 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "COALINDIA",
+ "display_ticker": "COALINDIA",
+ "name": "Coal India Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch – capped at blue",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance COALINDIA.NS"
+ },
+ "screener_url": "https://www.screener.in/company/COALINDIA/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹383.00",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹703.74",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+46%",
+   "caption": "at no growth · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹853.45",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "−15.7%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹383.00** (24 Dec 2026) Coal India Ltd. is worth **₹703.74** a share with no growth. The price needs earnings to grow **−15.7%** a year for 5 years – **Watch – capped at blue**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 853.446776,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 703.741862,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 1032.34253,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1494.98502,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1788.37307,
+   "kind": "sell"
+  }
+ ],
+ "price": 383.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    511.004642,
+    615.373073,
+    740.66332,
+    890.023717,
+    1066.90911,
+    1275.0952,
+    1518.69292
+   ],
+   [
+    579.382726,
+    703.741862,
+    853.446776,
+    1032.34253,
+    1244.6503,
+    1494.98502,
+    1788.37307
+   ],
+   [
+    647.76081,
+    792.110651,
+    966.230231,
+    1174.66135,
+    1422.3915,
+    1714.87485,
+    2058.05321
+   ]
+  ],
+  "gaps": [
+   [
+    0.334215775,
+    0.606718206,
+    0.933846788,
+    1.32382171,
+    1.78566346,
+    2.32923028,
+    2.96525568
+   ],
+   [
+    0.512748632,
+    0.837446114,
+    1.22832056,
+    1.69541132,
+    2.2497397,
+    2.90335515,
+    3.66938137
+   ],
+   [
+    0.691281489,
+    1.06817402,
+    1.52279434,
+    2.06700092,
+    2.71381593,
+    3.47748001,
+    4.37350707
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      476.882725
+     ],
+     [
+      -9.23728814,
+      491.234431
+     ],
+     [
+      -8.47457627,
+      506.031633
+     ],
+     [
+      -7.71186441,
+      521.285171
+     ],
+     [
+      -6.94915254,
+      537.006065
+     ],
+     [
+      -6.18644068,
+      553.205515
+     ],
+     [
+      -5.42372881,
+      569.894898
+     ],
+     [
+      -4.66101695,
+      587.085778
+     ],
+     [
+      -3.89830508,
+      604.789899
+     ],
+     [
+      -3.13559322,
+      623.019193
+     ],
+     [
+      -2.37288136,
+      641.785776
+     ],
+     [
+      -1.61016949,
+      661.101954
+     ],
+     [
+      -0.847457627,
+      680.980221
+     ],
+     [
+      -0.0847457627,
+      701.433264
+     ],
+     [
+      0.677966102,
+      722.47396
+     ],
+     [
+      1.44067797,
+      744.115383
+     ],
+     [
+      2.20338983,
+      766.370798
+     ],
+     [
+      2.96610169,
+      789.253672
+     ],
+     [
+      3.72881356,
+      812.777665
+     ],
+     [
+      4.49152542,
+      836.956642
+     ],
+     [
+      5.25423729,
+      861.804665
+     ],
+     [
+      6.01694915,
+      887.336
+     ],
+     [
+      6.77966102,
+      913.565119
+     ],
+     [
+      7.54237288,
+      940.506696
+     ],
+     [
+      8.30508475,
+      968.175616
+     ],
+     [
+      9.06779661,
+      996.586969
+     ],
+     [
+      9.83050847,
+      1025.75606
+     ],
+     [
+      10.5932203,
+      1055.69839
+     ],
+     [
+      11.3559322,
+      1086.4297
+     ],
+     [
+      12.1186441,
+      1117.96593
+     ],
+     [
+      12.8813559,
+      1150.32322
+     ],
+     [
+      13.6440678,
+      1183.51796
+     ],
+     [
+      14.4067797,
+      1217.56673
+     ],
+     [
+      15.1694915,
+      1252.48635
+     ],
+     [
+      15.9322034,
+      1288.29385
+     ],
+     [
+      16.6949153,
+      1325.00648
+     ],
+     [
+      17.4576271,
+      1362.64174
+     ],
+     [
+      18.220339,
+      1401.21733
+     ],
+     [
+      18.9830508,
+      1440.75117
+     ],
+     [
+      19.7457627,
+      1481.26144
+     ],
+     [
+      20.5084746,
+      1522.76653
+     ],
+     [
+      21.2711864,
+      1565.28507
+     ],
+     [
+      22.0338983,
+      1608.83591
+     ],
+     [
+      22.7966102,
+      1653.43815
+     ],
+     [
+      23.559322,
+      1699.11112
+     ],
+     [
+      24.3220339,
+      1745.87439
+     ],
+     [
+      25.0847458,
+      1793.74777
+     ],
+     [
+      25.8474576,
+      1842.7513
+     ],
+     [
+      26.6101695,
+      1892.90527
+     ],
+     [
+      27.3728814,
+      1944.23023
+     ],
+     [
+      28.1355932,
+      1996.74693
+     ],
+     [
+      28.8983051,
+      2050.47642
+     ],
+     [
+      29.6610169,
+      2105.43996
+     ],
+     [
+      30.4237288,
+      2161.65908
+     ],
+     [
+      31.1864407,
+      2219.15555
+     ],
+     [
+      31.9491525,
+      2277.95139
+     ],
+     [
+      32.7118644,
+      2338.06889
+     ],
+     [
+      33.4745763,
+      2399.53057
+     ],
+     [
+      34.2372881,
+      2462.35924
+     ],
+     [
+      35.0,
+      2526.57793
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 383.0,
+    "label": "price ₹383.00",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   21.73,
+   22.59,
+   14.95,
+   11.34,
+   28.34,
+   27.12,
+   20.61,
+   28.17,
+   51.54,
+   60.69,
+   57.61,
+   50.46
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   2.36546208,
+   1.12643823,
+   0.484438973,
+   0.852947814,
+   1.39084677
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹51.91",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹54.13",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹49.69",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹74.77",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹703.74 / ₹1,032.34 / ₹1,494.99",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "−15.7%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "5.9",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "110%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$25.1bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "BUY",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 54.13 and 5-year average 49.69.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹51.91 (cyclical: average of 12-month EPS 54.13 and 5-year average 49.69) × 12.1 (no-growth multiple at 12%) + ₹74.77 net cash = **₹703.74**. To be worth ₹383.00, earnings must grow **−15.7%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.07,
+  "profit_growth": -0.01,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 31723.0,
+  "profit_now": 33471.0,
+  "price_growth": 0.02,
+  "price_change_1y": -0.05,
+  "pe_change": 0.0936917383,
+  "pe_now": 7.07,
+  "roe": 0.38,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "C",
+  "comment": "Profits -1%/yr vs price +2%/yr – P/E up 9% in 3 years. Watch / hold on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/COALINDIA/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Signal capped at blue: cyclical."
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/COALINDIA/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "CIPLA",
+  "next": "DRREDDY"
+ },
+ "chart": "lists/nifty50/COALINDIA.chart.json"
+}

@@ -1,0 +1,539 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "tech",
+ "list_title": "Tech",
+ "as_of": "2026-12-26",
+ "ticker": "AMZN",
+ "display_ticker": "AMZN",
+ "name": "Amazon",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "Q3-26",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-10-29",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance AMZN"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$274.21",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "$93.03",
+   "caption": "13.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−195%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $116.78",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+25.9%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **$274.21** (24 Dec 2026) Amazon is worth **$93.03** a share with no growth. The price needs earnings to grow **+25.9%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 116.775406,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 93.0326912,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 145.161865,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 218.617664,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 265.222489,
+   "kind": "sell"
+  }
+ ],
+ "price": 274.209991,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    62.4246468,
+    78.9501957,
+    98.8021767,
+    122.481865,
+    150.539367,
+    183.575908,
+    222.246123
+   ],
+   [
+    73.3214134,
+    93.0326912,
+    116.775406,
+    145.161865,
+    178.864296,
+    218.617664,
+    265.222489
+   ],
+   [
+    84.21818,
+    107.115187,
+    134.748635,
+    167.841865,
+    207.189224,
+    253.659419,
+    308.198854
+   ]
+  ],
+  "gaps": [
+   [
+    -0.772347293,
+    -0.712081258,
+    -0.639684258,
+    -0.55332822,
+    -0.451006995,
+    -0.330528011,
+    -0.189503921
+   ],
+   [
+    -0.732608527,
+    -0.660724649,
+    -0.574138763,
+    -0.470617886,
+    -0.347710509,
+    -0.202736331,
+    -0.0327759857
+   ],
+   [
+    -0.692869762,
+    -0.609368039,
+    -0.508593269,
+    -0.387907552,
+    -0.244414023,
+    -0.0749446519,
+    0.12395195
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 10% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share ($)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      57.0863703
+     ],
+     [
+      -9.23728814,
+      59.3587531
+     ],
+     [
+      -8.47457627,
+      61.7019699
+     ],
+     [
+      -7.71186441,
+      64.1177469
+     ],
+     [
+      -6.94915254,
+      66.6078387
+     ],
+     [
+      -6.18644068,
+      69.1740284
+     ],
+     [
+      -5.42372881,
+      71.818128
+     ],
+     [
+      -4.66101695,
+      74.5419784
+     ],
+     [
+      -3.89830508,
+      77.3474501
+     ],
+     [
+      -3.13559322,
+      80.2364426
+     ],
+     [
+      -2.37288136,
+      83.2108855
+     ],
+     [
+      -1.61016949,
+      86.2727383
+     ],
+     [
+      -0.847457627,
+      89.4239905
+     ],
+     [
+      -0.0847457627,
+      92.6666624
+     ],
+     [
+      0.677966102,
+      96.0028045
+     ],
+     [
+      1.44067797,
+      99.4344985
+     ],
+     [
+      2.20338983,
+      102.963857
+     ],
+     [
+      2.96610169,
+      106.593025
+     ],
+     [
+      3.72881356,
+      110.324177
+     ],
+     [
+      4.49152542,
+      114.159521
+     ],
+     [
+      5.25423729,
+      118.101297
+     ],
+     [
+      6.01694915,
+      122.151776
+     ],
+     [
+      6.77966102,
+      126.313263
+     ],
+     [
+      7.54237288,
+      130.588095
+     ],
+     [
+      8.30508475,
+      134.978642
+     ],
+     [
+      9.06779661,
+      139.487308
+     ],
+     [
+      9.83050847,
+      144.11653
+     ],
+     [
+      10.5932203,
+      148.868777
+     ],
+     [
+      11.3559322,
+      153.746554
+     ],
+     [
+      12.1186441,
+      158.7524
+     ],
+     [
+      12.8813559,
+      163.888888
+     ],
+     [
+      13.6440678,
+      169.158626
+     ],
+     [
+      14.4067797,
+      174.564255
+     ],
+     [
+      15.1694915,
+      180.108453
+     ],
+     [
+      15.9322034,
+      185.793934
+     ],
+     [
+      16.6949153,
+      191.623445
+     ],
+     [
+      17.4576271,
+      197.59977
+     ],
+     [
+      18.220339,
+      203.72573
+     ],
+     [
+      18.9830508,
+      210.004182
+     ],
+     [
+      19.7457627,
+      216.438017
+     ],
+     [
+      20.5084746,
+      223.030166
+     ],
+     [
+      21.2711864,
+      229.783595
+     ],
+     [
+      22.0338983,
+      236.701307
+     ],
+     [
+      22.7966102,
+      243.786345
+     ],
+     [
+      23.559322,
+      251.041786
+     ],
+     [
+      24.3220339,
+      258.470747
+     ],
+     [
+      25.0847458,
+      266.076383
+     ],
+     [
+      25.8474576,
+      273.861887
+     ],
+     [
+      26.6101695,
+      281.830491
+     ],
+     [
+      27.3728814,
+      289.985464
+     ],
+     [
+      28.1355932,
+      298.330118
+     ],
+     [
+      28.8983051,
+      306.867799
+     ],
+     [
+      29.6610169,
+      315.601897
+     ],
+     [
+      30.4237288,
+      324.535839
+     ],
+     [
+      31.1864407,
+      333.673094
+     ],
+     [
+      31.9491525,
+      343.017169
+     ],
+     [
+      32.7118644,
+      352.571613
+     ],
+     [
+      33.4745763,
+      362.340015
+     ],
+     [
+      34.2372881,
+      372.326006
+     ],
+     [
+      35.0,
+      382.533256
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 274.209991,
+    "label": "price $274.21",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 25.8811486,
+    "y": 274.209991,
+    "label": "needs +25.9%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "$7.56",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−$6.04",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "10% · 13.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "$93.03 / $145.16 / $218.62",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+25.9%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "37.1",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$3,001.8bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: the latest reported earnings, annualised.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 10% (no-growth multiple 13.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS $7.56 × 13.1 (no-growth multiple at 10%) − $6.04 net debt = **$93.03**. To be worth $274.21, earnings must grow **+25.9%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.11673731,
+  "profit_growth": 0.571152658,
+  "eps_then": 2.93027063,
+  "eps_now": 7.23790886,
+  "profit_then": 30425000000.0,
+  "profit_now": 77670000000.0,
+  "price_growth": 0.343129479,
+  "price_change_1y": 0.180006824,
+  "pe_change": -0.26935609,
+  "pe_now": 22.16734,
+  "roe": 0.27416,
+  "base_label": "FY23",
+  "latest_label": "FY25",
+  "years": 2.00136893,
+  "grade": "A",
+  "comment": "Profits +57%/yr vs price +34%/yr – P/E down 27% in 2 years. Expensive on the value report. FY22 was a loss, so this starts from FY23",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Diluted shares derived as net income ÷ EPS $1.89"
+ ],
+ "sources": [
+  "Amazon Q3-2026 release; 10-Q analysis (sec-api)",
+  "Value vs Price – tech, chips & energy report, 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "AMD",
+  "next": "ASML"
+ },
+ "chart": "lists/tech/AMZN.chart.json"
+}

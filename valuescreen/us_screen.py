@@ -16,18 +16,17 @@ Shortlist: green, grade A or B, cash conversion at least 70% (or a financial), a
 from __future__ import annotations
 
 import datetime as dt
-import html
+import logging
 import math
-import statistics
+import time
+import warnings
 from pathlib import Path
 
 from scipy.optimize import brentq
 
-from . import asset_quality, page, screening
+from . import asset_quality, price_chart, screening
 from . import profit_vs_price as pvp
-from . import style as S
 from .models import dcf_factor
-from .wording import money
 
 CYCLICAL = {"Energy", "Materials"}
 FINANCIAL = {"Financials"}
@@ -258,127 +257,54 @@ def sort_key(r):
     return (g is None, g if g is not None else 0)
 
 
-# ------------------------------------------------------------------------------------------------- report
-def _e(x):
-    return html.escape(str(x), quote=True)
-
-
-def _num(x):
-    return "" if x is None else f"{x:.6g}"
-
-
-def _pct(x, nd=0):
-    return "–" if x is None else S.pct(x, nd)
-
-
-def _row(r, in_files, pages=frozenset()):
-    star = ' <span class="tag">in your files</span>' if r["ticker"] in in_files else ""
-    flags = " ".join(f"[{_e(f)}]" for f in r["flags"])
-    edgar = (f' · <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={r["cik"]}&type=10-Q" target="_blank" '
-             f'rel="noopener">filings</a>' if r.get("cik") else "")
-    if r["ticker"] in pages:   # an interesting company: its own page with the screen's working and the charts
-        edgar += f' · <a href="us-screen/{_e(r["ticker"])}.html"><b>page</b></a>'
-    text = f"{r['ticker']} {r['name']} {r['sector']} {r.get('industry') or ''}".lower()
-    g = r.get("implied_growth")
-    grade = r.get("grade", "n/m")
-    quality = (f"P/B {r['pb']:.1f} · fair {r['fair_pb']:.1f}" if r.get("pb") is not None and r.get("fair_pb") is not None
-               else "–" if r.get("cash_conversion") is None else f"cash {r['cash_conversion']*100:.0f}%")
-    aq = r.get("asset_quality") or {}
-    loans = " · ".join(x for x in (f"nonaccrual {S.pct(aq['nonaccrual'], 2, signed=False)}" if aq.get("nonaccrual") is not None else "",
-                                   f"NCO {S.pct(aq['nco_rate'], 2, signed=False)}" if aq.get("nco_rate") is not None else "") if x)
-    if loans:
-        quality += f"<br><small>{loans}</small>"
-    return f"""<tr data-signal="{r.get('signal', 'grey')}" data-sector="{_e(r['sector'])}" data-index="{_e(' '.join(r['indexes']))}" data-text="{_e(text)}">
-<td data-v="{_e(r['ticker'])}"><a href="https://finance.yahoo.com/quote/{_e(r['yahoo'])}" target="_blank" rel="noopener"><b>{_e(r['ticker'])}</b></a>{star}{edgar}<br><small>{_e(r['name'])}</small>{f'<br><span class="flags">{flags}</span>' if flags else ''}</td>
-<td data-v="{ {'green': 0, 'blue': 1, 'red': 2}.get(r.get('signal'), 3)}"><span class="pill {r.get('signal', 'grey')}">{_e(r.get('action', ''))}</span></td>
-<td data-v="{_num(g)}"><b>{'–' if g is None else S.pct(g, 1) + '/yr'}</b></td>
-<td data-v="{_e(r['sector'])}">{_e(r['sector'])}<br><small>{_e(' · '.join(i.replace('Nasdaq-100', 'NDX') for i in r['indexes']))}</small></td>
-<td data-v="{_num(r.get('price'))}">{money(r.get('price'), 'USD')}<br><small>{_e(r.get('price_date') or '')}</small></td>
-<td data-v="{_num(r.get('market_value_bn'))}">{'–' if r.get('market_value_bn') is None else f"${r['market_value_bn']:,.0f}bn"}</td>
-<td data-v="{_num(r.get('v0'))}">{money(r.get('v0'), 'USD')}<br><small>MoS {_pct(r.get('mos'))}</small></td>
-<td data-v="{_num(r.get('pe'))}">{'–' if not r.get('pe') else f"{r['pe']:.1f}"}</td>
-<td data-v="{_num(r.get('fcf_yield'))}">{_pct(r.get('fcf_yield'), 1)}</td>
-<td data-v="{_num(r.get('roe'))}">{_pct(r.get('roe'), 0)}</td>
-<td data-v="{_num(r.get('cash_conversion') if r.get('pb') is None else r.get('pb'))}">{quality}</td>
-<td data-v="{_num(r.get('share_change_3y'))}">{_pct(r.get('share_change_3y'))}</td>
-<td data-v="{_num(r.get('debt_ebitda'))}">{'–' if r.get('debt_ebitda') is None else f"{r['debt_ebitda']:.1f}x"}</td>
-<td data-v="{'ABCDn'.index(grade[0])}" class="c grade g{grade.replace('/', '')}">{_e(grade)}</td>
-<td data-v="{_num(r.get('price_change_1y'))}">{_pct(r.get('price_change_1y'))}</td></tr>"""
-
-
-HEAD = """<tr><th>Ticker</th><th>Signal</th><th>Growth needed</th><th>Sector / index</th><th>Price</th><th>Mkt value</th>
-<th>No-growth value</th><th>P/E</th><th>FCF yield</th><th>ROE</th><th>Quality</th><th>Shares 3 yrs</th><th>Debt / EBITDA</th>
-<th>Grade</th><th>1 yr</th></tr>"""
-
-def sector_table(rows):
-    """Median growth needed by sector – where the market is cheap or stretched."""
-    out = []
-    for sector in sorted({r["sector"] for r in rows if r["sector"]}):
-        gs = [r["implied_growth"] for r in rows if r["sector"] == sector and r.get("implied_growth") is not None]
-        n = sum(1 for r in rows if r["sector"] == sector)
-        green = sum(1 for r in rows if r["sector"] == sector and r.get("signal") == "green")
-        med = statistics.median(gs) if gs else None
-        out.append((med if med is not None else 9, f"<tr><td>{_e(sector)}</td><td>{n}</td><td>{'–' if med is None else S.pct(med, 1)}</td>"
-                                                   f"<td>{green}</td></tr>"))
-    body = "".join(row for _, row in sorted(out))
-    return (f'<table class="sectors"><tr><th>Sector</th><th>Companies</th><th>Median growth needed</th><th>Cheap (green)</th></tr>'
-            f"{body}</table>")
-
-
+# ------------------------------------------------------------------------------------------------- company pages
 US_SCREEN_TAIL = ("Insider ownership is shown (US companies have no promoter group), not flagged. EPS from SEC filings, "
                   "diluted and put on today's share basis. The shortlist, the near misses and every green signal have a page "
                   "with the working and up to 20 years of prices.")
 
 
-def build(rows, path: Path, as_of: dt.date, in_files: set, notes: list[str], cfg: dict, screen_rows=None, pages=frozenset(),
-          backtest=None):
-    """The screen page. With `screen_rows` (growth_screen.rows_us) it opens with the growth-at-a-value-price screen;
-    `pages` are the tickers that have a page in us-screen/ (us_pages.py); `backtest` (backtest.run_us results) goes
-    below the screen."""
-    from .html_report import answer_html, backtest_html, growth_screen_html  # noqa: PLC0415
-    href = lambda t: f"us-screen/{t}.html" if t in pages else None  # noqa: E731
-    screen_html = growth_screen_html(screen_rows or [], cfg, key="us_growth_screen", owners="Insiders", tail=US_SCREEN_TAIL,
-                                     href=href, panel=True)   # the settings panel (assets/screen.js)
-    bt_html = backtest_html(backtest or [], cfg, "S&P 500", href=href, panel=bool(screen_html)) if screen_html else ""
-    answer = answer_html(screen_rows or [], backtest or [], "S&P 500", href=href)
-    bt_link = ' · <a href="#backtest">Backtest</a>' if bt_html else ""
-    toc = (f'<nav class="toc">Contents: <a href="#screen">Screen</a> · <a href="#sum">All companies</a>{bt_link}</nav>\n'
-           if screen_html else "")
-    screen_block = toc + screen_html + "\n" if screen_html else ""
-    counts = {s: sum(1 for r in rows if r.get("signal") == s) for s in ("green", "blue", "red", "grey")}
-    short = shortlist(rows)
-    short_html = ", ".join(f'<b>{_e(r["ticker"])}</b> ({S.pct(r["implied_growth"], 1)}, {r["grade"]})' for r in short) or "none"
-    sectors = sorted({r["sector"] for r in rows if r["sector"]})
+def insiders(symbols: list[str]) -> dict[str, float]:
+    """{Yahoo symbol: share of the company held by insiders} – only for the companies that get a page (one call each)."""
+    import yfinance as yf  # noqa: PLC0415
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)
+    out = {}
+    for sym in symbols:
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                v = (yf.Ticker(sym).info or {}).get("heldPercentInsiders")
+        except Exception:  # noqa: BLE001 - one missing figure must not stop the run
+            v = None
+        if v is not None:
+            out[sym] = float(v)
+        time.sleep(0.3)
+    return out
 
-    def buttons(key, values):
-        return f'<button class="on" data-k="{key}" data-v="all">All</button>' + "".join(
-            f'<button data-k="{key}" data-v="{_e(v)}">{_e(label)}</button>' for v, label in values)
-    body = f"""
-<h1>S&amp;P 500 and Nasdaq-100 – quick screen</h1>
-<p class="sub">{len(rows)} companies · run {as_of:%d %b %Y} · <span class="pos">{counts['green']} cheap</span>, {counts['blue']} watch / hold,
-<span class="neg">{counts['red']} expensive or loss-making</span>, {counts['grey']} not valued</p>
-{answer}
-<details class="method"><summary>How the values are worked out</summary><p class="method"><b>How it works.</b> Official figures from each company's SEC filings (Yahoo for the few foreign filers): the last
-twelve months' net income ÷ shares, plus net cash. Value with no growth = EPS × {dcf_factor(0.0, cfg, RATE):.1f} + net cash;
-<b>growth needed</b> = the yearly growth for 5 years (15x exit, 10% return) that makes the value equal the price.
-Green ≤ 5% a year, blue 5–25%, red ≥ 25% or no earnings. Financials use book value × 5-year ROE (no net cash), energy and materials
-average the 12-month and 5-year EPS and are capped at blue, real estate is not valued, and cash conversion below 70% caps at blue.
-Lenders: book value less nonaccrual loans the allowance doesn't cover; nonaccrual loans above 2% of loans, an allowance below
-them, or net charge-offs (NCO) up by half on a year earlier cap at blue.
-Grade = profit growth vs price growth over about 3 years (A = P/E fell 25%+ … D = rose a third+). A filter, not a verdict.</p></details>
-{screen_block}<div class="short"><b>Cheapest on value alone</b> (green, grade A or B, cash conversion ≥ 70%, no debt, dilution, one-off or bad-loan flags): {short_html}</div>
-<h3>By sector</h3>{sector_table(rows)}
-<div class="controls"><span class="lab">Signal</span>{buttons('signal', [('green', 'Cheap'), ('blue', 'Watch / hold'), ('red', 'Expensive'), ('grey', 'Not valued')])}
-<span class="lab">Index</span>{buttons('index', [('S&P 500', 'S&P 500'), ('Nasdaq-100', 'Nasdaq-100')])}
-<span class="lab">Sector</span>{buttons('sector', [(s, s) for s in sectors])}
-<input id="q" type="search" placeholder="Search ticker, name, industry"><span class="lab" id="count"></span></div>
-<div class="wrap"><table class="sum" id="sum"><thead>{HEAD}</thead><tbody>{''.join(_row(r, in_files, pages) for r in rows)}</tbody></table></div>
-<ul class="small">{''.join(f'<li>{_e(n)}</li>' for n in notes)}</ul>
-{bt_html}
-<footer>Prices in US$ from Yahoo; fundamentals from SEC EDGAR company facts.</footer>
-"""
-    html_page = page.document("US large caps – quick screen", page.report_css() + page.asset("screen-us.css"), body,
-                              scripts=f"<script>{page.asset('screen-us.js')}</script>")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html_page, encoding="utf-8")
-    return path
+
+def interesting(screen_rows: list[dict]) -> list[str]:
+    """Shortlist, near misses and green signals."""
+    return [r["ticker"] for r in screen_rows if r["tier"] or r["signal"] == "green"]
+
+
+def value_lines_input(r: dict, cfg: dict, rate: float) -> dict:
+    """What the growth model's price-chart lines need: the value with no growth, the buy level (the value at the green
+    growth limit) and the sell level (at the red one), from the screen's own EPS and net cash."""
+    z, eps, nc = cfg["zones"], r.get("eps"), r.get("nc") or 0.0
+    if not eps or eps <= 0:
+        return {"model": None, "price_ccy": "USD"}
+    value = lambda g: eps * dcf_factor(g, cfg, rate) + nc  # noqa: E731
+    return {"model": "growth", "price_ccy": "USD", "v0": r.get("v0"), "buy_level": value(z["growth_buy"]),
+            "call_level": value(z["growth_sell"]), "growth_buy": z["growth_buy"]}
+
+
+def page_charts(us_rows: list[dict], tickers: list[str], con, cfg: dict, years: int) -> dict:
+    """{ticker: price-chart data} for the companies with a page: up to `years` of prices from `con` (the price-history
+    database) with the growth model's value lines."""
+    by_t = {r["ticker"]: r for r in us_rows}
+    out = {}
+    for t in tickers:
+        chart = price_chart.payload(con, by_t[t]["yahoo"], value_lines_input(by_t[t], cfg, RATE), {"period": {}}, long_years=years)
+        if chart:
+            chart["max_range"] = True
+            out[t] = chart
+    return out

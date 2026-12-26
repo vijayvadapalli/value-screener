@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 885.0
+  value: 880.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance INDHOTEL.NS
 shares_m: 1423.916
 v2:

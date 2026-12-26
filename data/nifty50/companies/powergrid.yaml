@@ -13,9 +13,9 @@ balance:
   cash: 49333.1
   debt: 1515581.0
 price:
-  value: 268.2
+  value: 267.8
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance POWERGRID.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/POWERGRID/consolidated/'

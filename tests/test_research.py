@@ -71,14 +71,6 @@ def test_load_weeks(tmp_path):
     assert weeks[0]["date"] == dt.date(2026, 11, 8) and R.load_weeks(tmp_path / "none") == []
 
 
-def test_publish_refuses_private_paths(tmp_path):
-    f = tmp_path / "private" / "research.html"
-    f.parent.mkdir()
-    f.write_text("x")
-    with pytest.raises(loader.ValidationError):
-        loader.publish(f, "research", ".html")
-
-
 def test_weekly_steps_cover_the_routine():
     import importlib.util
     spec = importlib.util.spec_from_file_location("weekly", loader.ROOT / "tools" / "weekly.py")

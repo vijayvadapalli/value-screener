@@ -1,0 +1,573 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "ICICIAMC",
+ "display_ticker": "ICICIAMC",
+ "name": "ICICI Prudential Asset Management Company Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance ICICIAMC.NS"
+ },
+ "screener_url": "https://www.screener.in/company/ICICIAMC/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹2,960.00",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹867.64",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹1,074.15",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+31.2%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹2,960.00** (24 Dec 2026) ICICI Prudential Asset Management Company Ltd. is worth **₹867.64** a share with no growth. The price needs earnings to grow **+31.2%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 1074.15,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 867.639581,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 1320.92773,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1959.11983,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 2363.83392,
+   "kind": "sell"
+  }
+ ],
+ "price": 2960.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    601.768254,
+    745.73927,
+    918.57088,
+    1124.60606,
+    1368.61058,
+    1655.79285,
+    1991.82369
+   ],
+   [
+    696.092391,
+    867.639581,
+    1074.15,
+    1320.92773,
+    1613.79564,
+    1959.11983,
+    2363.83392
+   ],
+   [
+    790.416529,
+    989.539892,
+    1229.72912,
+    1517.2494,
+    1858.98071,
+    2262.44681,
+    2735.84415
+   ]
+  ],
+  "gaps": [
+   [
+    -0.796699914,
+    -0.748061058,
+    -0.689672,
+    -0.620065522,
+    -0.537631562,
+    -0.440610525,
+    -0.327086591
+   ],
+   [
+    -0.764833652,
+    -0.70687852,
+    -0.637111486,
+    -0.553740633,
+    -0.454798769,
+    -0.338135193,
+    -0.20140746
+   ],
+   [
+    -0.732967389,
+    -0.665695982,
+    -0.584550973,
+    -0.487415744,
+    -0.371965976,
+    -0.235659861,
+    -0.0757283286
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      554.698781
+     ],
+     [
+      -9.23728814,
+      574.496241
+     ],
+     [
+      -8.47457627,
+      594.908238
+     ],
+     [
+      -7.71186441,
+      615.949729
+     ],
+     [
+      -6.94915254,
+      637.635914
+     ],
+     [
+      -6.18644068,
+      659.982241
+     ],
+     [
+      -5.42372881,
+      683.004409
+     ],
+     [
+      -4.66101695,
+      706.718365
+     ],
+     [
+      -3.89830508,
+      731.140312
+     ],
+     [
+      -3.13559322,
+      756.286708
+     ],
+     [
+      -2.37288136,
+      782.174268
+     ],
+     [
+      -1.61016949,
+      808.819967
+     ],
+     [
+      -0.847457627,
+      836.241039
+     ],
+     [
+      -0.0847457627,
+      864.454986
+     ],
+     [
+      0.677966102,
+      893.479571
+     ],
+     [
+      1.44067797,
+      923.332828
+     ],
+     [
+      2.20338983,
+      954.033057
+     ],
+     [
+      2.96610169,
+      985.598833
+     ],
+     [
+      3.72881356,
+      1018.049
+     ],
+     [
+      4.49152542,
+      1051.40269
+     ],
+     [
+      5.25423729,
+      1085.67929
+     ],
+     [
+      6.01694915,
+      1120.89849
+     ],
+     [
+      6.77966102,
+      1157.08024
+     ],
+     [
+      7.54237288,
+      1194.24479
+     ],
+     [
+      8.30508475,
+      1232.41268
+     ],
+     [
+      9.06779661,
+      1271.60472
+     ],
+     [
+      9.83050847,
+      1311.84201
+     ],
+     [
+      10.5932203,
+      1353.14596
+     ],
+     [
+      11.3559322,
+      1395.53826
+     ],
+     [
+      12.1186441,
+      1439.0409
+     ],
+     [
+      12.8813559,
+      1483.67616
+     ],
+     [
+      13.6440678,
+      1529.46664
+     ],
+     [
+      14.4067797,
+      1576.43521
+     ],
+     [
+      15.1694915,
+      1624.60507
+     ],
+     [
+      15.9322034,
+      1673.99972
+     ],
+     [
+      16.6949153,
+      1724.64296
+     ],
+     [
+      17.4576271,
+      1776.55891
+     ],
+     [
+      18.220339,
+      1829.772
+     ],
+     [
+      18.9830508,
+      1884.30695
+     ],
+     [
+      19.7457627,
+      1940.18884
+     ],
+     [
+      20.5084746,
+      1997.44303
+     ],
+     [
+      21.2711864,
+      2056.09522
+     ],
+     [
+      22.0338983,
+      2116.17142
+     ],
+     [
+      22.7966102,
+      2177.69798
+     ],
+     [
+      23.559322,
+      2240.70155
+     ],
+     [
+      24.3220339,
+      2305.20914
+     ],
+     [
+      25.0847458,
+      2371.24806
+     ],
+     [
+      25.8474576,
+      2438.84597
+     ],
+     [
+      26.6101695,
+      2508.03086
+     ],
+     [
+      27.3728814,
+      2578.83105
+     ],
+     [
+      28.1355932,
+      2651.27522
+     ],
+     [
+      28.8983051,
+      2725.39235
+     ],
+     [
+      29.6610169,
+      2801.2118
+     ],
+     [
+      30.4237288,
+      2878.76325
+     ],
+     [
+      31.1864407,
+      2958.07674
+     ],
+     [
+      31.9491525,
+      3039.18266
+     ],
+     [
+      32.7118644,
+      3122.11173
+     ],
+     [
+      33.4745763,
+      3206.89504
+     ],
+     [
+      34.2372881,
+      3293.56404
+     ],
+     [
+      35.0,
+      3382.1505
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 2960.0,
+    "label": "price ₹2,960",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 31.2047251,
+    "y": 2960.0,
+    "label": "needs +31.2%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2021\n            \n            (S)",
+   "Mar 2022\n            \n            (S)",
+   "Mar 2023\n            \n            (S)",
+   "Mar 2024",
+   "Mar 2025"
+  ],
+  "eps": [
+   70.55,
+   82.37,
+   85.87,
+   116.12,
+   150.16
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   0.959839357,
+   0.916781293,
+   0.92348285
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹71.61",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹71.61",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹101.01",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹0.00",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹867.64 / ₹1,320.93 / ₹1,959.12",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+31.2%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "41.3",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$15.6bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 71.61.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), with no net-cash adjustment for a financial.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹71.61 (12-month EPS 71.61) × 12.1 (no-growth multiple at 12%) + ₹0.00 net cash = **₹867.64**. To be worth ₹2,960.00, earnings must grow **+31.2%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": -0.175833113,
+  "eps_then": 116.12,
+  "eps_now": 71.61,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": null,
+  "price_change_1y": 0.120957317,
+  "pe_change": null,
+  "pe_now": 41.3350091,
+  "roe": null,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "n/m",
+  "comment": "Not comparable: no price history. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Standalone quarters: Screener shows 4 of the last 4 quarters standalone (marked (S) – no consolidated figures for them), so the 12-month EPS mixes the two",
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash not yet added – set balance from StockAnalysis (cash & short-term investments − total debt incl. leases)"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/ICICIAMC/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "HUDCO",
+  "next": "ICICILIFE"
+ },
+ "chart": "lists/midcap150/ICICIAMC.chart.json"
+}

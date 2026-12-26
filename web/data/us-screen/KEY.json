@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "kind": "us-company",
+ "as_of": "2026-12-26",
+ "row": {
+  "ticker": "KEY",
+  "name": "KeyCorp",
+  "yahoo": "KEY",
+  "cik": 91576,
+  "sector": "Financials",
+  "industry": "Regional Banks",
+  "indexes": [
+   "S&P 500"
+  ],
+  "signal": "green",
+  "action": "Cheap",
+  "implied_growth": -0.0519263113,
+  "price": 18.1700001,
+  "price_date": "2026-12-24",
+  "price_change_1y": -0.14049193,
+  "market_value_bn": 19.1871525,
+  "eps": 1.74602571,
+  "basis": "financial: average of 12-month EPS and book value × 5-year ROE, no net cash",
+  "nc": 0.0,
+  "v0": 22.8809801,
+  "mos": 0.205890657,
+  "pe": 9.05054362,
+  "roe": 0.119040934,
+  "cash_conversion": 1.58798941,
+  "pb": 1.07738517,
+  "fair_pb": 1.15345826,
+  "nonaccrual": null,
+  "nco_rate": 0.00361969326,
+  "fcf_yield": 0.079011203,
+  "debt_ebitda": null,
+  "share_change_3y": 0.132103543,
+  "grade": "A",
+  "flags": [
+   "shares +13% in 3 years"
+  ],
+  "source": "SEC",
+  "in_files": false,
+  "page": "us-screen/KEY"
+ },
+ "screen": {
+  "ticker": "KEY",
+  "name": "KeyCorp",
+  "link": null,
+  "tier": "",
+  "missed": [
+   "growth",
+   "return"
+  ],
+  "guards": [
+   "a loss year in the window"
+  ],
+  "flags": [],
+  "shown": true,
+  "price": 18.1700001,
+  "eps": 1.74602571,
+  "nc": 0.0,
+  "pe": 10.4064906,
+  "pe_trailing": 9.05054362,
+  "eps_cagr_5y": 0.0365922878,
+  "eps_cagr_3y": -0.0765173093,
+  "every_year_positive": false,
+  "growth_needed": -0.0519263113,
+  "expected_return": 0.0758640429,
+  "assumed_growth": 0.0,
+  "promoters": 0.00301,
+  "pledged": null,
+  "state_owned": false,
+  "cyclical": false,
+  "financial": false,
+  "extra": null,
+  "roe": null,
+  "de": null,
+  "quality": "ROE 9%\nP/B 1.1\nfair 1.2",
+  "signal": "green",
+  "action": "Cheap"
+ },
+ "screen_rules": {
+  "min_eps_cagr": 0.15,
+  "min_return": 0.1,
+  "years": 5
+ },
+ "eps_history": {
+  "years": [
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "eps": [
+   0.8,
+   1.13,
+   1.71,
+   1.62,
+   1.27,
+   2.63,
+   1.93,
+   0.88,
+   -0.32,
+   1.52
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "green_growth": 0.05,
+ "sec_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=91576&type=10-K",
+ "yahoo_url": "https://finance.yahoo.com/quote/KEY",
+ "chart": "us-screen/KEY.chart.json"
+}

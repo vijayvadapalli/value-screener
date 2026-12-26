@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 420.23
+  value: 426.69
   currency: INR
-  date: '2026-12-22'
+  date: '2026-12-24'
   source: yfinance EMBASSY.NS
 shares_m: 947.024
 v2:

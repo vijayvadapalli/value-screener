@@ -9,7 +9,7 @@ The SEC file is only an input: once our companies' figures are in the database i
 database records when the figures were downloaded, and the file is fetched again after a week, with --refresh, or
 when new SEC fields are wanted.
 
-Writes output/us/US_Screen_<date>.html and copies it to reports/us-screen.html. The database is output/us/us_facts.sqlite
+Writes the page data to web/data/us-screen.json and web/data/us-screen/ (the app in web/ shows it). The database is output/us/us_facts.sqlite
 (rebuildable, not committed). Method: valuescreen/us_screen.py; figures: valuescreen/us_fundamentals.py.
 """
 from __future__ import annotations
@@ -24,8 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from valuescreen import backtest, factsdb, growth_screen, loader, pricedb, sec, us_pages, us_universe  # noqa: E402
+from valuescreen import backtest, factsdb, growth_screen, loader, pricedb, sec, us_universe  # noqa: E402
 from valuescreen import miner_screen  # noqa: E402
+from valuescreen.site import out as site_out, screens as site_screens  # noqa: E402
 from valuescreen import us_screen as us  # noqa: E402
 from valuescreen.us_fundamentals import wanted_tags  # noqa: E402
 
@@ -120,13 +121,14 @@ def load_splits(con, entries, log=print):
         time.sleep(0.2)
 
 
-def pages_for(rows: list[dict], screen_rows: list[dict], cfg: dict, today: dt.date) -> tuple[list[str], list]:
-    """The interesting companies' pages: insider ownership, up to 20 years of prices (output/prices.sqlite), the pages."""
+def pages_for(rows: list[dict], screen_rows: list[dict], cfg: dict) -> tuple[list[str], dict]:
+    """The companies that get a page, with insider ownership and up to 20 years of prices (output/prices.sqlite):
+    (tickers, {ticker: price-chart data})."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import update_history  # noqa: PLC0415
-    tickers = us_pages.interesting(screen_rows)
+    tickers = us.interesting(screen_rows)
     by_t = {r["ticker"]: r for r in rows}
-    held = us_pages.insiders([by_t[t]["yahoo"] for t in tickers])
+    held = us.insiders([by_t[t]["yahoo"] for t in tickers])
     for sr in screen_rows:
         if sr["ticker"] in by_t and by_t[sr["ticker"]]["yahoo"] in held:
             sr["promoters"] = held[by_t[sr["ticker"]]["yahoo"]]   # the owners column: insiders for US companies
@@ -134,8 +136,7 @@ def pages_for(rows: list[dict], screen_rows: list[dict], cfg: dict, today: dt.da
     pcon = pricedb.connect()
     update_history.update(pcon, {by_t[t]["yahoo"]: ["us-screen"] for t in tickers}, years, True, log=lambda *_: None)
     pcon.commit()
-    written = us_pages.build(rows, screen_rows, tickers, pcon, cfg, OUT, years, us.RATE)
-    return tickers, written
+    return tickers, us.page_charts(rows, tickers, pcon, cfg, years)
 
 
 def main():
@@ -159,21 +160,19 @@ def main():
 
     in_files = miner_screen.tickers_in_files(loader.company_folders().values())
     screen_rows = growth_screen.rows_us(rows, cfg)
-    tickers, written = pages_for(rows, screen_rows, cfg, today)
+    tickers, charts = pages_for(rows, screen_rows, cfg)
     print(f"Growth screen: {sum(r['tier'] == 'shortlist' for r in screen_rows)} shortlisted, "
-          f"{sum(r['tier'] == 'near miss' for r in screen_rows)} near misses · {len(written)} company pages")
+          f"{sum(r['tier'] == 'near miss' for r in screen_rows)} near misses · {len(tickers)} company pages")
     years = cfg["us_growth_screen"].get("backtest", [5, 4, 3, 2])
     bt = backtest.run_us(entries, con, cfg, backtest.INDEX_SYMBOL["us"], years=tuple(years)) if pricedb.DB.exists() else []
     print("Backtest: " + " · ".join(f"since {b['start']:%b %Y} {len(b['picks'])} picks" for b in bt))
-    path = us.build(rows, OUT / f"US_Screen_{today:%d%b%Y}.html", today, in_files, notes, cfg, screen_rows, set(tickers), bt)
-    published = loader.publish(path, "us", "-screen.html")
-    loader.publish_dir(OUT / us_pages.FOLDER, us_pages.FOLDER)
-    loader.publish_dir(OUT / "assets", "assets")
+    data = site_out.pages("US screen", site_screens.write_us, rows, today, in_files, notes, cfg, screen_rows, set(tickers), bt,
+                           charts)
+    print(f"Site data: {len(data)} files in web/data/")
     short = us.shortlist(rows)
     print(f"\n{len(rows)} screened. Shortlist ({len(short)}):")
     for r in short:
         print(f"  {r['ticker']:6} {r['name'][:32]:32} {r['sector'][:22]:22} needs {r['implied_growth']*100:+5.1f}%/yr  grade {r['grade']}")
-    print(f"\nReport: {path}\nPublished copy: {published}")
     return 0
 
 

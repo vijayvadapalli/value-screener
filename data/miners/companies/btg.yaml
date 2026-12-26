@@ -25,9 +25,9 @@ metals:
   aisc: 2602
 tax_rate: 0.3
 price:
-  value: 4.805
+  value: 4.9
   currency: USD
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance BTG
 sources:
 - B2Gold Q3-2026 MD&A and results (6-K exhibit 99.2), 4 Nov 2026

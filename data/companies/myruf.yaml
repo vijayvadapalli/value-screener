@@ -16,7 +16,7 @@ debt: 0
 price:
   value: 0.205
   currency: USD
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance MYRUF
 comment: Explorer – no resource study, no earnings. The price pays for exploration upside.
 sources:

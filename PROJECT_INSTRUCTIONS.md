@@ -88,7 +88,7 @@ Educational framework, not investment advice.
 
 ## 5. In this project
 - Run: `python -m valuescreen run --list core` (add `--live` for prices, `--technicals` for 200-day / RSI / MACD).
-  The report is `output/<List>_Value_vs_Price_<date>.html`, copied to `reports/<list>.html`.
+  The page data goes to `web/data/lists/<list>.json`; the app in `web/` shows it (`npm run dev` there, then `/core`).
 - Nifty 50: `python tools/fetch_screener.py nifty50`, then `python -m valuescreen run --list nifty50`.
 - Thresholds, tiers, discount rates and industry lists live in `config.yaml`; the rules in `valuescreen/rules.py`
   and `valuescreen/v2.py`.

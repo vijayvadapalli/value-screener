@@ -1,0 +1,5 @@
+# The old report pages whose address changed (Cloudflare reads this file; /core.html → /core needs no rule).
+/model-portfolio.html  /model/balanced   301
+/model-resources.html  /model/resources  301
+/model-portfolio       /model/balanced   301
+/model-resources       /model/resources  301

@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "oil",
+ "list_title": "Oil",
+ "as_of": "2026-12-26",
+ "ticker": "SU",
+ "display_ticker": "SU",
+ "name": "Suncor Energy Inc.",
+ "model": "cashflow",
+ "model_label": "Cash-flow (oil & gas)",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM Sep 26",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance SU.TO"
+ },
+ "screener_url": null,
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "C$97.20",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "C$69.68–C$92.26",
+   "caption": "10x–13x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−40%",
+   "caption": "at 10x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ C$55.74",
+   "caption": "20% margin at the cautious multiple",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **C$97.20** (24 Dec 2026) Suncor Energy Inc. is worth **C$69.68–C$92.26** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−40%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 55.74102,
+   "kind": "buy"
+  },
+  {
+   "label": "10x cautious",
+   "value": 69.676275,
+   "kind": "value"
+  },
+  {
+   "label": "13x fair",
+   "value": 92.2565895,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 182.577848,
+   "kind": "sell"
+  }
+ ],
+ "price": 97.1999969,
+ "price_ccy": "CAD",
+ "heat": {
+  "title": "Value by multiple (no metal re-pricing)",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "at today's prices"
+  ],
+  "values": [
+   [
+    69.676275
+   ],
+   [
+    84.729818
+   ],
+   [
+    107.310133
+   ],
+   [
+    144.94399
+   ],
+   [
+    182.577848
+   ]
+  ],
+  "gaps": [
+   [
+    -0.283165873
+   ],
+   [
+    -0.128294026
+   ],
+   [
+    0.104013744
+   ],
+   [
+    0.49119336
+   ],
+   [
+    0.878372976
+   ]
+  ]
+ },
+ "curve": null,
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "C$7.53",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "C$7.53",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−C$5.59",
+   "bold": false
+  },
+  {
+   "label": "Value at 10x / 13x / 25x",
+   "value": "C$69.68 / C$92.26 / C$182.58",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "13.7x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 10x",
+   "value": "−40%",
+   "bold": true
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**No re-pricing to spot**: earnings stay at the company's own realised prices.",
+  "**Value** = owner earnings × 10 (cautious) and × 13 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (14,514 − 5,849) × 1 ÷ 1,151.2m shares = **C$7.53** a share. × 10 − C$5.59 net debt = **C$69.68** (cautious); × 13 = **C$92.26** (fair). Price C$97.20.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.100817457,
+  "profit_growth": 0.151916606,
+  "eps_then": 6.42973517,
+  "eps_now": 9.4847824,
+  "profit_then": 8295000000.0,
+  "profit_now": 11122000000.0,
+  "price_growth": 0.351727691,
+  "price_change_1y": 0.644670042,
+  "pe_change": 0.55222353,
+  "pe_now": 10.329436,
+  "roe": 0.23455,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "D",
+  "comment": "Profits +15%/yr vs price +35%/yr – P/E up 55% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "CAD",
+  "unit": "m"
+ },
+ "notes": [
+  "DRAFT from Yahoo's statements (TTM Sep 26; normal basis FY22–FY25), not checked against the filings",
+  "Owner earnings = operating cash flow excluding working-capital moves − all capex (growth capex included, so conservative)",
+  "Valued on the 4-year average ('normal' oil and gas prices), not the latest twelve months – prices in 2026 include a spike",
+  "Balance sheet at 2026-09-30"
+ ],
+ "sources": [
+  "Yahoo Finance cash-flow statements and balance sheet via yfinance, fetched 2026-11-13 (unverified draft)"
+ ],
+ "neighbours": {
+  "previous": "SLB",
+  "next": "TOU"
+ },
+ "chart": "lists/oil/SU.chart.json"
+}

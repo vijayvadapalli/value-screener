@@ -1,0 +1,27 @@
+{
+ "sha256": "2ace3422f81ccc94d22ef4c197913f6ef46b9f776558f347fae8951fc70470ed",
+ "files": [
+  "src/app.css",
+  "src/embed/Embedded.svelte",
+  "src/embed/main.ts",
+  "src/lib/chart/payload.ts",
+  "src/lib/chart/price-chart.ts",
+  "src/lib/components/BandChart.svelte",
+  "src/lib/components/CurveChart.svelte",
+  "src/lib/components/EpsChart.svelte",
+  "src/lib/components/Grade.svelte",
+  "src/lib/components/HeatMap.svelte",
+  "src/lib/components/KvTable.svelte",
+  "src/lib/components/PriceChart.svelte",
+  "src/lib/components/RichText.svelte",
+  "src/lib/components/SignalBadge.svelte",
+  "src/lib/components/StatCards.svelte",
+  "src/lib/components/company/CompanyView.svelte",
+  "src/lib/components/company/ForwardTable.svelte",
+  "src/lib/components/company/PriceCasesTable.svelte",
+  "src/lib/components/company/ProfitVsPriceBlock.svelte",
+  "src/lib/format.ts",
+  "src/lib/heat.ts",
+  "src/lib/richtext.ts"
+ ]
+}

@@ -1,0 +1,618 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "IDFCFIRSTB",
+ "display_ticker": "IDFCFIRSTB",
+ "name": "IDFC First Bank Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance IDFCFIRSTB.NS"
+ },
+ "screener_url": "https://www.screener.in/company/IDFCFIRSTB/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹80.13",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹41.33",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−94%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹51.17",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+16.1%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹80.13** (24 Dec 2026) IDFC First Bank Ltd. is worth **₹41.33** a share with no growth. The price needs earnings to grow **+16.1%** a year for 5 years – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 51.1685669,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 41.3311679,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 62.9241528,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 93.3252843,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 112.604379,
+   "kind": "sell"
+  }
+ ],
+ "price": 80.13,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    28.6660328,
+    35.5242841,
+    43.7573482,
+    53.5721084,
+    65.195589,
+    78.8758991,
+    94.8831764
+   ],
+   [
+    33.1592888,
+    41.3311679,
+    51.1685669,
+    62.9241528,
+    76.8753065,
+    93.3252843,
+    112.604379
+   ],
+   [
+    37.6525448,
+    47.1380517,
+    58.5797857,
+    72.2761973,
+    88.555024,
+    107.774669,
+    130.325582
+   ]
+  ],
+  "gaps": [
+   [
+    -0.642255924,
+    -0.556666866,
+    -0.453920527,
+    -0.331435063,
+    -0.186377274,
+    -0.0156508282,
+    0.184115517
+   ],
+   [
+    -0.586181345,
+    -0.484198579,
+    -0.361430589,
+    -0.214724163,
+    -0.0406176653,
+    0.164673459,
+    0.405271177
+   ],
+   [
+    -0.530106766,
+    -0.411730292,
+    -0.268940651,
+    -0.0980132626,
+    0.105141944,
+    0.344997746,
+    0.626426837
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      26.4238158
+     ],
+     [
+      -9.23728814,
+      27.3668941
+     ],
+     [
+      -8.47457627,
+      28.3392468
+     ],
+     [
+      -7.71186441,
+      29.3415863
+     ],
+     [
+      -6.94915254,
+      30.3746366
+     ],
+     [
+      -6.18644068,
+      31.4391337
+     ],
+     [
+      -5.42372881,
+      32.5358253
+     ],
+     [
+      -4.66101695,
+      33.6654713
+     ],
+     [
+      -3.89830508,
+      34.8288433
+     ],
+     [
+      -3.13559322,
+      36.0267254
+     ],
+     [
+      -2.37288136,
+      37.2599138
+     ],
+     [
+      -1.61016949,
+      38.5292171
+     ],
+     [
+      -0.847457627,
+      39.8354565
+     ],
+     [
+      -0.0847457627,
+      41.1794654
+     ],
+     [
+      0.677966102,
+      42.5620903
+     ],
+     [
+      1.44067797,
+      43.9841899
+     ],
+     [
+      2.20338983,
+      45.4466363
+     ],
+     [
+      2.96610169,
+      46.9503141
+     ],
+     [
+      3.72881356,
+      48.4961211
+     ],
+     [
+      4.49152542,
+      50.0849684
+     ],
+     [
+      5.25423729,
+      51.71778
+     ],
+     [
+      6.01694915,
+      53.3954933
+     ],
+     [
+      6.77966102,
+      55.1190594
+     ],
+     [
+      7.54237288,
+      56.8894425
+     ],
+     [
+      8.30508475,
+      58.7076206
+     ],
+     [
+      9.06779661,
+      60.5745855
+     ],
+     [
+      9.83050847,
+      62.4913426
+     ],
+     [
+      10.5932203,
+      64.4589114
+     ],
+     [
+      11.3559322,
+      66.4783251
+     ],
+     [
+      12.1186441,
+      68.5506313
+     ],
+     [
+      12.8813559,
+      70.6768915
+     ],
+     [
+      13.6440678,
+      72.8581818
+     ],
+     [
+      14.4067797,
+      75.0955924
+     ],
+     [
+      15.1694915,
+      77.390228
+     ],
+     [
+      15.9322034,
+      79.743208
+     ],
+     [
+      16.6949153,
+      82.1556663
+     ],
+     [
+      17.4576271,
+      84.6287517
+     ],
+     [
+      18.220339,
+      87.1636278
+     ],
+     [
+      18.9830508,
+      89.7614732
+     ],
+     [
+      19.7457627,
+      92.4234813
+     ],
+     [
+      20.5084746,
+      95.150861
+     ],
+     [
+      21.2711864,
+      97.9448362
+     ],
+     [
+      22.0338983,
+      100.806646
+     ],
+     [
+      22.7966102,
+      103.737546
+     ],
+     [
+      23.559322,
+      106.738805
+     ],
+     [
+      24.3220339,
+      109.81171
+     ],
+     [
+      25.0847458,
+      112.957562
+     ],
+     [
+      25.8474576,
+      116.177678
+     ],
+     [
+      26.6101695,
+      119.473393
+     ],
+     [
+      27.3728814,
+      122.846054
+     ],
+     [
+      28.1355932,
+      126.297029
+     ],
+     [
+      28.8983051,
+      129.827697
+     ],
+     [
+      29.6610169,
+      133.439458
+     ],
+     [
+      30.4237288,
+      137.133724
+     ],
+     [
+      31.1864407,
+      140.911928
+     ],
+     [
+      31.9491525,
+      144.775517
+     ],
+     [
+      32.7118644,
+      148.725954
+     ],
+     [
+      33.4745763,
+      152.76472
+     ],
+     [
+      34.2372881,
+      156.893313
+     ],
+     [
+      35.0,
+      161.113247
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 80.13,
+    "label": "price ₹80.13",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 16.0557758,
+    "y": 80.13,
+    "label": "needs +16.1%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   3.0,
+   2.58,
+   -3.99,
+   -5.91,
+   0.85,
+   0.21,
+   3.75,
+   4.16,
+   2.04,
+   1.87
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   20.2954545,
+   1.43380282,
+   3.92352141,
+   9.70805369,
+   4.23153321
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹3.41",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹3.49",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹2.41",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹0.00",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹41.33 / ₹62.92 / ₹93.33",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+16.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "23.5",
+   "bold": false
+  },
+  {
+   "label": "Gross NPA · net NPA (Sep 2026)",
+   "value": "1.32% · 0.40%",
+   "bold": false
+  },
+  {
+   "label": "Provision coverage (approx.)",
+   "value": "70%",
+   "bold": false
+  },
+  {
+   "label": "Gross NPA change over 4 quarters",
+   "value": "-0.54 pts",
+   "bold": false
+  },
+  {
+   "label": "Loans the NPA % applies to",
+   "value": "₹335,642 cr – Screener.in standalone balance sheet, Loans n Advances, Sep 2026",
+   "bold": false
+  },
+  {
+   "label": "Bad loans not provided for, per share",
+   "value": "−₹1.56",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ adjusted book (fair = 5-yr ROE × no-growth multiple)",
+   "value": "1.44 · fair 0.73 (reported book 1.40)",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$7.3bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: financial: average of 12-month EPS 3.49 and adjusted book 55.54 (book 57.10 − bad loans not provided for 1.56) × 5-year ROE 6.0% = 3.33.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), with no net-cash adjustment for a financial.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue.",
+  "**Bad loans**: book value is cut by the bad loans not yet provided for (net NPA × loans). Net NPA above 2%, gross NPA above 5%, provision coverage below 60% or gross NPA rising by more than half a point in a year caps the signal at blue. Capital ratios are not checked – look them up."
+ ],
+ "example": "**Worked example:** EPS ₹3.41 (financial: average of 12-month EPS 3.49 and adjusted book 55.54 (book 57.10 − bad loans not provided for 1.56) × 5-year ROE 6.0% = 3.33) × 12.1 (no-growth multiple at 12%) + ₹0.00 net cash = **₹41.33**. To be worth ₹80.13, earnings must grow **+16.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": -0.067843866,
+  "eps_then": 4.16,
+  "eps_now": 3.49,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": 0.0246391894,
+  "price_change_1y": -0.0487891823,
+  "pe_change": 0.266752272,
+  "pe_now": 22.9598854,
+  "roe": 0.06,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "C",
+  "comment": "Profits -7%/yr vs price +2%/yr – P/E up 27% in 2 years. Watch / hold on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash not yet added – set balance from StockAnalysis (cash & short-term investments − total debt incl. leases)"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/IDFCFIRSTB/consolidated/; NPA figures from the standalone page: https://www.screener.in/company/IDFCFIRSTB/"
+ ],
+ "neighbours": {
+  "previous": "ICICILIFE",
+  "next": "INDHOTEL"
+ },
+ "chart": "lists/midcap150/IDFCFIRSTB.chart.json"
+}

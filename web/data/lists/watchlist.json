@@ -1,0 +1,1810 @@
+{
+ "schema": 1,
+ "kind": "list",
+ "list": "watchlist",
+ "title": "Watchlist",
+ "as_of": "2026-12-26",
+ "spot": {
+  "gold": 4131,
+  "silver": 52.86,
+  "copper": 6.4,
+  "uranium": 92.0
+ },
+ "previous_run": "2026-12-25",
+ "counts": {
+  "green": 6,
+  "blue": 14,
+  "red": 6,
+  "grey": 0
+ },
+ "grades": {
+  "A": 6,
+  "B": 5,
+  "C": 3,
+  "D": 4,
+  "n/m": 8
+ },
+ "tabbed": false,
+ "company_pages": true,
+ "companies": [
+  {
+   "ticker": "ABRA",
+   "display_ticker": "ABRA",
+   "name": "AbraSilver Resource",
+   "sector": "silver",
+   "model": "developer",
+   "model_label": "Developer – study NAV",
+   "price": 9.81,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$21.30",
+   "value_basis": "NAV",
+   "value_low": 21.2962283,
+   "margin_of_safety": 0.539355051,
+   "previous_margin_of_safety": 0.283690616,
+   "buy_level": 17.0369827,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **C$9.81** (24 Dec 2026) AbraSilver Resource trades at **0.46× NAV** (NAV C$21.30 a share). Margin of safety **+54%** – **Buy**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": "C",
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": null,
+   "roe": -0.91587996,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "AEM",
+   "display_ticker": "AEM",
+   "name": "Agnico Eagle Mines",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 171.45,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$141.04–$174.61",
+   "value_basis": "12–15x",
+   "value_low": 141.039768,
+   "margin_of_safety": -0.215614591,
+   "previous_margin_of_safety": -0.473203602,
+   "buy_level": 174.610438,
+   "add_level": 141.039768,
+   "signal": "green",
+   "action": "Buy – start (≤ 15x)",
+   "action_short": "Buy",
+   "headline": "At **$171.45** (24 Dec 2026) Agnico Eagle Mines is worth **$141.04–$174.61** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−22%** – **Buy – start (≤ 15x)**. The price already assumes about **4,081–4,728** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 4,081",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "B",
+   "pe_change": -0.00902116264,
+   "profit_growth": 0.5187838,
+   "price_growth": 0.513785002,
+   "roe": 0.23236,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "AG",
+   "display_ticker": "AG",
+   "name": "First Majestic Silver",
+   "sector": "silver",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 11.41,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$8.81–$10.62",
+   "value_basis": "12–15x",
+   "value_low": 8.80849542,
+   "margin_of_safety": -0.295340402,
+   "previous_margin_of_safety": -0.863132422,
+   "buy_level": 7.04679634,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$11.41** (24 Dec 2026) First Majestic Silver is worth **$8.81–$10.62** a share (12–15x owner earnings, re-priced to silver at 53, plus net cash). Margin of safety at 12x: **−30%** – **Watch / hold**. The price already assumes about **56–67** silver (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "silver 56",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 0.252121162,
+   "roe": 0.14406,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "AGI",
+   "display_ticker": "AGI",
+   "name": "Alamos Gold",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 27.81,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$19.95–$24.70",
+   "value_basis": "12–15x",
+   "value_low": 19.9505538,
+   "margin_of_safety": -0.39394627,
+   "previous_margin_of_safety": -0.765701797,
+   "buy_level": 24.7008376,
+   "add_level": 19.9505538,
+   "signal": "blue",
+   "action": "Watch – above 15x",
+   "action_short": "Watch",
+   "headline": "At **$27.81** (24 Dec 2026) Alamos Gold is worth **$19.95–$24.70** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−39%** – **Watch – above 15x**. The price already assumes about **4,418–5,037** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 4,418",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "A",
+   "pe_change": -0.568837903,
+   "profit_growth": 0.767871189,
+   "price_growth": 0.301771477,
+   "roe": 0.23632,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CCJ",
+   "display_ticker": "CCJ",
+   "name": "Cameco",
+   "sector": "uranium",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 67.65,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$10.04–$12.61",
+   "value_basis": "12–15x",
+   "value_low": 10.0399908,
+   "margin_of_safety": -5.73805397,
+   "previous_margin_of_safety": -5.73805412,
+   "buy_level": 12.6075196,
+   "add_level": 10.0399908,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **$67.65** (24 Dec 2026) Cameco is worth **$10.04–$12.61** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **< −200%** – **Expensive – don't add**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "D",
+   "pe_change": 0.428296056,
+   "profit_growth": 0.0349169917,
+   "price_growth": 0.178223255,
+   "roe": 0.056760002,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CDE",
+   "display_ticker": "CDE",
+   "name": "Coeur Mining",
+   "sector": "silver",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 12.45,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$12.95–$16.07",
+   "value_basis": "12–15x",
+   "value_low": 12.9496009,
+   "margin_of_safety": 0.0385804087,
+   "previous_margin_of_safety": -0.338020213,
+   "buy_level": 10.3596807,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$12.45** (24 Dec 2026) Coeur Mining is worth **$12.95–$16.07** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **+4%** – **Watch / hold**. The price already assumes about **3,529–4,027** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,529",
+   "assumes_sort": null,
+   "tier": "B",
+   "grade": "A",
+   "pe_change": -0.597990283,
+   "profit_growth": 1.62992921,
+   "price_growth": 0.560891032,
+   "roe": 0.10258,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CGN",
+   "display_ticker": "CGN",
+   "name": "CGN Mining",
+   "sector": "uranium",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 1.965,
+   "price_ccy": "HKD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "HK$0.72–HK$0.89",
+   "value_basis": "12–15x",
+   "value_low": 0.715198922,
+   "margin_of_safety": -1.74748736,
+   "previous_margin_of_safety": -1.74748741,
+   "buy_level": 0.572159137,
+   "add_level": null,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **HK$1.97** (24 Dec 2026) CGN Mining is worth **HK$0.72–HK$0.89** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−175%** – **Expensive – don't add**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 1.75893937,
+   "profit_growth": -0.0419620574,
+   "price_growth": 0.343579133,
+   "roe": 0.10542,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CVX",
+   "display_ticker": "CVX",
+   "name": "Chevron",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 209.73,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$102.34–$136.24",
+   "value_basis": "10–13x",
+   "value_low": 102.344875,
+   "margin_of_safety": -1.0492477,
+   "previous_margin_of_safety": -1.04924766,
+   "buy_level": 81.8758999,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$209.73** (24 Dec 2026) Chevron is worth **$102.34–$136.24** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−105%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 2.50975571,
+   "profit_growth": -0.306865609,
+   "price_growth": 0.0532584473,
+   "roe": 0.13853,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "DNN",
+   "display_ticker": "DNN",
+   "name": "Denison Mines",
+   "sector": "uranium",
+   "model": "developer",
+   "model_label": "Developer – study NAV",
+   "price": 2.05,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$1.60",
+   "value_basis": "NAV",
+   "value_low": 1.60308597,
+   "margin_of_safety": -0.27878357,
+   "previous_margin_of_safety": -0.27878354,
+   "buy_level": 1.28246878,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$2.05** (24 Dec 2026) Denison Mines trades at **1.28× NAV** (NAV $1.60 a share). Margin of safety **−28%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": "C",
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 0.0548799748,
+   "roe": -0.15151,
+   "flags": [
+    "NAV beyond study prices"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "DSV",
+   "display_ticker": "DSV",
+   "name": "Discovery Mining",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 9.67,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$8.11–C$10.01",
+   "value_basis": "12–15x",
+   "value_low": 8.11362318,
+   "margin_of_safety": -0.191822666,
+   "previous_margin_of_safety": -0.469142208,
+   "buy_level": 6.49089854,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$9.67** (24 Dec 2026) Discovery Mining is worth **C$8.11–C$10.01** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−19%** – **Watch / hold**. The price already assumes about **4,044–4,623** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 4,044",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 1.52262357,
+   "roe": 0.3812,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "FNV",
+   "display_ticker": "FNV",
+   "name": "Franco-Nevada",
+   "sector": "royalty",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 256.55,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$92.22–$113.69",
+   "value_basis": "12–15x",
+   "value_low": 92.2246567,
+   "margin_of_safety": -1.78179404,
+   "previous_margin_of_safety": -2.19322223,
+   "buy_level": 113.687184,
+   "add_level": 92.2246567,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **$256.55** (24 Dec 2026) Franco-Nevada is worth **$92.22–$113.69** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−178%** – **Expensive – don't add**. The price already assumes about **10,005–12,577** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 10,005",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "B",
+   "pe_change": -0.23920683,
+   "profit_growth": 0.827827518,
+   "price_growth": 0.56300826,
+   "roe": 0.20075001,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "FSM",
+   "display_ticker": "FSM",
+   "name": "Fortuna Mining",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 8.31,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$12.67–$15.63",
+   "value_basis": "12–15x",
+   "value_low": 12.6743232,
+   "margin_of_safety": 0.344343687,
+   "previous_margin_of_safety": 0.171941033,
+   "buy_level": 10.1394585,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **$8.31** (24 Dec 2026) Fortuna Mining is worth **$12.67–$15.63** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **+34%** – **Buy**. The price already assumes about **2,967–3,263** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 2,967",
+   "assumes_sort": null,
+   "tier": "B",
+   "grade": "B",
+   "pe_change": -0.19061579,
+   "profit_growth": 0.648041901,
+   "price_growth": 0.460116641,
+   "roe": 0.18639,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "HL",
+   "display_ticker": "HL",
+   "name": "Hecla Mining",
+   "sector": "silver",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 11.69,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$7.33–$8.91",
+   "value_basis": "12–15x",
+   "value_low": 7.33179849,
+   "margin_of_safety": -0.594424617,
+   "previous_margin_of_safety": -1.53906341,
+   "buy_level": 5.86543879,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$11.69** (24 Dec 2026) Hecla Mining is worth **$7.33–$8.91** a share (12–15x owner earnings, re-priced to silver at 53, plus net cash). Margin of safety at 12x: **−59%** – **Watch / hold**. The price already assumes about **63–72** silver (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "silver 63",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.76670172,
+   "profit_growth": 2.78044036,
+   "price_growth": 0.643148065,
+   "roe": 0.22986001,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "IAG",
+   "display_ticker": "IAG",
+   "name": "IAMGOLD",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 17.47,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$22.33–$27.82",
+   "value_basis": "12–15x",
+   "value_low": 22.3317893,
+   "margin_of_safety": 0.217707111,
+   "previous_margin_of_safety": 0.0178404683,
+   "buy_level": 17.8654315,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **$17.47** (24 Dec 2026) IAMGOLD is worth **$22.33–$27.82** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **+22%** – **Buy**. The price already assumes about **3,249–3,613** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,249",
+   "assumes_sort": null,
+   "tier": "B",
+   "grade": "A",
+   "pe_change": -0.403458359,
+   "profit_growth": 1.43729047,
+   "price_growth": 1.01969859,
+   "roe": 0.34907,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "IVN",
+   "display_ticker": "IVN",
+   "name": "Ivanhoe Mines",
+   "sector": "copper",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 6.1,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$2.37–C$2.97",
+   "value_basis": "12–15x",
+   "value_low": 2.37440671,
+   "margin_of_safety": -1.56906282,
+   "previous_margin_of_safety": -1.56906278,
+   "buy_level": 1.89952537,
+   "add_level": null,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **C$6.10** (24 Dec 2026) Ivanhoe Mines is worth **C$2.37–C$2.97** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−157%** – **Expensive – don't add**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": "B",
+   "grade": "C",
+   "pe_change": 0.0970019915,
+   "profit_growth": -0.262675856,
+   "price_growth": -0.237419484,
+   "roe": 0.02247,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "KAP",
+   "display_ticker": "KAP",
+   "name": "Kazatomprom",
+   "sector": "uranium",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 56.0,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$45.51–$56.58",
+   "value_basis": "12–15x",
+   "value_low": 45.5125132,
+   "margin_of_safety": -0.230430844,
+   "previous_margin_of_safety": -0.230430844,
+   "buy_level": 36.4100106,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$56.00** (24 Dec 2026) Kazatomprom is worth **$45.51–$56.58** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−23%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.319433868,
+   "profit_growth": 0.124729638,
+   "price_growth": 0.217535522,
+   "roe": 0.43286,
+   "flags": [
+    "STALE"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "MTA",
+   "display_ticker": "MTA",
+   "name": "Metalla Royalty",
+   "sector": "royalty",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 6.81,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$0.38–$0.48",
+   "value_basis": "12–15x",
+   "value_low": 0.377584153,
+   "margin_of_safety": -17.0357145,
+   "previous_margin_of_safety": -78.245948,
+   "buy_level": 0.302067323,
+   "add_level": null,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **$6.81** (24 Dec 2026) Metalla Royalty is worth **$0.38–$0.48** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **< −200%** – **Expensive – don't add**. The price already assumes about **12,542–14,812** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 12,542",
+   "assumes_sort": null,
+   "tier": "C",
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 0.334634621,
+   "roe": 0.00189,
+   "flags": [
+    "STALE"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "NEM",
+   "display_ticker": "NEM",
+   "name": "Newmont",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 108.69,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$104.31–$130.08",
+   "value_basis": "12–15x",
+   "value_low": 104.306145,
+   "margin_of_safety": -0.0420287291,
+   "previous_margin_of_safety": -0.310719089,
+   "buy_level": 130.075117,
+   "add_level": 104.306145,
+   "signal": "green",
+   "action": "Buy – start (≤ 15x)",
+   "action_short": "Buy",
+   "headline": "At **$108.69** (24 Dec 2026) Newmont is worth **$104.31–$130.08** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−4%** – **Buy – start (≤ 15x)**. The price already assumes about **3,662–4,251** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,662",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "C",
+   "pe_change": 0.00046606894,
+   "profit_growth": 0.84641605,
+   "price_growth": 0.846908663,
+   "roe": 0.27259,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "NXE",
+   "display_ticker": "NXE",
+   "name": "NexGen Energy",
+   "sector": "uranium",
+   "model": "developer",
+   "model_label": "Developer – study NAV",
+   "price": 7.41,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$6.94",
+   "value_basis": "NAV",
+   "value_low": 6.94154075,
+   "margin_of_safety": -0.0674863501,
+   "previous_margin_of_safety": -0.0674863281,
+   "buy_level": 5.5532326,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$7.41** (24 Dec 2026) NexGen Energy trades at **1.07× NAV** (NAV $6.94 a share). Margin of safety **−7%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": "C",
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 0.020923183,
+   "roe": -0.10276,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "PAAS",
+   "display_ticker": "PAAS",
+   "name": "Pan American Silver",
+   "sector": "silver",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 33.92,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$31.54–$38.91",
+   "value_basis": "12–15x",
+   "value_low": 31.5421188,
+   "margin_of_safety": -0.0753874895,
+   "previous_margin_of_safety": -0.830641924,
+   "buy_level": 38.9146999,
+   "add_level": 31.5421188,
+   "signal": "green",
+   "action": "Buy – start (≤ 15x)",
+   "action_short": "Buy",
+   "headline": "At **$33.92** (24 Dec 2026) Pan American Silver is worth **$31.54–$38.91** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−8%** – **Buy – start (≤ 15x)**. The price already assumes about **3,866–4,288** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,866",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "A",
+   "pe_change": -0.861970192,
+   "profit_growth": 3.1781428,
+   "price_growth": 0.344697185,
+   "roe": 0.22389,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "PDN",
+   "display_ticker": "PDN",
+   "name": "Paladin Energy",
+   "sector": "uranium",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 7.25,
+   "price_ccy": "AUD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "A$4.69–A$5.69",
+   "value_basis": "12–15x",
+   "value_low": 4.69038613,
+   "margin_of_safety": -0.545714959,
+   "previous_margin_of_safety": -0.545714959,
+   "buy_level": 3.7523089,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **A$7.25** (24 Dec 2026) Paladin Energy is worth **A$4.69–A$5.69** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−55%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 7.77507136,
+   "profit_growth": -0.742941139,
+   "price_growth": -0.237954437,
+   "roe": 0.00052,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "RGLD",
+   "display_ticker": "RGLD",
+   "name": "Royal Gold",
+   "sector": "royalty",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 260.06,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$128.70–$160.78",
+   "value_basis": "12–15x",
+   "value_low": 128.704203,
+   "margin_of_safety": -1.02060224,
+   "previous_margin_of_safety": -1.47946603,
+   "buy_level": 160.778654,
+   "add_level": 128.704203,
+   "signal": "blue",
+   "action": "Watch – above 15x",
+   "action_short": "Watch",
+   "headline": "At **$260.06** (24 Dec 2026) Royal Gold is worth **$128.70–$160.78** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **−102%** – **Watch – above 15x**. The price already assumes about **5,746–6,802** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 5,746",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "B",
+   "pe_change": -0.208274478,
+   "profit_growth": 0.438251973,
+   "price_growth": 0.321103854,
+   "roe": 0.15031,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "SLB",
+   "display_ticker": "SLB",
+   "name": "SLB",
+   "sector": "energy",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 47.03,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$25.05–$32.86",
+   "value_basis": "12–15x",
+   "value_low": 25.0546693,
+   "margin_of_safety": -0.877095218,
+   "previous_margin_of_safety": -0.877095169,
+   "buy_level": 20.0437355,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$47.03** (24 Dec 2026) SLB is worth **$25.05–$32.86** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−88%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "B",
+   "pe_change": -0.0553365695,
+   "profit_growth": -0.0234556069,
+   "price_growth": -0.0418071958,
+   "roe": 0.1166,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "SPUT",
+   "display_ticker": "SPUT",
+   "name": "Sprott Physical Uranium Trust",
+   "sector": "uranium",
+   "model": "physical",
+   "model_label": "Physical holder – NAV",
+   "price": 17.3,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$21.84",
+   "value_basis": "NAV",
+   "value_low": 21.8401709,
+   "margin_of_safety": 0.207881658,
+   "previous_margin_of_safety": 0.207881693,
+   "buy_level": 18.5641453,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Would be buy – refresh data",
+   "action_short": "Would be buy",
+   "headline": "At **$17.30** (24 Dec 2026) Sprott Physical Uranium Trust trades at **0.79× NAV** (NAV $21.84 a share). Margin of safety **+21%** – **Would be buy – refresh data**. The price matches NAV at about **72.9**.",
+   "signal_caps": [],
+   "assumes": "uranium 73",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": 0.139218847,
+   "roe": null,
+   "flags": [
+    "STALE"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "WPM",
+   "display_ticker": "WPM",
+   "name": "Wheaton Precious Metals",
+   "sector": "royalty",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 136.91,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$32.97–$42.02",
+   "value_basis": "12–15x",
+   "value_low": 32.973966,
+   "margin_of_safety": -3.15206348,
+   "previous_margin_of_safety": -5.21407386,
+   "buy_level": 42.0164685,
+   "add_level": 32.973966,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **$136.91** (24 Dec 2026) Wheaton Precious Metals is worth **$32.97–$42.02** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **< −200%** – **Expensive – don't add**. The price already assumes about **12,376–15,420** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 12,376",
+   "assumes_sort": null,
+   "tier": "A",
+   "grade": "A",
+   "pe_change": -0.285830516,
+   "profit_growth": 0.638450434,
+   "price_growth": 0.449595974,
+   "roe": 0.23104,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "YCA",
+   "display_ticker": "YCA",
+   "name": "Yellow Cake",
+   "sector": "uranium",
+   "model": "physical",
+   "model_label": "Physical holder – NAV",
+   "price": 5.325,
+   "price_ccy": "GBP",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "681p",
+   "value_basis": "NAV",
+   "value_low": 6.80615252,
+   "margin_of_safety": 0.217619649,
+   "previous_margin_of_safety": 0.217619649,
+   "buy_level": 5.78522965,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Would be buy – refresh data",
+   "action_short": "Would be buy",
+   "headline": "At **532p** (24 Dec 2026) Yellow Cake trades at **0.78× NAV** (NAV 681p a share). Margin of safety **+22%** – **Would be buy – refresh data**. The price matches NAV at about **71.6**.",
+   "signal_caps": [],
+   "assumes": "uranium 72",
+   "assumes_sort": null,
+   "tier": "C",
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": null,
+   "price_growth": -0.0595335334,
+   "roe": 0.08131,
+   "flags": [
+    "STALE"
+   ],
+   "npa": "",
+   "growth": null
+  }
+ ],
+ "screen": null,
+ "resource_screen": null,
+ "backtest": null,
+ "buy_zone": null,
+ "markets": [],
+ "etf_lookthroughs": [],
+ "scenario_grids": [
+  {
+   "title": "Metal-price scenarios – value per share",
+   "cols": [
+    "-25%\nAu 3,098 · Ag 39.6\nU 69",
+    "-10%\nAu 3,718 · Ag 47.6\nU 83",
+    "Spot\nAu 4,131 · Ag 52.9\nU 92",
+    "+15%\nAu 4,751 · Ag 60.8\nU 106",
+    "+30%\nAu 5,370 · Ag 68.7\nU 120"
+   ],
+   "rows": [
+    {
+     "ticker": "ABRA",
+     "label": "1. ABRA",
+     "price": 9.81,
+     "cells": [
+      {
+       "low": 11.6685531,
+       "high": 11.6685531,
+       "gap": 0.189454951
+      },
+      {
+       "low": 17.4509519,
+       "high": 17.4509519,
+       "gap": 0.778894178
+      },
+      {
+       "low": 21.2962283,
+       "high": 21.2962283,
+       "gap": 1.17086935
+      },
+      {
+       "low": 26.815535,
+       "high": 26.815535,
+       "gap": 1.7334898
+      },
+      {
+       "low": 30.1962639,
+       "high": 30.1962639,
+       "gap": 2.07811049
+      }
+     ]
+    },
+    {
+     "ticker": "FSM",
+     "label": "2. FSM",
+     "price": 8.31,
+     "cells": [
+      {
+       "low": 7.22392796,
+       "high": 8.814552,
+       "gap": -0.034989172
+      },
+      {
+       "low": 10.4941651,
+       "high": 12.9023484,
+       "gap": 0.407732461
+      },
+      {
+       "low": 12.6743232,
+       "high": 15.627546,
+       "gap": 0.702880217
+      },
+      {
+       "low": 15.9445603,
+       "high": 19.7153424,
+       "gap": 1.14560185
+      },
+      {
+       "low": 19.2147974,
+       "high": 23.8031389,
+       "gap": 1.58832348
+      }
+     ]
+    },
+    {
+     "ticker": "IAG",
+     "label": "3. IAG",
+     "price": 17.47,
+     "cells": [
+      {
+       "low": 12.6409239,
+       "high": 15.7074049,
+       "gap": -0.188656872
+      },
+      {
+       "low": 18.4554432,
+       "high": 22.975554,
+       "gap": 0.185775534
+      },
+      {
+       "low": 22.3317893,
+       "high": 27.8209867,
+       "gap": 0.435397138
+      },
+      {
+       "low": 28.1463086,
+       "high": 35.0891357,
+       "gap": 0.809829544
+      },
+      {
+       "low": 33.9608278,
+       "high": 42.3572848,
+       "gap": 1.18426195
+      }
+     ]
+    },
+    {
+     "ticker": "YCA",
+     "label": "4. YCA",
+     "price": 5.325,
+     "cells": [
+      {
+       "low": 5.13568367,
+       "high": 5.13568367,
+       "gap": -0.0355523633
+      },
+      {
+       "low": 6.13796498,
+       "high": 6.13796498,
+       "gap": 0.15266948
+      },
+      {
+       "low": 6.80615252,
+       "high": 6.80615252,
+       "gap": 0.278150709
+      },
+      {
+       "low": 7.80843384,
+       "high": 7.80843384,
+       "gap": 0.466372552
+      },
+      {
+       "low": 8.81071515,
+       "high": 8.81071515,
+       "gap": 0.654594395
+      }
+     ]
+    },
+    {
+     "ticker": "SPUT",
+     "label": "5. SPUT",
+     "price": 17.3,
+     "cells": [
+      {
+       "low": 16.3801282,
+       "high": 16.3801282,
+       "gap": -0.0531717801
+      },
+      {
+       "low": 19.6561538,
+       "high": 19.6561538,
+       "gap": 0.136193864
+      },
+      {
+       "low": 21.8401709,
+       "high": 21.8401709,
+       "gap": 0.262437627
+      },
+      {
+       "low": 25.1161966,
+       "high": 25.1161966,
+       "gap": 0.451803271
+      },
+      {
+       "low": 28.3922222,
+       "high": 28.3922222,
+       "gap": 0.641168915
+      }
+     ]
+    },
+    {
+     "ticker": "CDE",
+     "label": "6. CDE",
+     "price": 12.45,
+     "cells": [
+      {
+       "low": 6.31556418,
+       "high": 7.77995698,
+       "gap": -0.433914813
+      },
+      {
+       "low": 10.2959862,
+       "high": 12.7554845,
+       "gap": -0.0742381237
+      },
+      {
+       "low": 12.9496009,
+       "high": 16.0725029,
+       "gap": 0.165546336
+      },
+      {
+       "low": 16.9300229,
+       "high": 21.0480304,
+       "gap": 0.525223025
+      },
+      {
+       "low": 20.910445,
+       "high": 26.0235579,
+       "gap": 0.884899715
+      }
+     ]
+    },
+    {
+     "ticker": "NEM",
+     "label": "7. NEM",
+     "price": 108.69,
+     "cells": [
+      {
+       "low": 64.1457894,
+       "high": 79.8746726,
+       "gap": -0.337471423
+      },
+      {
+       "low": 88.2420029,
+       "high": 109.994939,
+       "gap": -0.0880626443
+      },
+      {
+       "low": 104.306145,
+       "high": 130.075117,
+       "gap": 0.0782098751
+      },
+      {
+       "low": 128.402359,
+       "high": 160.195384,
+       "gap": 0.327618654
+      },
+      {
+       "low": 152.498572,
+       "high": 190.315651,
+       "gap": 0.577027433
+      }
+     ]
+    },
+    {
+     "ticker": "NXE",
+     "label": "8. NXE",
+     "price": 7.41,
+     "cells": [
+      {
+       "low": 4.62783245,
+       "high": 4.62783245,
+       "gap": -0.375461208
+      },
+      {
+       "low": 6.0050957,
+       "high": 6.0050957,
+       "gap": -0.189595722
+      },
+      {
+       "low": 6.94154075,
+       "high": 6.94154075,
+       "gap": -0.0632198717
+      },
+      {
+       "low": 8.33454903,
+       "high": 8.33454903,
+       "gap": 0.12477045
+      },
+      {
+       "low": 9.72841148,
+       "high": 9.72841148,
+       "gap": 0.312876043
+      }
+     ]
+    },
+    {
+     "ticker": "PAAS",
+     "label": "9. PAAS",
+     "price": 33.92,
+     "cells": [
+      {
+       "low": 8.72800232,
+       "high": 10.3970543,
+       "gap": -0.71808584
+      },
+      {
+       "low": 22.4164722,
+       "high": 27.5076417,
+       "gap": -0.264090302
+      },
+      {
+       "low": 31.5421188,
+       "high": 38.9146999,
+       "gap": 0.0385733901
+      },
+      {
+       "low": 45.2305888,
+       "high": 56.0252873,
+       "gap": 0.492568928
+      },
+      {
+       "low": 58.9190587,
+       "high": 73.1358747,
+       "gap": 0.946564466
+      }
+     ]
+    },
+    {
+     "ticker": "DSV",
+     "label": "10. DSV",
+     "price": 9.67,
+     "cells": [
+      {
+       "low": 4.8476535,
+       "high": 5.93059649,
+       "gap": -0.442696484
+      },
+      {
+       "low": 6.8072353,
+       "high": 8.38007375,
+       "gap": -0.214720318
+      },
+      {
+       "low": 8.11362318,
+       "high": 10.0130586,
+       "gap": -0.0627362066
+      },
+      {
+       "low": 10.073205,
+       "high": 12.4625358,
+       "gap": 0.16523996
+      },
+      {
+       "low": 12.0327868,
+       "high": 14.9120131,
+       "gap": 0.393216127
+      }
+     ]
+    },
+    {
+     "ticker": "AEM",
+     "label": "11. AEM",
+     "price": 171.45,
+     "cells": [
+      {
+       "low": 88.4517418,
+       "high": 108.875405,
+       "gap": -0.424534422
+      },
+      {
+       "low": 120.004558,
+       "high": 148.316424,
+       "gap": -0.217494949
+      },
+      {
+       "low": 141.039768,
+       "high": 174.610438,
+       "gap": -0.0794686331
+      },
+      {
+       "low": 172.592584,
+       "high": 214.051457,
+       "gap": 0.12757084
+      },
+      {
+       "low": 204.1454,
+       "high": 253.492477,
+       "gap": 0.334610314
+      }
+     ]
+    },
+    {
+     "ticker": "KAP",
+     "label": "12. KAP",
+     "price": 56.0,
+     "cells": [
+      {
+       "low": 45.5125132,
+       "high": 56.5815539,
+       "gap": -0.0884458299
+      },
+      {
+       "low": 45.5125132,
+       "high": 56.5815539,
+       "gap": -0.0884458299
+      },
+      {
+       "low": 45.5125132,
+       "high": 56.5815539,
+       "gap": -0.0884458299
+      },
+      {
+       "low": 45.5125132,
+       "high": 56.5815539,
+       "gap": -0.0884458299
+      },
+      {
+       "low": 45.5125132,
+       "high": 56.5815539,
+       "gap": -0.0884458299
+      }
+     ]
+    },
+    {
+     "ticker": "DNN",
+     "label": "13. DNN",
+     "price": 2.05,
+     "cells": [
+      {
+       "low": 1.08691116,
+       "high": 1.08691116,
+       "gap": -0.469799432
+      },
+      {
+       "low": 1.39661605,
+       "high": 1.39661605,
+       "gap": -0.318723879
+      },
+      {
+       "low": 1.60308597,
+       "high": 1.60308597,
+       "gap": -0.218006844
+      },
+      {
+       "low": 1.91279085,
+       "high": 1.91279085,
+       "gap": -0.0669312912
+      },
+      {
+       "low": 2.22249574,
+       "high": 2.22249574,
+       "gap": 0.0841442615
+      }
+     ]
+    },
+    {
+     "ticker": "AG",
+     "label": "14. AG",
+     "price": 11.41,
+     "cells": [
+      {
+       "low": 4.71761978,
+       "high": 5.51068368,
+       "gap": -0.551783371
+      },
+      {
+       "low": 7.17214517,
+       "high": 8.57884041,
+       "gap": -0.309772762
+      },
+      {
+       "low": 8.80849542,
+       "high": 10.6242782,
+       "gap": -0.148432355
+      },
+      {
+       "low": 11.2630208,
+       "high": 13.692435,
+       "gap": 0.0935782543
+      },
+      {
+       "low": 13.7175462,
+       "high": 16.7605917,
+       "gap": 0.335588864
+      }
+     ]
+    },
+    {
+     "ticker": "AGI",
+     "label": "15. AGI",
+     "price": 27.81,
+     "cells": [
+      {
+       "low": 10.993282,
+       "high": 13.5042479,
+       "gap": -0.559555379
+      },
+      {
+       "low": 16.367645,
+       "high": 20.2222017,
+       "gap": -0.34214587
+      },
+      {
+       "low": 19.9505538,
+       "high": 24.7008376,
+       "gap": -0.197206197
+      },
+      {
+       "low": 25.3249168,
+       "high": 31.4187914,
+       "gap": 0.0202033125
+      },
+      {
+       "low": 30.6992799,
+       "high": 38.1367452,
+       "gap": 0.237612822
+      }
+     ]
+    },
+    {
+     "ticker": "PDN",
+     "label": "16. PDN",
+     "price": 7.25,
+     "cells": [
+      {
+       "low": 4.69038613,
+       "high": 5.69288043,
+       "gap": -0.283912651
+      },
+      {
+       "low": 4.69038613,
+       "high": 5.69288043,
+       "gap": -0.283912651
+      },
+      {
+       "low": 4.69038613,
+       "high": 5.69288043,
+       "gap": -0.283912651
+      },
+      {
+       "low": 4.69038613,
+       "high": 5.69288043,
+       "gap": -0.283912651
+      },
+      {
+       "low": 4.69038613,
+       "high": 5.69288043,
+       "gap": -0.283912651
+      }
+     ]
+    },
+    {
+     "ticker": "HL",
+     "label": "17. HL",
+     "price": 11.69,
+     "cells": [
+      {
+       "low": 3.5802558,
+       "high": 4.21974285,
+       "gap": -0.666381581
+      },
+      {
+       "low": 5.83118141,
+       "high": 7.03339987,
+       "gap": -0.44976128
+      },
+      {
+       "low": 7.33179849,
+       "high": 8.90917122,
+       "gap": -0.305347746
+      },
+      {
+       "low": 9.5827241,
+       "high": 11.7228282,
+       "gap": -0.0887274448
+      },
+      {
+       "low": 11.8336497,
+       "high": 14.5364853,
+       "gap": 0.127892856
+      }
+     ]
+    },
+    {
+     "ticker": "SLB",
+     "label": "18. SLB",
+     "price": 47.03,
+     "cells": [
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248403
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248403
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248403
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248403
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248403
+      }
+     ]
+    },
+    {
+     "ticker": "RGLD",
+     "label": "19. RGLD",
+     "price": 260.06,
+     "cells": [
+      {
+       "low": 77.9117641,
+       "high": 97.2881055,
+       "gap": -0.663154907
+      },
+      {
+       "low": 108.387227,
+       "high": 135.382434,
+       "gap": -0.531320346
+      },
+      {
+       "low": 128.704203,
+       "high": 160.778654,
+       "gap": -0.443430638
+      },
+      {
+       "low": 159.179666,
+       "high": 198.872983,
+       "gap": -0.311596076
+      },
+      {
+       "low": 189.655129,
+       "high": 236.967312,
+       "gap": -0.179761515
+      }
+     ]
+    },
+    {
+     "ticker": "CVX",
+     "label": "20. CVX",
+     "price": 209.73,
+     "cells": [
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219166
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219166
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219166
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219166
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219166
+      }
+     ]
+    },
+    {
+     "ticker": "IVN",
+     "label": "21. IVN",
+     "price": 6.1,
+     "cells": [
+      {
+       "low": 2.37440671,
+       "high": 2.96800838,
+       "gap": -0.562097124
+      },
+      {
+       "low": 2.37440671,
+       "high": 2.96800838,
+       "gap": -0.562097124
+      },
+      {
+       "low": 2.37440671,
+       "high": 2.96800838,
+       "gap": -0.562097124
+      },
+      {
+       "low": 2.37440671,
+       "high": 2.96800838,
+       "gap": -0.562097124
+      },
+      {
+       "low": 2.37440671,
+       "high": 2.96800838,
+       "gap": -0.562097124
+      }
+     ]
+    },
+    {
+     "ticker": "CGN",
+     "label": "22. CGN",
+     "price": 1.965,
+     "cells": [
+      {
+       "low": 0.715198922,
+       "high": 0.893998652,
+       "gap": -0.590534968
+      },
+      {
+       "low": 0.715198922,
+       "high": 0.893998652,
+       "gap": -0.590534968
+      },
+      {
+       "low": 0.715198922,
+       "high": 0.893998652,
+       "gap": -0.590534968
+      },
+      {
+       "low": 0.715198922,
+       "high": 0.893998652,
+       "gap": -0.590534968
+      },
+      {
+       "low": 0.715198922,
+       "high": 0.893998652,
+       "gap": -0.590534968
+      }
+     ]
+    },
+    {
+     "ticker": "FNV",
+     "label": "23. FNV",
+     "price": 256.55,
+     "cells": [
+      {
+       "low": 69.0159652,
+       "high": 84.6763196,
+       "gap": -0.700463292
+      },
+      {
+       "low": 82.9411801,
+       "high": 102.082838,
+       "gap": -0.639399691
+      },
+      {
+       "low": 92.2246567,
+       "high": 113.687184,
+       "gap": -0.598690624
+      },
+      {
+       "low": 106.149872,
+       "high": 131.093703,
+       "gap": -0.537627023
+      },
+      {
+       "low": 120.075087,
+       "high": 148.500221,
+       "gap": -0.476563422
+      }
+     ]
+    },
+    {
+     "ticker": "WPM",
+     "label": "24. WPM",
+     "price": 136.91,
+     "cells": [
+      {
+       "low": 15.2563805,
+       "high": 19.8694867,
+       "gap": -0.871719132
+      },
+      {
+       "low": 25.8869318,
+       "high": 33.1576758,
+       "gap": -0.784367075
+      },
+      {
+       "low": 32.973966,
+       "high": 42.0164685,
+       "gap": -0.72613237
+      },
+      {
+       "low": 43.6045173,
+       "high": 55.3046577,
+       "gap": -0.638780312
+      },
+      {
+       "low": 54.2350686,
+       "high": 68.5928468,
+       "gap": -0.551428254
+      }
+     ]
+    },
+    {
+     "ticker": "CCJ",
+     "label": "25. CCJ",
+     "price": 67.65,
+     "cells": [
+      {
+       "low": 10.0399908,
+       "high": 12.6075196,
+       "gap": -0.832612636
+      },
+      {
+       "low": 10.0399908,
+       "high": 12.6075196,
+       "gap": -0.832612636
+      },
+      {
+       "low": 10.0399908,
+       "high": 12.6075196,
+       "gap": -0.832612636
+      },
+      {
+       "low": 10.0399908,
+       "high": 12.6075196,
+       "gap": -0.832612636
+      },
+      {
+       "low": 10.0399908,
+       "high": 12.6075196,
+       "gap": -0.832612636
+      }
+     ]
+    },
+    {
+     "ticker": "MTA",
+     "label": "26. MTA",
+     "price": 6.81,
+     "cells": [
+      {
+       "low": 0,
+       "high": 0,
+       "gap": -1.0
+      },
+      {
+       "low": 0.128812202,
+       "high": 0.167432639,
+       "gap": -0.978249278
+      },
+      {
+       "low": 0.377584153,
+       "high": 0.478397579,
+       "gap": -0.937152589
+      },
+      {
+       "low": 0.750742081,
+       "high": 0.944844988,
+       "gap": -0.875507557
+      },
+      {
+       "low": 1.12390001,
+       "high": 1.4112924,
+       "gap": -0.813862525
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rules_note": "**Rules.** Tier A: start at or below the 15x value, add at or below 12x. Tiers B and C: buy only with a 20% margin at 12x and AISC ≤ 60% of spot, or ≤ 0.8× NAV (0.85× physical). Red = ≥ 25x, ≥ 1.5× NAV or no valid value. Before buying: price vs 200-day average (below = buy in thirds), RSI/MACD; sell puts at 12x. [Flags]: STALE = results > ~100 days old and newer ones out (or due); price age. (Previous run.)",
+ "growth_note": "**Columns.** Value per share with no growth, 10% and 20% a year for 5 years (15x exit, discounted at 10% US / 12% India). Growth needed = the growth that makes the value equal the price; previous run in (brackets). Green ≤ 5% a year (≤ 10% for tier A), blue 5–25%, red ≥ 25%. Cyclicals, cash conversion below 70% and lenders with bad-loan warning signs are capped at blue. Quality = 5-year cash conversion, or price-to-book against the fair multiple (5-yr ROE × no-growth multiple) for financials; P/ABV = on book less bad loans not provided for. Shade = market value.",
+ "log": [
+  "previous figures in brackets are from the run of 2026-12-25"
+ ]
+}

@@ -1,6 +1,6 @@
 # Value Screener – architecture
 
-What the system does, how the parts fit together, what is built and what is next. Updated 14 Nov 2026.
+What the system does, how the parts fit together, what is built and what is next. Updated 26 Dec 2026.
 The rules are in [PROJECT_INSTRUCTIONS.md](../PROJECT_INSTRUCTIONS.md); how to run everything is in the
 [README](../README.md); how companies are valued, in plain English, is in
 [Valuation_Overview.pdf](Valuation_Overview.pdf) (short) and [Valuation_Guide.pdf](Valuation_Guide.pdf) (detailed).
@@ -8,7 +8,7 @@ The rules are in [PROJECT_INSTRUCTIONS.md](../PROJECT_INSTRUCTIONS.md); how to r
 ![Architecture overview](architecture.png)
 
 **Legend:** solid boxes are built and in use · dashed boxes are agreed and next · the red area is private and never
-leaves your machine (git ignores it and the publish step refuses it).
+leaves your machine (git ignores it, and the site is built only from the public page data).
 
 ## 1. The idea in one line
 
@@ -54,16 +54,16 @@ flowchart LR
     MRG["Research merge<br/>their levels vs our value"]:::priv
   end
 
-  subgraph OUT["Outputs (output/, dated)"]
-    FULL["Full report per list (HTML)<br/>value · profit vs price · markets"]:::done
-    SCR["Screen reports<br/>miners · US · Nifty"]:::done
-    MPR["Model portfolio reports"]:::done
-    CH["Interactive charts<br/>in the HTML reports"]:::done
+  subgraph OUT["Page data (web/data/, JSON, in git)"]
+    FULL["Each list: summary + a page per company<br/>value · profit vs price · markets"]:::done
+    SCR["Screens<br/>miners · US · Nifty"]:::done
+    MPR["Model portfolios"]:::done
+    CH["Price-chart data<br/>per company"]:::done
     PRIV["output/private/research.html<br/>+ weekly brief · core-decisions.html"]:::priv
   end
 
   subgraph PUB["Published"]
-    REP["reports/ (fixed names)<br/>→ GitHub Pages · README links"]:::pub
+    REP["Svelte app (web/) → static site<br/>Cloudflare builds it on every push"]:::pub
   end
 
   REL --> CF
@@ -110,7 +110,7 @@ flowchart LR
 ### Engine (`valuescreen/`)
 | Module | Job |
 |---|---|
-| `loader.py`, `settings.py` | read and validate company files, lists, config (each model checks its own fields); last-12-month earnings; publish to `reports/`. `settings.py`: FX and tiers – the lookups the models need, kept apart from file reading |
+| `loader.py`, `settings.py` | read and validate company files, lists, config (each model checks its own fields); last-12-month earnings. `settings.py`: FX and tiers – the lookups the models need, kept apart from file reading |
 | `types.py` | the shape of a valuation result as typed dicts – for editors and type checkers; a test fails if the engine produces an undeclared key |
 | `models.py`, `leases.py` | the valuation models (producer / streamer / royalty, oil cash-flow, developer NAV, physical NAV, growth reverse DCF at 10% US / 12% India, contracted leases, liquid assets) |
 | `rules.py`, `v2.py` | zones (a band plus details; the text is written from them), signals (green / blue / red), buy and add levels, flags, stale-data check; Nifty v2 earnings data |
@@ -118,36 +118,35 @@ flowchart LR
 | `buy_zone.py` | core's buy-zone and review lists: valuation green, price ≤ 5% above the nearest support (auto or watched), 14-day RSI < 30 – all three = buy zone, two = review – from the chart data; the private decision log (`data/private/decisions/<list>.yaml`, public entries only on the report) |
 | `resource_screen.py` | the resource screen for core, oil and miners: price ≤ fair value (15x owner earnings at spot), still ≤ it with the metal 20% lower, volume growth ≥ 5% (revenue growth less the metal-price change), ≥ 10% a year over a 5-year hold; NAV models on their NAV rules |
 | `price_cases.py` | price cases for lists with `price_cases: true` (core): the value at the fixed metal prices in `config.yaml` `price_cases:` – the company's own model re-run with one metal moved, the others at spot. 12x / 15x / 25x for producers and royalties (each metal ≥ 15% of metal revenue), NAV for developers and physical holders. A company whose realised price lags spot (Cameco) carries a `price_sensitivity:` block – its own MD&A table of realised price at each spot price, pounds sold and bought, royalty, tax – used by `models.curve_delta_ps`, which is zero at today's spot. Nothing for companies without a sensitivity in their file (Ivanhoe, oil). Shown on the company page as "assumption, not reported"; the trailing value stays the headline |
-| `forward.py` | forward estimates for companies whose file has a `forward:` block (Cameco first): owner earnings for coming years built line by line from the company's own outlook, capital plan and contract table (pre-tax lines, tax, after-tax lines; uranium gross profit from its contract table at today's spot), value at 12x / 15x / 25x, the `checks:` against reported figures and consensus, and analyst consensus EPS as a reference row. Run in `engine.run`; shown on the company page (`html_report._forward`); never changes the headline value, signal or screen |
-| `backtest.py` | how the growth screen's rules did: picks 5, 4, 3 and 2 years ago with only the data known then, returns since against all screened and the index, and the growth-of-1 curve for the chart. India (`run`): the company files, returns with dividends, Nifty 50 / Midcap 150. US (`run_us`): each company rebuilt from the SEC figures filed by the start date, the price on the share basis of then, price-only returns against the S&P 500 (US screen page) or the Nasdaq-100 (tech). `python -m valuescreen backtest --list X` and a section after the screen (`html_report.backtest_html`, chart `charts.backtest_curve`) |
-| `us_pages.py` | pages for the interesting US companies (shortlist, near misses, green signals): the screen's working, SEC figures, a 10-year EPS chart and a 20-year price chart with our value lines |
+| `forward.py` | forward estimates for companies whose file has a `forward:` block (Cameco first): owner earnings for coming years built line by line from the company's own outlook, capital plan and contract table (pre-tax lines, tax, after-tax lines; uranium gross profit from its contract table at today's spot), value at 12x / 15x / 25x, the `checks:` against reported figures and consensus, and analyst consensus EPS as a reference row. Run in `engine.run`; shown on the company page (`site/lists._forward`); never changes the headline value, signal or screen |
+| `backtest.py` | how the growth screen's rules did: picks 5, 4, 3 and 2 years ago with only the data known then, returns since against all screened and the index, and the growth-of-1 curve for the chart. India (`run`): the company files, returns with dividends, Nifty 50 / Midcap 150. US (`run_us`): each company rebuilt from the SEC figures filed by the start date, the price on the share basis of then, price-only returns against the S&P 500 (US screen page) or the Nasdaq-100 (tech). `python -m valuescreen backtest --list X` and a section after the screen (`site/lists.backtest`, the curve drawn by the app) |
 | `screening.py` | the screening rules, one copy for the full valuation and the US / miners screens: earnings basis (cyclical, financial, history break), growth and multiple bands, blue caps, colours |
 | `asset_quality.py` | bad loans at banks and other lenders: adjusted book value, warning signs that cap at blue (India and US) |
 | `profit_vs_price.py`, `growth_data.py`, `screener.py` | profit growth vs price growth and its A–D grade; Yahoo and Screener.in fetching, or (`profit: local`, Midcap 150) the company files' EPS and the stored prices with no downloads |
 | `miner_screen.py`, `etf_holdings.py` | miners quick screen from ETF holdings |
-| `us_screen.py`, `us_fundamentals.py`, `us_universe.py`, `sec.py`, `factsdb.py` | S&P 500 / Nasdaq-100 screen from SEC figures, with its database (facts keep their `filed` date for the backtest; every split since listing, loaded once per ticker by `tools/screen_us.py`) |
-| `model_portfolio.py` | candidates from every screen, value / quality / momentum scores, sleeves, sizing, report |
+| `us_screen.py`, `us_fundamentals.py`, `us_universe.py`, `sec.py`, `factsdb.py` | S&P 500 / Nasdaq-100 screen from SEC figures, with its database (facts keep their `filed` date for the backtest; every split since listing, loaded once per ticker by `tools/screen_us.py`); the companies that get a page (shortlist, near misses, green signals), their insiders and their 20-year price-chart data with our value lines |
+| `model_portfolio.py` | candidates from every screen, value / quality / momentum scores, sleeves, sizing, risk |
 | `technicals.py`, `prices.py`, `history.py` | 200-day average, RSI, MACD; live prices; previous-run figures |
 | `pricedb.py` | the price-history database: bars, splits and dividends, weekly / monthly resampling |
-| `chart_levels.py`, `price_chart.py` | SMA 20/50/200, RSI(14), swing highs and lows, support / resistance, automatic trend lines (incl. channel edges and two-touch lines); the chart data for the HTML report |
+| `chart_levels.py`, `price_chart.py` | SMA 20/50/200, RSI(14), swing highs and lows, support / resistance, automatic trend lines (incl. channel edges and two-touch lines); the price-chart data every page draws |
 | `markets.py`, `longterm.py` | price-only list entries (gold, silver, uranium, WTI, DXY, ETFs): price facts and charts for the Markets section; the long-term monthly series and the Cameco uranium refresh |
 | `research.py` | private: the weekly capture's levels, rules and stance against today's price and our valuation; trend lines and chart patterns; the private report |
 
-### Outputs (`valuescreen/`)
+### Outputs (`valuescreen/` and `web/`)
 | Module | Output |
 |---|---|
-| `html_report.py` | the full report per list: summary table, markets (price only), company sections, profit vs price, links; optional parts passed as one `ReportExtras`. Big lists (`layout: pages`: Nifty 50, Midcap 150) are multi-page – a summary page plus `<list>/<ticker>.html` per company and shared files in `assets/`, published with `loader.publish_dir`. Lists with the India growth screen open in three tabs (`assets/report.js`, the tab in the address): *Dr. Gupta's screen · N* (screen, answer, backtest; N passes), *Value vs price* (summary table, profit vs price) and *Growth priced in* (the reverse DCF) |
-| `page.py`, `assets/` | the page shell every report shares (value report, screens, model portfolios, research) and all their CSS and JavaScript as files; every page ends with the disclaimer and copyright line (`page.legal_footer`). Multi-page reports link the shared files with a content hash (`assets/report.css?v=…`), so a browser never pairs a new page with a cached old stylesheet (GitHub Pages lets them keep it 10 minutes) |
-| `assets/screen.js` | the growth screen's settings panel (Nifty 50, Midcap 150, tech, US screen page – sliders): recomputes the screen in the browser exactly as `growth_screen.py` does, keeps the settings in the address, writes the funnel sentence, the five rules (and their folded summary line), the near-miss line and the answer for the settings set, and re-picks the backtest from the figures then (`html_report.backtest_data`) – both tested against Python in Node |
-| `kinds/` | one class per valuation model – producer (and cash-flow), developer, physical, growth, leases, liquid – owning its zone, headline, calculation steps, worked example, key figures, cards, main chart, heatmap grid and price-chart lines; the reports ask the model instead of checking which one it is |
-| `charts.py`, `plot.py`, `fmt.py`, `style.py`, `wording.py` | the shared charts (band, heatmap, EPS history) and chart basics; text formatting; one look (Inter, palette); the shared words and notes |
-| `report.py` | ranked CSV, signal log, heatmaps |
-| `html_report.chart_block` + `vendor/` | per company: RSI on top, candles (D / W / M, 6M–10Y), SMA 20/50/200, nearest auto support / resistance (all on request) and trend lines, value / buy / add / sell lines, E / D / S markers (Lightweight Charts, Apache 2.0) |
+| `site/` | every public page as data for the Svelte app: one JSON file per page and per company in `web/data/` (lists, US screen and its company pages, miners screen, model portfolios), price-chart data in separate `.chart.json` files. `schema.py` holds every shape as TypedDicts – each file is checked against it as it is written (exact keys) and `tools/site_types.py` generates `web/src/lib/types.ts` from it. `lists.py`, `screens.py`, `portfolios.py` build the pages; `parts.py` the pieces several share (screen quality cell, the panel's rules and funnel, the backtest panel data, `ReportExtras` – what a list run hands the page writers); `out.py` checks and writes. Python writes every figure and sentence; sentences travel as RichText (`**bold**` and line breaks only), numbers stay raw. Written by `cli.py`, `screen_us.py`, `screen_miners.py` and `model_portfolio.py` |
+| `web/` | the site: a SvelteKit app prerendered to static pages from `web/data/` – the home page, each list with a page per company (`/core/AEM`), the Indian lists in three tabs (*Dr. Gupta's screen · N*, *Value vs price*, *Growth priced in*, the tab in the address), the US screen and its company pages, the miners screen, the model portfolios. Charts are drawn in the browser from the data: the price chart (Lightweight Charts v5: RSI, candles D / W / M, SMA 20/50/200, support / resistance, trend lines, value / buy / add / sell lines, E / D / S markers) and each model's own charts (`curve_spec.py`). `web/src/lib/screen.ts` is the growth screen's settings panel: it recomputes the screen exactly as `growth_screen.py` does, keeps the settings in the address and re-picks the backtest – tested against Python in Node (`tests/test_screen_panel.py`). Every page ends with the disclaimer and copyright line |
+| `embed/vs-company.js` | the company page as one classic script, built from the app's own components (`npm run build:embed`): `run --pages <name> --out <folder>` writes `<folder>/<name>/<ticker>.json` beside it, and portfolio-manager's holding pages draw them with `ValueScreener.mountCompany` |
+| `kinds/` | one class per valuation model – producer (and cash-flow), developer, physical, growth, leases, liquid – owning its zone, headline, calculation steps, worked example, key figures, cards, main chart as data (`curve_data`, `extra_data`, built with `curve_spec.py`), heatmap grid, band and price-chart lines; the pages ask the model instead of checking which one it is |
+| `fmt.py`, `style.py`, `wording.py` | text formatting; the palette; the shared words and notes |
+| `report.py` | ranked CSV, signal log, the cross-company scenario grids |
+| `page.py`, `assets/`, `vendor/` | the private pages only (research, decision logs) until they join the app: their page shell, CSS, the price-chart script and Lightweight Charts |
 
 ### Commands (`tools/` and `python -m valuescreen`)
 | Command | Does |
 |---|---|
-| `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live` | full valuations → one HTML report (no PDFs), published to `reports/<list>.html` |
+| `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live` | full valuations → the list's page data in `web/data/lists/` |
 | `update_prices.py`, `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
 | `model_portfolio.py` | the two model portfolios |
@@ -155,8 +154,8 @@ flowchart LR
 | `research.py` | build the private research report (`output/private/research.html`) |
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
-| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete old dated report copies (newest 15 of each kept). Run by launchd: daily (core, watchlist) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00 |
-| `commit_run.sh` | commit only a run's output (reports, company files, long-term series, ETF holdings) as its own commit; code left out and listed |
+| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept). Run by launchd: daily (core, watchlist) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00 |
+| `commit_run.sh` | commit only a run's output (page data, company files, long-term series, ETF holdings) as its own commit; code left out and listed. Pushing it publishes: Cloudflare builds the site (`wrangler.jsonc`) |
 
 ## 4. Banks and other lenders
 
@@ -191,16 +190,18 @@ flowchart LR
   W["Weekly report"]:::priv --> R["data/private/research/*.yaml"]:::priv
   R --> P["output/private/research.html<br/>levels · targets · stance · trade ideas · notes · their view vs ours"]:::priv
   R -- "support / resistance prices only,<br/>no source name, no notes" --> C["Public charts<br/>'watched levels'"]:::pub
-  C --> G["reports/ → GitHub Pages"]:::pub
+  C --> G["web/data/ → the site (Cloudflare)"]:::pub
 ```
 
-- `data/private/` and `output/private/` are in `.gitignore`; `loader.publish` refuses any path under them.
+- `data/private/` and `output/private/` are in `.gitignore`, and the site is built only from `web/data/`.
 - On public charts only plain support and resistance prices appear, as dashed "watched levels" with no source named.
   Targets, stops, stance, trade ideas, thesis and the source stay private. A level can be forced either way with
   `public: true / false` in the weekly file.
-- The decision log (`data/private/decisions/`) is private; only entries marked `public: true` appear in the core
-  report. The full log goes to `output/private/<list>-decisions.html`.
+- The decision log (`data/private/decisions/`) is private; only entries marked `public: true` appear on the core
+  page. The full log goes to `output/private/<list>-decisions.html`.
 - Holdings quantities and cost basis, if ever added, are private too.
+- The app's data follows the same line: public pages in `web/data/`, private ones in `web/data-private/` (in
+  `.gitignore`, never deployed). The public list data carries only the decisions marked `public: true`.
 
 ## 6. The weekly routine (`tools/weekly.py`, `/weekly`)
 
@@ -221,7 +222,7 @@ flowchart TD
 |---|---|
 | Valuation models, rules, tiers, signals, flags (Valuation Playbook) | built |
 | Bad loans for lenders – adjusted book, NPA / nonaccrual / charge-off warning signs (Nifty 50 and US screen) | built |
-| Full report per list – HTML with navigation (PDFs dropped, Nov 2026) | built |
+| Full report per list with a page per company (PDFs dropped Nov 2026; HTML replaced by the app Dec 2026) | built |
 | Lists: core, tech, oil, miners (promoted: BTG, KGC, OGC), Nifty 50 | built |
 | Miners quick screen from seven ETFs (~270) | built |
 | S&P 500 / Nasdaq-100 screen from SEC figures, with database | built |
@@ -230,11 +231,16 @@ flowchart TD
 | Screen pages answer first: who passes, near misses on one line, five rules and the funnel in plain words, backtest below the results, sliders and method folded; disclaimer and copyright on every page | built |
 | Nifty 50 / Midcap 150 in three tabs (Dr. Gupta's screen · value vs price · growth priced in); the panel open with every switch on by default, the backtest and its chart at the same defaults; rules folded under a live summary line | built |
 | Core buy-zone and review lists (green + near support + RSI < 30) with a private decision log | built |
-| Publishing: latest reports at fixed names on GitHub Pages, README links and screenshots | built |
+| Publishing: the app on Cloudflare, built on every push; the old `….html` addresses redirect | built |
 | **Stage 1** – price history for core, tech, oil and promoted miners (49 symbols, 10 years daily) | built |
 | **Stage 2** – charts in the public reports: candles, SMA 20/50/200, RSI, volume, auto trend lines and levels, value / buy / add / sell lines, E / D / S markers (watched levels follow with stage 3) | built |
 | **Stage 3** – private research: weekly capture, private report (rules near / triggered, agree / conflict with our valuation, charts with their levels), plain watched levels on public charts; every chart in the report redrawn – their levels and trend lines on the timeframe they were drawn on, ratio charts (gold ÷ silver, SILJ ÷ GDX, uranium ÷ gold …) and past stretches (silver 1971–80) | built |
 | **Stage 4** – weekly routine: `tools/weekly.py` (all steps + brief) and the `/weekly` skill (results, news, capture) | built |
+| Site data for the Svelte app: every public page as JSON in `web/data/`, checked against a typed schema (`valuescreen/site/`), TypeScript types generated for the app | built |
+| Svelte app in `web/` (SvelteKit, static): every public report ported – lists with a page per company, the Indian lists' tabbed screen, US screen and company pages, miners screen, model portfolios – with the price chart (Lightweight Charts v5) and each model's charts drawn from data (`curve_spec.py`); checked side by side against the Python pages | built |
+| Switch-over: Cloudflare builds and serves the app, `reports/` is gone, the Python page code is deleted (matplotlib now only draws the docs); portfolio-manager's holding pages draw the screener's company page from `vs-company.js` | built |
+| Publish every run from the Mac without a commit (wrangler deploy at the end of the daily and weekly jobs; page data out of git) | next |
+| Private pages (research, decision log, portfolio) as a local-only build of the app from `web/data-private/` | planned |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
 | To do – gaps against paid services: mine life, fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
@@ -249,9 +255,9 @@ flowchart TD
   reference and never used in a value.
 - **Quick screens filter, full files decide.** A quick-screen green means "make a full company file", never "buy".
 - **The same rules every time.** Thresholds live in `config.yaml`, not in judgement on the day.
-- **Rebuildable data stays out of git.** Databases and caches can be downloaded again; only inputs and published
-  reports are committed.
-- **Private stays private.** Paid research and personal holdings never reach the public repo or Pages.
+- **Rebuildable data stays out of git.** Databases and caches can be downloaded again; only inputs and the published
+  page data are committed.
+- **Private stays private.** Paid research and personal holdings never reach the public repo or the site.
 - **Educational framework, not investment advice.**
 
 ## 9. Technical analysis – what exists and what is being built
@@ -264,7 +270,7 @@ turned it before.
 ### Built today
 | Where | What it does |
 |---|---|
-| `valuescreen/technicals.py` (`run --technicals`) | "Before buying" line in each company section: price against its 200-day average, RSI(14), MACD. Below the 200-day average → "buy in thirds" |
+| `valuescreen/technicals.py` (`run --technicals`) | "Before buying" line on each company page: price against its 200-day average, RSI(14), MACD. Below the 200-day average → "buy in thirds" |
 | `model_portfolio.py` | Momentum sets the entry: at or above 95% of the 200-day average with a positive 6-month return = full position; otherwise start with a third. Also 1-year volatility and worst fall for sizing and risk |
 
 ### Built in stages 1–2, and next (stage 3)
@@ -275,7 +281,7 @@ flowchart LR
   Y["Yahoo daily prices"] --> DB["output/prices.sqlite<br/>10y open/high/low/close/volume,<br/>splits, dividends"]
   DB --> TA["Chart analytics<br/>SMA 20/50/200 · RSI(14) · swing highs/lows<br/>support & resistance · auto trend lines"]
   V["Valuation<br/>value band · buy / add / sell levels · signal"] --> CH
-  TA --> CH["Chart in every company section<br/>interactive (HTML)"]
+  TA --> CH["Chart on every company page<br/>interactive (the app)"]
   W["Your weekly report"]:::priv -- "plain levels only" --> CH
 ```
 
@@ -286,7 +292,7 @@ flowchart LR
 | **Levels and trend lines** | Swing highs and lows found by code; horizontal support and resistance where price turned several times, labelled with the price; a falling line through lower highs and a rising line through higher lows – drawn only when the fit is clean, marked "auto" |
 | **Our valuation on the chart** | Shaded 12x–15x value band, buy and add lines, start of the sell zone, today's signal badge, results (E) and dividend (D) markers |
 | **Watched levels** (stage 3) | Plain support / resistance prices from your private weekly report, dashed and unnamed; everything else from that report stays private |
-| **The chart** (stage 2 – built) | Daily / weekly / monthly, 1–10 years, crosshair with open, high, low, close and volume; TradingView's open-source Lightweight Charts embedded in the HTML report (works offline and on GitHub Pages) |
+| **The chart** (stage 2 – built) | Daily / weekly / monthly, 1–10 years, crosshair with open, high, low, close and volume; TradingView's open-source Lightweight Charts, drawn by the app from each company's chart data |
 | **Later** | Markets page (ratios such as SILJ/GDXJ, URNM/GLD, gold/silver; weekly and YTD change); "after a sell-off" forward returns; a scorecard of whether signals and levels worked |
 
 ### The terms

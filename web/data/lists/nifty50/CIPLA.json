@@ -1,0 +1,597 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "CIPLA",
+ "display_ticker": "CIPLA",
+ "name": "Cipla Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance CIPLA.NS"
+ },
+ "screener_url": "https://www.screener.in/company/CIPLA/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,536.60",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹550.72",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−179%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹654.16",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+30.0%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹1,536.60** (24 Dec 2026) Cipla Ltd. is worth **₹550.72** a share with no growth. The price needs earnings to grow **+30.0%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 654.160146,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 550.717488,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 777.773008,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1097.44834,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1300.17275,
+   "kind": "sell"
+  }
+ ],
+ "price": 1536.6,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    417.540495,
+    489.656685,
+    576.229368,
+    679.433973,
+    801.657715,
+    945.509523,
+    1113.82996
+   ],
+   [
+    464.788181,
+    550.717488,
+    654.160146,
+    777.773008,
+    924.472802,
+    1097.44834,
+    1300.17275
+   ],
+   [
+    512.035867,
+    611.778292,
+    732.090925,
+    876.112044,
+    1047.28789,
+    1249.38716,
+    1486.51553
+   ]
+  ],
+  "gaps": [
+   [
+    -0.728269885,
+    -0.681337574,
+    -0.624997157,
+    -0.557832895,
+    -0.478291217,
+    -0.384674266,
+    -0.275133438
+   ],
+   [
+    -0.697521683,
+    -0.641599968,
+    -0.574280785,
+    -0.493835085,
+    -0.3983647,
+    -0.285794388,
+    -0.153863891
+   ],
+   [
+    -0.666773482,
+    -0.601862363,
+    -0.523564412,
+    -0.429837275,
+    -0.318438182,
+    -0.186914511,
+    -0.0325943443
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      393.963034
+     ],
+     [
+      -9.23728814,
+      403.879734
+     ],
+     [
+      -8.47457627,
+      414.10426
+     ],
+     [
+      -7.71186441,
+      424.644105
+     ],
+     [
+      -6.94915254,
+      435.506882
+     ],
+     [
+      -6.18644068,
+      446.700329
+     ],
+     [
+      -5.42372881,
+      458.23231
+     ],
+     [
+      -4.66101695,
+      470.110813
+     ],
+     [
+      -3.89830508,
+      482.343954
+     ],
+     [
+      -3.13559322,
+      494.939978
+     ],
+     [
+      -2.37288136,
+      507.907256
+     ],
+     [
+      -1.61016949,
+      521.254291
+     ],
+     [
+      -0.847457627,
+      534.989717
+     ],
+     [
+      -0.0847457627,
+      549.1223
+     ],
+     [
+      0.677966102,
+      563.660939
+     ],
+     [
+      1.44067797,
+      578.614664
+     ],
+     [
+      2.20338983,
+      593.992646
+     ],
+     [
+      2.96610169,
+      609.804186
+     ],
+     [
+      3.72881356,
+      626.058725
+     ],
+     [
+      4.49152542,
+      642.765843
+     ],
+     [
+      5.25423729,
+      659.935256
+     ],
+     [
+      6.01694915,
+      677.576822
+     ],
+     [
+      6.77966102,
+      695.700541
+     ],
+     [
+      7.54237288,
+      714.316552
+     ],
+     [
+      8.30508475,
+      733.43514
+     ],
+     [
+      9.06779661,
+      753.066733
+     ],
+     [
+      9.83050847,
+      773.221903
+     ],
+     [
+      10.5932203,
+      793.91137
+     ],
+     [
+      11.3559322,
+      815.145999
+     ],
+     [
+      12.1186441,
+      836.936806
+     ],
+     [
+      12.8813559,
+      859.294952
+     ],
+     [
+      13.6440678,
+      882.231753
+     ],
+     [
+      14.4067797,
+      905.758673
+     ],
+     [
+      15.1694915,
+      929.887328
+     ],
+     [
+      15.9322034,
+      954.629488
+     ],
+     [
+      16.6949153,
+      979.997077
+     ],
+     [
+      17.4576271,
+      1006.00218
+     ],
+     [
+      18.220339,
+      1032.65702
+     ],
+     [
+      18.9830508,
+      1059.974
+     ],
+     [
+      19.7457627,
+      1087.96566
+     ],
+     [
+      20.5084746,
+      1116.64473
+     ],
+     [
+      21.2711864,
+      1146.02406
+     ],
+     [
+      22.0338983,
+      1176.11669
+     ],
+     [
+      22.7966102,
+      1206.93582
+     ],
+     [
+      23.559322,
+      1238.49479
+     ],
+     [
+      24.3220339,
+      1270.80714
+     ],
+     [
+      25.0847458,
+      1303.88654
+     ],
+     [
+      25.8474576,
+      1337.74686
+     ],
+     [
+      26.6101695,
+      1372.4021
+     ],
+     [
+      27.3728814,
+      1407.86646
+     ],
+     [
+      28.1355932,
+      1444.1543
+     ],
+     [
+      28.8983051,
+      1481.28014
+     ],
+     [
+      29.6610169,
+      1519.25869
+     ],
+     [
+      30.4237288,
+      1558.10481
+     ],
+     [
+      31.1864407,
+      1597.83355
+     ],
+     [
+      31.9491525,
+      1638.46013
+     ],
+     [
+      32.7118644,
+      1679.99994
+     ],
+     [
+      33.4745763,
+      1722.46855
+     ],
+     [
+      34.2372881,
+      1765.88171
+     ],
+     [
+      35.0,
+      1810.25536
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1536.6,
+    "label": "price ₹1,537",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 30.0036243,
+    "y": 1536.6,
+    "label": "needs +30.0%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   14.71,
+   16.93,
+   12.51,
+   17.52,
+   18.96,
+   19.18,
+   29.82,
+   31.19,
+   34.71,
+   51.05,
+   65.28,
+   48.02
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.30585002,
+   1.142958,
+   0.995185364,
+   0.949895616,
+   1.02019679
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹35.87",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹35.87",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹46.05",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹116.11",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹550.72 / ₹777.77 / ₹1,097.45",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+30.0%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "39.6",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "105%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$13.2bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 35.87.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹35.87 (12-month EPS 35.87) × 12.1 (no-growth multiple at 12%) + ₹116.11 net cash = **₹550.72**. To be worth ₹1,536.60, earnings must grow **+30.0%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.07,
+  "profit_growth": 0.1,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 2833.0,
+  "profit_now": 2854.0,
+  "price_growth": 0.07,
+  "price_change_1y": 0.02,
+  "pe_change": -0.0796070624,
+  "pe_now": 40.0,
+  "roe": 0.15,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "B",
+  "comment": "Profits +10%/yr vs price +7%/yr – P/E down 8% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/CIPLA/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/CIPLA/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "BSE",
+  "next": "COALINDIA"
+ },
+ "chart": "lists/nifty50/CIPLA.chart.json"
+}

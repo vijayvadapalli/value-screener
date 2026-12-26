@@ -1,0 +1,571 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "ABRA",
+ "display_ticker": "ABRA",
+ "name": "AbraSilver Resource",
+ "model": "developer",
+ "model_label": "Developer – study NAV",
+ "tier": "C",
+ "signal": "green",
+ "action": "Buy",
+ "meta": {
+  "period": "DFS-2026",
+  "period_end": "2026-06-30",
+  "period_reported": "2026-06-22",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance ABRA.TO"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "C$9.81",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value (NAV)",
+   "value": "C$21.30",
+   "caption": "per share · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+54%",
+   "caption": "0.46× NAV · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ C$17.04",
+   "caption": "0.8× NAV",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **C$9.81** (24 Dec 2026) AbraSilver Resource trades at **0.46× NAV** (NAV C$21.30 a share). Margin of safety **+54%** – **Buy**.",
+ "band": [
+  {
+   "label": "Buy level",
+   "value": 17.0369827,
+   "kind": "buy"
+  },
+  {
+   "label": "NAV",
+   "value": 21.2962283,
+   "kind": "value"
+  },
+  {
+   "label": "Sell level",
+   "value": 31.9443425,
+   "kind": "sell"
+  }
+ ],
+ "price": 9.81,
+ "price_ccy": "CAD",
+ "heat": {
+  "title": "Value if the market pays a share of NAV, by metal price",
+  "rows": [
+   "0.5× NAV",
+   "0.7× NAV",
+   "0.8× NAV",
+   "1.0× NAV",
+   "1.2× NAV"
+  ],
+  "cols": [
+   "silver 40",
+   "silver 48",
+   "silver 53",
+   "silver 61",
+   "silver 69"
+  ],
+  "values": [
+   [
+    5.83427653,
+    8.72547594,
+    10.6481142,
+    13.4077675,
+    15.098132
+   ],
+   [
+    8.16798715,
+    12.2156663,
+    14.9073598,
+    18.7708745,
+    21.1373847
+   ],
+   [
+    9.33484245,
+    13.9607615,
+    17.0369827,
+    21.452428,
+    24.1570111
+   ],
+   [
+    11.6685531,
+    17.4509519,
+    21.2962283,
+    26.815535,
+    30.1962639
+   ],
+   [
+    14.0022637,
+    20.9411423,
+    25.555474,
+    32.1786419,
+    36.2355167
+   ]
+  ],
+  "gaps": [
+   [
+    -0.405272525,
+    -0.110552911,
+    0.085434675,
+    0.366744901,
+    0.539055246
+   ],
+   [
+    -0.167381534,
+    0.245225924,
+    0.519608545,
+    0.913442861,
+    1.15467734
+   ],
+   [
+    -0.0484360393,
+    0.423115342,
+    0.73669548,
+    1.18679184,
+    1.46248839
+   ],
+   [
+    0.189454951,
+    0.778894178,
+    1.17086935,
+    1.7334898,
+    2.07811049
+   ],
+   [
+    0.427345941,
+    1.13467301,
+    1.60504322,
+    2.28018776,
+    2.69373259
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "NAV per share against the silver price",
+  "x_label": "Silver price (US$)",
+  "y_label": "Per share (C$)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "NAV per share",
+    "points": [
+     [
+      36.0,
+      9.01035611
+     ],
+     [
+      36.6478729,
+      9.48283175
+     ],
+     [
+      37.2957458,
+      9.9553074
+     ],
+     [
+      37.9436186,
+      10.427783
+     ],
+     [
+      38.5914915,
+      10.9002587
+     ],
+     [
+      39.2393644,
+      11.3727343
+     ],
+     [
+      39.8872373,
+      11.84521
+     ],
+     [
+      40.5351102,
+      12.3176856
+     ],
+     [
+      41.1829831,
+      12.7901613
+     ],
+     [
+      41.8308559,
+      13.2626369
+     ],
+     [
+      42.4787288,
+      13.7351126
+     ],
+     [
+      43.1266017,
+      14.2075882
+     ],
+     [
+      43.7744746,
+      14.6800638
+     ],
+     [
+      44.4223475,
+      15.1525395
+     ],
+     [
+      45.0702203,
+      15.6250151
+     ],
+     [
+      45.7180932,
+      16.0974908
+     ],
+     [
+      46.3659661,
+      16.5699664
+     ],
+     [
+      47.013839,
+      17.0424421
+     ],
+     [
+      47.6617119,
+      17.5149177
+     ],
+     [
+      48.3095847,
+      17.9873933
+     ],
+     [
+      48.9574576,
+      18.459869
+     ],
+     [
+      49.6053305,
+      18.9323446
+     ],
+     [
+      50.2532034,
+      19.4039654
+     ],
+     [
+      50.9010763,
+      19.8742537
+     ],
+     [
+      51.5489492,
+      20.3445419
+     ],
+     [
+      52.196822,
+      20.8148302
+     ],
+     [
+      52.8446949,
+      21.2851184
+     ],
+     [
+      53.4925678,
+      21.7554067
+     ],
+     [
+      54.1404407,
+      22.2256949
+     ],
+     [
+      54.7883136,
+      22.6959832
+     ],
+     [
+      55.4361864,
+      23.1662715
+     ],
+     [
+      56.0840593,
+      23.6365597
+     ],
+     [
+      56.7319322,
+      24.106848
+     ],
+     [
+      57.3798051,
+      24.5771362
+     ],
+     [
+      58.027678,
+      25.0474245
+     ],
+     [
+      58.6755508,
+      25.5177127
+     ],
+     [
+      59.3234237,
+      25.988001
+     ],
+     [
+      59.9712966,
+      26.4582893
+     ],
+     [
+      60.6191695,
+      26.7431234
+     ],
+     [
+      61.2670424,
+      27.0193604
+     ],
+     [
+      61.9149153,
+      27.2955973
+     ],
+     [
+      62.5627881,
+      27.5718342
+     ],
+     [
+      63.210661,
+      27.8480712
+     ],
+     [
+      63.8585339,
+      28.1243081
+     ],
+     [
+      64.5064068,
+      28.400545
+     ],
+     [
+      65.1542797,
+      28.6767819
+     ],
+     [
+      65.8021525,
+      28.9530189
+     ],
+     [
+      66.4500254,
+      29.2292558
+     ],
+     [
+      67.0978983,
+      29.5054927
+     ],
+     [
+      67.7457712,
+      29.7817297
+     ],
+     [
+      68.3936441,
+      30.0579666
+     ],
+     [
+      69.0415169,
+      30.3342035
+     ],
+     [
+      69.6893898,
+      30.6104405
+     ],
+     [
+      70.3372627,
+      30.8866774
+     ],
+     [
+      70.9851356,
+      31.1629143
+     ],
+     [
+      71.6330085,
+      31.4391512
+     ],
+     [
+      72.2808814,
+      31.7153882
+     ],
+     [
+      72.9287542,
+      31.9916251
+     ],
+     [
+      73.5766271,
+      32.267862
+     ],
+     [
+      74.2245,
+      32.544099
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 9.81,
+    "label": "price C$9.81",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 52.86,
+    "label": "spot 52.86",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 36.6478729,
+    "y": 9.81,
+    "label": "36.6",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dot: the metal price at which NAV equals today's share price."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "NAV per share",
+   "value": "C$21.30",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ NAV",
+   "value": "0.46",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+54%",
+   "bold": true
+  },
+  {
+   "label": "Buy level",
+   "value": "C$17.04",
+   "bold": false
+  },
+  {
+   "label": "Sell level",
+   "value": "C$31.94",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "BUY",
+   "bold": false
+  }
+ ],
+ "price_cases": [
+  {
+   "metal": "silver",
+   "unit": "oz",
+   "kind": "nav",
+   "headers": [
+    "NAV / share",
+    "Price ÷ NAV"
+   ],
+   "rows": [
+    {
+     "price": 40,
+     "spot": false,
+     "values": [
+      11.9274447
+     ],
+     "price_to_nav": 0.822472899
+    },
+    {
+     "price": 50,
+     "spot": false,
+     "values": [
+      19.2201661
+     ],
+     "price_to_nav": 0.510401416
+    },
+    {
+     "price": 52.86,
+     "spot": true,
+     "values": [
+      21.2962283
+     ],
+     "price_to_nav": 0.460644949
+    },
+    {
+     "price": 65,
+     "spot": false,
+     "values": [
+      28.6110009
+     ],
+     "price_to_nav": 0.342875107
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "forward": null,
+ "steps": [
+  "**No earnings yet**: value comes from the feasibility study – the after-tax NPV at several metal prices.",
+  "**Read the NPV at today's metal price** (straight line between the study's cases), × ownership.",
+  "**Add cash, subtract debt**, divide by shares = NAV per share. The study NPV is a ceiling, not a floor.",
+  "**Rule**: BUY ≤ 0.8× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.5×, SELL above."
+ ],
+ "example": "**Worked example:** price C$9.81 ÷ NAV C$21.30 = **0.46× NAV**; buy at or below C$17.04.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": -0.16592484,
+  "eps_now": -0.39298235,
+  "profit_then": -18793434.0,
+  "profit_now": -63556311.0,
+  "price_growth": null,
+  "price_change_1y": -0.0983455592,
+  "pe_change": null,
+  "pe_now": null,
+  "roe": -0.91587996,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "n/m",
+  "comment": "Not comparable: a developer, valued on its study NAV, not profits. Cheap on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "CAD",
+  "unit": "m"
+ },
+ "notes": [
+  "Gold moves with silver as in the study's price cases",
+  "Study NPV before construction, financing and country risk"
+ ],
+ "sources": [
+  "Diablillos Definitive Feasibility Study, 22 Jun 2026 (after-tax NPV 8%)",
+  "Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": null,
+  "next": "AEM"
+ },
+ "chart": "lists/core/ABRA.chart.json"
+}

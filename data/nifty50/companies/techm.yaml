@@ -13,9 +13,9 @@ balance:
   cash: 84255.0
   debt: 21862.0
 price:
-  value: 924.1
+  value: 890.7
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance TECHM.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/TECHM/consolidated/'

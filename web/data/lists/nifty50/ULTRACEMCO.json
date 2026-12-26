@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "ULTRACEMCO",
+ "display_ticker": "ULTRACEMCO",
+ "name": "UltraTech Cement Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance ULTRACEMCO.NS"
+ },
+ "screener_url": "https://www.screener.in/company/ULTRACEMCO/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹11,797",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹2,581.17",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹3,344.76",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+34.8%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹11,797** (24 Dec 2026) UltraTech Cement Ltd. is worth **₹2,581.17** a share with no growth. The price needs earnings to grow **+34.8%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 3344.76387,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 2581.16557,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 4257.25562,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 6617.05135,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 8113.5327,
+   "kind": "sell"
+  }
+ ],
+ "price": 11797.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    1598.07283,
+    2130.42381,
+    2769.49047,
+    3531.3315,
+    4433.56897,
+    5495.4616,
+    6737.978
+   ],
+   [
+    1946.84822,
+    2581.16557,
+    3344.76387,
+    4257.25562,
+    5340.17166,
+    6617.05135,
+    8113.5327
+   ],
+   [
+    2295.6236,
+    3031.90734,
+    3920.03728,
+    4983.17974,
+    6246.77434,
+    7738.6411,
+    9489.08741
+   ]
+  ],
+  "gaps": [
+   [
+    -0.864535659,
+    -0.819409697,
+    -0.765237733,
+    -0.700658515,
+    -0.624178268,
+    -0.534164482,
+    -0.428839705
+   ],
+   [
+    -0.834970906,
+    -0.781201528,
+    -0.716473351,
+    -0.639123878,
+    -0.547327994,
+    -0.439090332,
+    -0.312237628
+   ],
+   [
+    -0.805406154,
+    -0.74299336,
+    -0.66770897,
+    -0.57758924,
+    -0.470477719,
+    -0.344016182,
+    -0.195635551
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      1424.02753
+     ],
+     [
+      -9.23728814,
+      1497.23113
+     ],
+     [
+      -8.47457627,
+      1572.70706
+     ],
+     [
+      -7.71186441,
+      1650.51062
+     ],
+     [
+      -6.94915254,
+      1730.69802
+     ],
+     [
+      -6.18644068,
+      1813.32639
+     ],
+     [
+      -5.42372881,
+      1898.45375
+     ],
+     [
+      -4.66101695,
+      1986.13909
+     ],
+     [
+      -3.89830508,
+      2076.44232
+     ],
+     [
+      -3.13559322,
+      2169.42429
+     ],
+     [
+      -2.37288136,
+      2265.14681
+     ],
+     [
+      -1.61016949,
+      2363.67263
+     ],
+     [
+      -0.847457627,
+      2465.06551
+     ],
+     [
+      -0.0847457627,
+      2569.39013
+     ],
+     [
+      0.677966102,
+      2676.71219
+     ],
+     [
+      1.44067797,
+      2787.09837
+     ],
+     [
+      2.20338983,
+      2900.61634
+     ],
+     [
+      2.96610169,
+      3017.33477
+     ],
+     [
+      3.72881356,
+      3137.32336
+     ],
+     [
+      4.49152542,
+      3260.65282
+     ],
+     [
+      5.25423729,
+      3387.39487
+     ],
+     [
+      6.01694915,
+      3517.62229
+     ],
+     [
+      6.77966102,
+      3651.40888
+     ],
+     [
+      7.54237288,
+      3788.82951
+     ],
+     [
+      8.30508475,
+      3929.96008
+     ],
+     [
+      9.06779661,
+      4074.87757
+     ],
+     [
+      9.83050847,
+      4223.66004
+     ],
+     [
+      10.5932203,
+      4376.3866
+     ],
+     [
+      11.3559322,
+      4533.13747
+     ],
+     [
+      12.1186441,
+      4693.99396
+     ],
+     [
+      12.8813559,
+      4859.03847
+     ],
+     [
+      13.6440678,
+      5028.35452
+     ],
+     [
+      14.4067797,
+      5202.02674
+     ],
+     [
+      15.1694915,
+      5380.14088
+     ],
+     [
+      15.9322034,
+      5562.78382
+     ],
+     [
+      16.6949153,
+      5750.04359
+     ],
+     [
+      17.4576271,
+      5942.00936
+     ],
+     [
+      18.220339,
+      6138.77143
+     ],
+     [
+      18.9830508,
+      6340.42131
+     ],
+     [
+      19.7457627,
+      6547.05163
+     ],
+     [
+      20.5084746,
+      6758.75621
+     ],
+     [
+      21.2711864,
+      6975.63007
+     ],
+     [
+      22.0338983,
+      7197.7694
+     ],
+     [
+      22.7966102,
+      7425.27159
+     ],
+     [
+      23.559322,
+      7658.23525
+     ],
+     [
+      24.3220339,
+      7896.76018
+     ],
+     [
+      25.0847458,
+      8140.94741
+     ],
+     [
+      25.8474576,
+      8390.8992
+     ],
+     [
+      26.6101695,
+      8646.71906
+     ],
+     [
+      27.3728814,
+      8908.5117
+     ],
+     [
+      28.1355932,
+      9176.38312
+     ],
+     [
+      28.8983051,
+      9450.44056
+     ],
+     [
+      29.6610169,
+      9730.79253
+     ],
+     [
+      30.4237288,
+      10017.5488
+     ],
+     [
+      31.1864407,
+      10310.8204
+     ],
+     [
+      31.9491525,
+      10610.7198
+     ],
+     [
+      32.7118644,
+      10917.3605
+     ],
+     [
+      33.4745763,
+      11230.8575
+     ],
+     [
+      34.2372881,
+      11551.327
+     ],
+     [
+      35.0,
+      11878.8866
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 11797.0,
+    "label": "price ₹11,797",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 34.810884,
+    "y": 11797.0,
+    "label": "needs +34.8%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   76.47,
+   90.3,
+   98.9,
+   80.92,
+   87.51,
+   199.4,
+   189.26,
+   254.42,
+   175.41,
+   242.65,
+   204.94,
+   277.1
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.26574857,
+   1.78769959,
+   1.55596802,
+   1.76705298,
+   1.87054226
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹264.79",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹298.67",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹230.90",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹627.04",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹2,581.17 / ₹4,257.26 / ₹6,617.05",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+34.8%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "46.9",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "164%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$37.1bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 298.67 and 5-year average 230.90.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹264.79 (cyclical: average of 12-month EPS 298.67 and 5-year average 230.90) × 12.1 (no-growth multiple at 12%) − ₹627.04 net debt = **₹2,581.17**. To be worth ₹11,797, earnings must grow **+34.8%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.12,
+  "profit_growth": 0.17,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 5073.0,
+  "profit_now": 8835.0,
+  "price_growth": 0.04,
+  "price_change_1y": 0.0,
+  "pe_change": -0.297668038,
+  "pe_now": 39.1,
+  "roe": 0.11,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "A",
+  "comment": "Profits +17%/yr vs price +4%/yr – P/E down 30% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/ULTRACEMCO/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/ULTRACEMCO/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "TRENT",
+  "next": null
+ },
+ "chart": "lists/nifty50/ULTRACEMCO.chart.json"
+}

@@ -1,0 +1,539 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "tech",
+ "list_title": "Tech",
+ "as_of": "2026-12-26",
+ "ticker": "MSFT",
+ "display_ticker": "MSFT",
+ "name": "Microsoft",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "FQ1-27 (Sep)",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-10-28",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance MSFT"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$466.63",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "$261.76",
+   "caption": "13.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−78%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $323.56",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+14.0%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **$466.63** (24 Dec 2026) Microsoft is worth **$261.76** a share with no growth. The price needs earnings to grow **+14.0%** a year for 5 years – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 323.557133,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 261.759675,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 397.441311,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 588.631813,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 709.934692,
+   "kind": "sell"
+  }
+ ],
+ "price": 466.630005,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    182.093162,
+    225.105804,
+    276.776472,
+    338.409885,
+    411.437855,
+    497.425252,
+    598.075954
+   ],
+   [
+    210.455229,
+    261.759675,
+    323.557133,
+    397.441311,
+    485.161882,
+    588.631813,
+    709.934692
+   ],
+   [
+    238.817296,
+    298.413547,
+    370.337793,
+    456.472737,
+    558.88591,
+    679.838374,
+    821.79343
+   ]
+  ],
+  "gaps": [
+   [
+    -0.60976971,
+    -0.517592521,
+    -0.406860961,
+    -0.274778988,
+    -0.118278185,
+    0.0659950003,
+    0.281692021
+   ],
+   [
+    -0.548989078,
+    -0.439042341,
+    -0.306608814,
+    -0.148273136,
+    0.0397142862,
+    0.261452986,
+    0.52140815
+   ],
+   [
+    -0.488208445,
+    -0.36049216,
+    -0.206356666,
+    -0.021767284,
+    0.197706757,
+    0.456910973,
+    0.761124278
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 10% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share ($)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      168.198714
+     ],
+     [
+      -9.23728814,
+      174.113264
+     ],
+     [
+      -8.47457627,
+      180.212181
+     ],
+     [
+      -7.71186441,
+      186.499957
+     ],
+     [
+      -6.94915254,
+      192.981159
+     ],
+     [
+      -6.18644068,
+      199.660429
+     ],
+     [
+      -5.42372881,
+      206.542483
+     ],
+     [
+      -4.66101695,
+      213.632111
+     ],
+     [
+      -3.89830508,
+      220.934183
+     ],
+     [
+      -3.13559322,
+      228.453643
+     ],
+     [
+      -2.37288136,
+      236.195513
+     ],
+     [
+      -1.61016949,
+      244.164893
+     ],
+     [
+      -0.847457627,
+      252.366962
+     ],
+     [
+      -0.0847457627,
+      260.806977
+     ],
+     [
+      0.677966102,
+      269.490276
+     ],
+     [
+      1.44067797,
+      278.422278
+     ],
+     [
+      2.20338983,
+      287.608481
+     ],
+     [
+      2.96610169,
+      297.054465
+     ],
+     [
+      3.72881356,
+      306.765895
+     ],
+     [
+      4.49152542,
+      316.748516
+     ],
+     [
+      5.25423729,
+      327.008156
+     ],
+     [
+      6.01694915,
+      337.550729
+     ],
+     [
+      6.77966102,
+      348.382234
+     ],
+     [
+      7.54237288,
+      359.508752
+     ],
+     [
+      8.30508475,
+      370.936454
+     ],
+     [
+      9.06779661,
+      382.671594
+     ],
+     [
+      9.83050847,
+      394.720515
+     ],
+     [
+      10.5932203,
+      407.089648
+     ],
+     [
+      11.3559322,
+      419.78551
+     ],
+     [
+      12.1186441,
+      432.81471
+     ],
+     [
+      12.8813559,
+      446.183943
+     ],
+     [
+      13.6440678,
+      459.899998
+     ],
+     [
+      14.4067797,
+      473.969751
+     ],
+     [
+      15.1694915,
+      488.400172
+     ],
+     [
+      15.9322034,
+      503.198321
+     ],
+     [
+      16.6949153,
+      518.371352
+     ],
+     [
+      17.4576271,
+      533.926512
+     ],
+     [
+      18.220339,
+      549.87114
+     ],
+     [
+      18.9830508,
+      566.212672
+     ],
+     [
+      19.7457627,
+      582.958636
+     ],
+     [
+      20.5084746,
+      600.116658
+     ],
+     [
+      21.2711864,
+      617.69446
+     ],
+     [
+      22.0338983,
+      635.699859
+     ],
+     [
+      22.7966102,
+      654.14077
+     ],
+     [
+      23.559322,
+      673.025207
+     ],
+     [
+      24.3220339,
+      692.361282
+     ],
+     [
+      25.0847458,
+      712.157206
+     ],
+     [
+      25.8474576,
+      732.421289
+     ],
+     [
+      26.6101695,
+      753.161943
+     ],
+     [
+      27.3728814,
+      774.387681
+     ],
+     [
+      28.1355932,
+      796.107116
+     ],
+     [
+      28.8983051,
+      818.328964
+     ],
+     [
+      29.6610169,
+      841.062044
+     ],
+     [
+      30.4237288,
+      864.315278
+     ],
+     [
+      31.1864407,
+      888.097693
+     ],
+     [
+      31.9491525,
+      912.418419
+     ],
+     [
+      32.7118644,
+      937.286694
+     ],
+     [
+      33.4745763,
+      962.711858
+     ],
+     [
+      34.2372881,
+      988.70336
+     ],
+     [
+      35.0,
+      1015.27076
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 466.630005,
+    "label": "price $466.63",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 14.0113136,
+    "y": 466.630005,
+    "label": "needs +14.0%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "$19.68",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "$3.90",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "10% · 13.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "$261.76 / $397.44 / $588.63",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+14.0%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "23.5",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$3,474.5bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: the latest reported earnings, annualised.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 10% (no-growth multiple 13.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS $19.68 × 13.1 (no-growth multiple at 10%) + $3.90 net cash = **$261.76**. To be worth $466.63, earnings must grow **+14.0%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.163140138,
+  "profit_growth": 0.232199955,
+  "eps_then": 9.73641012,
+  "eps_now": 19.2019563,
+  "profit_then": 72361000000.0,
+  "profit_now": 142631000000.0,
+  "price_growth": 0.101692721,
+  "price_change_1y": -0.0438301394,
+  "pe_change": -0.305203055,
+  "pe_now": 24.354385,
+  "roe": 0.34221,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 3.25256674,
+  "grade": "A",
+  "comment": "Profits +23%/yr vs price +10%/yr – P/E down 31% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Debt excludes finance leases"
+ ],
+ "sources": [
+  "Microsoft FY27 Q1 release",
+  "Value vs Price – tech, chips & energy report, 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "HUT",
+  "next": "MU"
+ },
+ "chart": "lists/tech/MSFT.chart.json"
+}

@@ -1,9 +1,9 @@
 pyyaml>=6.0
 numpy>=1.24
 scipy>=1.10
-matplotlib>=3.7
 pytest>=7.0
-# optional, only to rebuild the guides in docs/ (docs/build_*.py); newer releases need Python 3.10+:
+# optional, only to rebuild the guides and the diagram in docs/ (docs/build_*.py); newer reportlab needs Python 3.10+:
+# matplotlib>=3.7
 # reportlab>=4.0,<4.3
 # optional, for --live prices, --technicals and tools/update_prices.py:
 # yfinance>=0.2.40

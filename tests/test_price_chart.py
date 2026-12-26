@@ -6,7 +6,7 @@ import math
 import pytest
 
 from valuescreen import chart_levels as L
-from valuescreen import html_report, pricedb
+from valuescreen import page, pricedb
 from valuescreen import price_chart as PC
 
 
@@ -113,11 +113,11 @@ def test_payload_converts_pence_and_keeps_value_lines(con):
 def test_chart_block(con):
     r = {"model": "physical", "nav": 6.0, "buy_level": 5.1, "call_level": 6.6, "price_ccy": "GBP", "signal": "green", "action": "Buy"}
     p = PC.payload(con, "YCA.L", r, {"period": {}})
-    html = html_report.chart_block("YCA", p)
+    html = page.chart_block("YCA", p)
     assert 'data-pc="pcd-YCA"' in html and 'data-rg="10Y"' in html
     data = html.split('<script type="application/json" id="pcd-YCA">')[1].split("</script>")[0]
     assert json.loads(data.replace("<\\/", "</"))["symbol"] == "YCA.L"
-    assert html_report.chart_block("YCA", None) == ""
+    assert page.chart_block("YCA", None) == ""
 
 
 def test_cameco_uranium_table_parses_month_end_spot():
@@ -147,8 +147,8 @@ def test_market_rows_from_daily_history_and_a_monthly_series(tmp_path, monkeypat
     assert gold["price"] == pytest.approx(139.9) and gold["chg_1y"] > 0 and gold["vs200"] > 0 and gold["chart"]["D"]
     assert uranium["monthly"] and uranium["price"] == 109.0 and uranium["chg_1w"] is None and uranium["chart"]["monthly_only"]
     assert any("XX=F" in x for x in log)
-    html = html_report.markets_html(rows)
-    assert 'id="markets"' in html and "pcd-M-GOLD" in html and "pcd-M-URANIUM" in html
+    from valuescreen.site import lists  # noqa: PLC0415
+    assert lists.market_row(gold, "markets/GOLD.json")["chart"] == "markets/GOLD.json" and lists.market_row(gold, None)["unit"] == "US$/oz"
 
 
 def test_no_value_lines_for_a_symbol_we_do_not_value():

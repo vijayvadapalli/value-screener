@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 706.95
+  value: 699.95
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance JSL.NS
 shares_m: 823.561
 v2:

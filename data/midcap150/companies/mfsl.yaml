@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1410.9
+  value: 1420.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance MFSL.NS
 shares_m: 345.732
 v2:

@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "oil",
+ "list_title": "Oil",
+ "as_of": "2026-12-26",
+ "ticker": "CVE",
+ "display_ticker": "CVE",
+ "name": "Cenovus Energy Inc.",
+ "model": "cashflow",
+ "model_label": "Cash-flow (oil & gas)",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM Sep 26",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance CVE.TO"
+ },
+ "screener_url": null,
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "C$37.78",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "C$21.51–C$28.96",
+   "caption": "10x–13x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−76%",
+   "caption": "at 10x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ C$17.21",
+   "caption": "20% margin at the cautious multiple",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **C$37.78** (24 Dec 2026) Cenovus Energy Inc. is worth **C$21.51–C$28.96** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−76%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 17.2091083,
+   "kind": "buy"
+  },
+  {
+   "label": "10x cautious",
+   "value": 21.5113854,
+   "kind": "value"
+  },
+  {
+   "label": "13x fair",
+   "value": 28.9610816,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 58.7598668,
+   "kind": "sell"
+  }
+ ],
+ "price": 37.7799988,
+ "price_ccy": "CAD",
+ "heat": {
+  "title": "Value by multiple (no metal re-pricing)",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "at today's prices"
+  ],
+  "values": [
+   [
+    21.5113854
+   ],
+   [
+    26.4778495
+   ],
+   [
+    33.9275458
+   ],
+   [
+    46.3437063
+   ],
+   [
+    58.7598668
+   ]
+  ],
+  "gaps": [
+   [
+    -0.430614451
+   ],
+   [
+    -0.299156951
+   ],
+   [
+    -0.101970701
+   ],
+   [
+    0.22667305
+   ],
+   [
+    0.5553168
+   ]
+  ]
+ },
+ "curve": null,
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "C$2.48",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "C$2.48",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−C$3.32",
+   "bold": false
+  },
+  {
+   "label": "Value at 10x / 13x / 25x",
+   "value": "C$21.51 / C$28.96 / C$58.76",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "16.6x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 10x",
+   "value": "−76%",
+   "bold": true
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**No re-pricing to spot**: earnings stay at the company's own realised prices.",
+  "**Value** = owner earnings × 10 (cautious) and × 13 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (8,982 − 4,494) × 1 ÷ 1,807.3m shares = **C$2.48** a share. × 10 − C$3.32 net debt = **C$21.51** (cautious); × 13 = **C$28.96** (fair). Price C$37.78.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.0434195098,
+  "profit_growth": 0.326833341,
+  "eps_then": 2.17590044,
+  "eps_now": 4.73409474,
+  "profit_then": 4073000000.0,
+  "profit_now": 8730000000.0,
+  "price_growth": 0.215793521,
+  "price_change_1y": 0.651223783,
+  "pe_change": -0.21356117,
+  "pe_now": 8.038298,
+  "roe": 0.2744,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "B",
+  "comment": "Profits +33%/yr vs price +22%/yr – P/E down 21% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "CAD",
+  "unit": "m"
+ },
+ "notes": [
+  "DRAFT from Yahoo's statements (TTM Sep 26; normal basis FY22–FY25), not checked against the filings",
+  "Owner earnings = operating cash flow excluding working-capital moves − all capex (growth capex included, so conservative)",
+  "Valued on the 4-year average ('normal' oil and gas prices), not the latest twelve months – prices in 2026 include a spike",
+  "Balance sheet at 2026-09-30"
+ ],
+ "sources": [
+  "Yahoo Finance cash-flow statements and balance sheet via yfinance, fetched 2026-11-13 (unverified draft)"
+ ],
+ "neighbours": {
+  "previous": "COP",
+  "next": "CVX"
+ },
+ "chart": "lists/oil/CVE.chart.json"
+}

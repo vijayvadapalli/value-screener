@@ -32,6 +32,17 @@ def _series(frame, *names):
     return {}
 
 
+def _eps(income, balance):
+    """{date: EPS}. Yahoo's own diluted (or basic) EPS row when it sends one; since Dec 2026 it often sends none, so
+    otherwise profit for ordinary shareholders over the shares in issue at the same period end (close to diluted EPS)."""
+    eps = _series(income, "Diluted EPS", "Basic EPS")
+    if eps:
+        return eps
+    profit = _series(income, "Net Income Common Stockholders", "Diluted NI Availto Com Stockholders", "Net Income")
+    shares = _series(balance, "Ordinary Shares Number", "Share Issued")
+    return {d: profit[d] / shares[d] for d in profit if shares.get(d)}
+
+
 def _latest_twelve_months(quarterly, annual):
     """(value, end date, label): the last four quarters added up when they are consecutive, else the latest full year."""
     dates = sorted(quarterly)[-4:]
@@ -100,9 +111,8 @@ def yahoo_record(symbol: str) -> dict:
         info = t.info or {}
         income, quarterly = t.income_stmt, t.quarterly_income_stmt
         cash_flow, quarterly_cash = t.cashflow, t.quarterly_cashflow
-        balance = t.quarterly_balance_sheet
-        if balance is None or balance.empty:
-            balance = t.balance_sheet
+        balance_q, balance_y = t.quarterly_balance_sheet, t.balance_sheet
+        balance = balance_y if balance_q is None or balance_q.empty else balance_q
         history = t.history(period="6y", auto_adjust=False)["Close"].dropna()
     closes = [(ts.date(), float(v)) for ts, v in history.items()]
     currency = info.get("currency") or "USD"
@@ -124,7 +134,8 @@ def yahoo_record(symbol: str) -> dict:
     # the latest twelve months (four consecutive quarters, else the latest year) for the screen
     def ttm(names, frame_q, frame_y):
         return _latest_twelve_months(_series(frame_q, *names), _series(frame_y, *names))
-    revenue_names, profit_names = ("Total Revenue",), ("Net Income Common Stockholders", "Net Income")
+    revenue_names = ("Total Revenue", "Operating Revenue")   # Yahoo dropped "Total Revenue" in Dec 2026
+    profit_names = ("Net Income Common Stockholders", "Net Income")
     ocf_names = ("Operating Cash Flow", "Cash Flow From Continuing Operating Activities", "Cash Flowsfromusedin Operating Activities Direct")
     da_names = ("Depreciation And Amortization", "Depreciation Amortization Depletion", "Depreciation")
     revenue_now, end, label = ttm(revenue_names, quarterly, income)
@@ -137,8 +148,8 @@ def yahoo_record(symbol: str) -> dict:
                ttm_end=end.isoformat() if end else None)
 
     # profit vs price: diluted EPS about three years back against the latest twelve months
-    eps_year = _series(income, "Diluted EPS", "Basic EPS")
-    eps_now, end, label = _latest_twelve_months(_series(quarterly, "Diluted EPS", "Basic EPS"), eps_year)
+    eps_year = _eps(income, balance_y)
+    eps_now, end, label = _latest_twelve_months(_eps(quarterly, balance_q), eps_year)
     base, base_note = _base_year(eps_year, end) if end else (None, None)
     if base is None:
         return {**rec, "nm_reason": "less than two years of statements"}

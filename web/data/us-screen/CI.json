@@ -1,0 +1,106 @@
+{
+ "schema": 1,
+ "kind": "us-company",
+ "as_of": "2026-12-26",
+ "row": {
+  "ticker": "CI",
+  "name": "Cigna",
+  "yahoo": "CI",
+  "cik": 1739940,
+  "sector": "Health Care",
+  "industry": "Health Care Services",
+  "indexes": [
+   "S&P 500"
+  ],
+  "signal": "green",
+  "action": "Cheap",
+  "implied_growth": 0.036290449,
+  "price": 264.709991,
+  "price_date": "2026-12-24",
+  "price_change_1y": -0.0369278703,
+  "market_value_bn": 69.7517607,
+  "eps": 22.7322269,
+  "basis": "12-month EPS",
+  "nc": -83.6955812,
+  "v0": 214.20131,
+  "mos": -0.235800061,
+  "pe": 11.6447013,
+  "roe": 0.138072517,
+  "cash_conversion": 2.183236,
+  "pb": null,
+  "fair_pb": null,
+  "nonaccrual": null,
+  "nco_rate": null,
+  "fcf_yield": 0.13519372,
+  "debt_ebitda": 2.31659957,
+  "share_change_3y": -0.112433354,
+  "grade": "A",
+  "flags": [],
+  "source": "SEC",
+  "in_files": false,
+  "page": "us-screen/CI"
+ },
+ "screen": {
+  "ticker": "CI",
+  "name": "Cigna",
+  "link": null,
+  "tier": "",
+  "missed": [
+   "growth",
+   "return"
+  ],
+  "guards": [
+   "not enough history"
+  ],
+  "flags": [],
+  "shown": true,
+  "price": 264.709991,
+  "eps": 22.7322269,
+  "nc": -83.6955812,
+  "pe": 15.3265043,
+  "pe_trailing": 11.6447013,
+  "eps_cagr_5y": null,
+  "eps_cagr_3y": null,
+  "every_year_positive": false,
+  "growth_needed": 0.036290449,
+  "expected_return": null,
+  "assumed_growth": null,
+  "promoters": 0.015140001,
+  "pledged": null,
+  "state_owned": false,
+  "cyclical": false,
+  "financial": false,
+  "extra": null,
+  "roe": null,
+  "de": null,
+  "quality": "cash 218%",
+  "signal": "green",
+  "action": "Cheap"
+ },
+ "screen_rules": {
+  "min_eps_cagr": 0.15,
+  "min_return": 0.1,
+  "years": 5
+ },
+ "eps_history": {
+  "years": [
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "eps": [
+   17.39,
+   12.12,
+   22.18
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null
+  ]
+ },
+ "green_growth": 0.05,
+ "sec_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1739940&type=10-K",
+ "yahoo_url": "https://finance.yahoo.com/quote/CI",
+ "chart": "us-screen/CI.chart.json"
+}

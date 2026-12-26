@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 983.05
+  value: 972.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance NAM-INDIA.NS
 shares_m: 637.096
 v2:

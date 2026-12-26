@@ -23,10 +23,7 @@ Educational framework, not investment advice.
 """
 from __future__ import annotations
 
-import datetime as dt
-import html
 import math
-from pathlib import Path
 
 import numpy as np
 
@@ -313,81 +310,3 @@ def portfolio_risk(holdings: list[dict], closes_by_key: dict) -> dict:
     curve = np.exp(np.cumsum(daily))
     return {"vol": float(daily.std() * math.sqrt(252)), "max_fall": float((curve / np.maximum.accumulate(curve) - 1).min()),
             "return_1y": float(curve[-1] - 1), "covered": total}
-
-
-# ------------------------------------------------------------------------------------------------- report
-SOURCE_LINK = {"miners list": "miners.html", "core list": "core.html", "oil list": "oil.html", "tech list": "tech.html", "US screen": "us-screen.html",
-               "miners screen": "miners-screen.html"}
-
-
-def _e(x):
-    return html.escape(str(x), quote=True)
-
-
-def _row(i, c):
-    link = SOURCE_LINK.get(c["source"])
-    anchor = f"#c-{c['anchor']}" if c.get("anchor") else ""
-    src = f'<a href="{link}{anchor}">{_e(c["source"])}</a>' if link else _e(c["source"])
-    st = c.get("stats") or {}
-    entry = ('<span class="pill green">Full</span>' if c.get("entry") == "full" else
-             '<span class="pill blue">Start a third</span>')
-    flags = " ".join(f"[{_e(f)}]" for f in c.get("flags", []))
-    why = c.get("why_etf") or " · ".join(x for x in (c["value_text"], c.get("quality_text")) if x)
-    buy = "–" if not c.get("buy_level") else f"≤ {c['buy_level']:,.2f}"
-    m = c.get("mcap")
-    mcap = "–" if not m else f"${m:,.0f}bn" if m >= 10 else f"${m:,.1f}bn"
-    return f"""<tr data-sleeve="{c['sleeve']}">
-<td>{i}</td><td><a href="https://finance.yahoo.com/quote/{_e(c['yahoo'])}" target="_blank" rel="noopener"><b>{_e(c['ticker'])}</b></a><br><small>{_e(c['name'])}</small>{f'<br><span class="flags">{flags}</span>' if flags else ''}</td>
-<td>{_e(SLEEVE_NAMES[c['sleeve']])}</td><td class="r">{mcap}</td><td class="r"><b>{c['weight']*100:.1f}%</b>{f"<br><small>target {c['target_weight']*100:.1f}%</small>" if abs(c['target_weight'] - c['weight']) > 1e-6 else ''}</td>
-<td>{entry}</td><td>{_e(why)}</td><td>{_e(c.get('momentum_text', '–'))}</td>
-<td class="r">{'–' if not st else S.pct(st['vol'], 0, signed=False)}</td><td class="r">{'–' if not st else S.pct(st['max_fall'])}</td>
-<td class="r">{c['score']:.2f}</td><td>{buy}</td><td>{_e(c.get('exit_rule', ''))}</td><td>{src}</td></tr>"""
-
-
-def report(result: dict, risk: dict, path: Path, as_of: dt.date, notes: list[str]):
-    from . import page  # noqa: PLC0415
-    h, p = result["holdings"], PROFILES[result["profile"]]
-    w = p["weights"]
-    sleeve_mix = " · ".join(f"{SLEEVE_NAMES[k].lower()} {v[0]*100:.0f}%" for k, v in p["sleeves"].items())
-    full = sum(c["weight"] for c in h if c.get("entry") == "full" and not c.get("etf"))
-    thirds = sum(1 for c in h if c.get("entry") == "third")
-    sleeve_rows = "".join(
-        f"<tr><td>{_e(v['label'])}</td><td class='r'>{v['target']*100:.0f}%</td>"
-        f"<td class='r'>{sum(c['weight'] for c in h if c['sleeve'] == k)*100:.1f}%</td><td class='r'>{v['names']}</td></tr>"
-        for k, v in result["sleeves"].items())
-    nxt = "".join(f"<li><b>{_e(c['ticker'])}</b> ({_e(SLEEVE_NAMES[c['sleeve']])}, score {c['score']:.2f}) – {_e(c['value_text'])}</li>"
-                  for c in result["next"])
-    excluded = " · ".join(f"{_e(k)}: {v}" for k, v in sorted(result["excluded"].items(), key=lambda x: -x[1]))
-    cards = [("Positions", f"{len(h)}", f"{thirds} starting with a third"), ("In stocks now", S.pct(full, 0, signed=False), "of the portfolio, full positions"),
-             ("Waiting in T-bills", S.pct(result["waiting"], 1, signed=False), "for the rest of the 'thirds'")]
-    if risk:
-        cards += [("Past-year volatility", S.pct(risk["vol"], 0, signed=False), "of today's mix, backward-looking"),
-                  ("Worst fall in the past year", S.pct(risk["max_fall"]), "today's mix, backward-looking")]
-    cards_html = "".join(f'<div class="card" style="border-top-color:{S.SIGNAL["blue"]}"><div class="lbl">{_e(a)}</div>'
-                         f'<div class="val">{_e(b)}</div><div class="cap">{_e(c)}</div></div>' for a, b, c in cards)
-    body = f"""
-<h1>{_e(p['title'])}</h1>
-<p class="sub">{len(h)} positions across {len(result['sleeves'])} sleeves · built {as_of:%d %b %Y} from today's reports · educational framework, not investment advice</p>
-<div class="cards">{cards_html}</div>
-<p class="method"><b>{_e(p['blurb'])}</b> Sleeves: {_e(sleeve_mix)} · defensive {result['sleeves']['defensive']['target']*100:.0f}% (gold, T-bills).</p>
-<p class="method"><b>How it is built.</b> Every holding needs a <b>margin of safety</b> on its own model (producers at least 20% below the
-12x value or tier A at or below 15x; growth stocks needing at most 5–8% a year), <b>quality</b> (no stale or flagged data, AISC ≤ 60% of
-spot, debt ≤ 3× EBITDA, no heavy dilution, cash conversion ≥ 70%, grade not D; no developers, explorers or tier-C juniors) and is
-scored {w['value']*100:.0f}% value, {w['quality']*100:.0f}% quality, {w['momentum']*100:.0f}% momentum. <b>Momentum</b> decides how much to buy now: at or above 95% of the 200-day average with a
-positive 6-month return = full position, otherwise <b>start a third</b> and keep the rest in T-bills. Weights within a sleeve follow
-inverse volatility, at most {p['max_weight']*100:.0f}% per name; a sleeve without enough qualifying names is filled with its ETF. Rebalance monthly, or when a
-holding's signal turns red.</p>
-<h3>Sleeves</h3><table class="sl"><tr><th>Sleeve</th><th>Target</th><th>Now</th><th>Names</th></tr>{sleeve_rows}</table>
-<h3>Holdings</h3><div class="wrap"><table class="mp"><tr><th>#</th><th>Holding</th><th>Sleeve</th><th>Market value</th><th>Weight</th><th>Entry</th>
-<th>Why (value · quality)</th><th>Momentum</th><th>Volatility</th><th>Worst fall 1 yr</th><th>Score</th><th>Buy at or below</th><th>Exit</th><th>From</th></tr>
-{''.join(_row(i, c) for i, c in enumerate(h, 1))}</table></div>
-<h3>Next in line</h3><ul class="small">{nxt or '<li>none</li>'}</ul>
-<h3>Left out</h3><p class="small">{excluded}</p>
-<ul class="small">{''.join(f'<li>{_e(n)}</li>' for n in notes)}</ul>
-<footer>Volatility and worst fall use the past year's daily closes and describe what today's mix would have done – not a forecast.
-Prices in each listing's currency.</footer>
-"""
-    html_page = page.document(_e(p['title'].split(' – ')[0] + ' ' + result['profile']), page.report_css() + page.asset("portfolio.css"), body)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html_page, encoding="utf-8")
-    return path

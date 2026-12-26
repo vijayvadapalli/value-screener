@@ -1,0 +1,951 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "CDE",
+ "display_ticker": "CDE",
+ "name": "Coeur Mining",
+ "model": "producer",
+ "model_label": "Producer / royalty – owner earnings",
+ "tier": "B",
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "Q3-2026",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-11-04",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance CDE"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$12.45",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "$12.95–$16.07",
+   "caption": "12x–15x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+4%",
+   "caption": "at 12x · (value − price) ÷ value",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $10.36",
+   "caption": "20% margin at 12x",
+   "tone": "green"
+  },
+  {
+   "label": "gold priced in",
+   "value": "3,529",
+   "caption": "at 15x · 4,027 at 12x",
+   "tone": "grey"
+  }
+ ],
+ "headline": "At **$12.45** (24 Dec 2026) Coeur Mining is worth **$12.95–$16.07** a share (12–15x owner earnings, re-priced to gold at 4,131, plus net cash). Margin of safety at 12x: **+4%** – **Watch / hold**. The price already assumes about **3,529–4,027** gold (at 15x / 12x).",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 10.3596807,
+   "kind": "buy"
+  },
+  {
+   "label": "12x cautious",
+   "value": 12.9496009,
+   "kind": "value"
+  },
+  {
+   "label": "15x fair",
+   "value": 16.0725029,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 26.4821761,
+   "kind": "sell"
+  }
+ ],
+ "price": 12.45,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by gold price and multiple",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "gold 3,098",
+   "gold 3,718",
+   "gold 4,131",
+   "gold 4,751",
+   "gold 5,370"
+  ],
+  "values": [
+   [
+    5.33930232,
+    8.65632067,
+    10.8676662,
+    14.1846846,
+    17.501703
+   ],
+   [
+    6.31556418,
+    10.2959862,
+    12.9496009,
+    16.9300229,
+    20.910445
+   ],
+   [
+    7.77995698,
+    12.7554845,
+    16.0725029,
+    21.0480304,
+    26.0235579
+   ],
+   [
+    10.2206116,
+    16.8546483,
+    21.2773395,
+    27.9113762,
+    34.5454129
+   ],
+   [
+    12.6612663,
+    20.9538122,
+    26.4821761,
+    34.774722,
+    43.0672679
+   ]
+  ],
+  "gaps": [
+   [
+    -0.571140376,
+    -0.304713199,
+    -0.127095081,
+    0.139332097,
+    0.405759274
+   ],
+   [
+    -0.492725769,
+    -0.173013156,
+    0.040128586,
+    0.359841199,
+    0.679553812
+   ],
+   [
+    -0.375103857,
+    0.0245369086,
+    0.290964086,
+    0.690604852,
+    1.09024562
+   ],
+   [
+    -0.179067339,
+    0.353787016,
+    0.709023252,
+    1.24187761,
+    1.77473196
+   ],
+   [
+    0.0169691801,
+    0.683037123,
+    1.12708242,
+    1.79315036,
+    2.45921831
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share against the gold price",
+  "x_label": "Gold price (US$)",
+  "y_label": "Per share ($)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "12x cautious",
+    "points": [
+     [
+      2272.05,
+      4.00394846
+     ],
+     [
+      2342.06695,
+      4.34088452
+     ],
+     [
+      2412.0839,
+      4.67782058
+     ],
+     [
+      2482.10085,
+      5.01475664
+     ],
+     [
+      2552.1178,
+      5.35169271
+     ],
+     [
+      2622.13475,
+      5.68862877
+     ],
+     [
+      2692.15169,
+      6.02556483
+     ],
+     [
+      2762.16864,
+      6.36250089
+     ],
+     [
+      2832.18559,
+      6.69943695
+     ],
+     [
+      2902.20254,
+      7.03637301
+     ],
+     [
+      2972.21949,
+      7.37330908
+     ],
+     [
+      3042.23644,
+      7.71024514
+     ],
+     [
+      3112.25339,
+      8.0471812
+     ],
+     [
+      3182.27034,
+      8.38411726
+     ],
+     [
+      3252.28729,
+      8.72105332
+     ],
+     [
+      3322.30424,
+      9.05798938
+     ],
+     [
+      3392.32119,
+      9.39492545
+     ],
+     [
+      3462.33814,
+      9.73186151
+     ],
+     [
+      3532.35508,
+      10.0687976
+     ],
+     [
+      3602.37203,
+      10.4057336
+     ],
+     [
+      3672.38898,
+      10.7426697
+     ],
+     [
+      3742.40593,
+      11.0796058
+     ],
+     [
+      3812.42288,
+      11.4165418
+     ],
+     [
+      3882.43983,
+      11.7534779
+     ],
+     [
+      3952.45678,
+      12.0904139
+     ],
+     [
+      4022.47373,
+      12.42735
+     ],
+     [
+      4092.49068,
+      12.7642861
+     ],
+     [
+      4162.50763,
+      13.1012221
+     ],
+     [
+      4232.52458,
+      13.4381582
+     ],
+     [
+      4302.54153,
+      13.7750942
+     ],
+     [
+      4372.55847,
+      14.1120303
+     ],
+     [
+      4442.57542,
+      14.4489664
+     ],
+     [
+      4512.59237,
+      14.7859024
+     ],
+     [
+      4582.60932,
+      15.1228385
+     ],
+     [
+      4652.62627,
+      15.4597746
+     ],
+     [
+      4722.64322,
+      15.7967106
+     ],
+     [
+      4792.66017,
+      16.1336467
+     ],
+     [
+      4862.67712,
+      16.4705827
+     ],
+     [
+      4932.69407,
+      16.8075188
+     ],
+     [
+      5002.71102,
+      17.1444549
+     ],
+     [
+      5072.72797,
+      17.4813909
+     ],
+     [
+      5142.74492,
+      17.818327
+     ],
+     [
+      5212.76186,
+      18.155263
+     ],
+     [
+      5282.77881,
+      18.4921991
+     ],
+     [
+      5352.79576,
+      18.8291352
+     ],
+     [
+      5422.81271,
+      19.1660712
+     ],
+     [
+      5492.82966,
+      19.5030073
+     ],
+     [
+      5562.84661,
+      19.8399434
+     ],
+     [
+      5632.86356,
+      20.1768794
+     ],
+     [
+      5702.88051,
+      20.5138155
+     ],
+     [
+      5772.89746,
+      20.8507515
+     ],
+     [
+      5842.91441,
+      21.1876876
+     ],
+     [
+      5912.93136,
+      21.5246237
+     ],
+     [
+      5982.94831,
+      21.8615597
+     ],
+     [
+      6052.96525,
+      22.1984958
+     ],
+     [
+      6122.9822,
+      22.5354318
+     ],
+     [
+      6192.99915,
+      22.8723679
+     ],
+     [
+      6263.0161,
+      23.209304
+     ],
+     [
+      6333.03305,
+      23.54624
+     ],
+     [
+      6403.05,
+      23.8831761
+     ]
+    ],
+    "tone": "blue",
+    "dashed": true
+   },
+   {
+    "label": "15x fair",
+    "points": [
+     [
+      2272.05,
+      4.89043733
+     ],
+     [
+      2342.06695,
+      5.3116074
+     ],
+     [
+      2412.0839,
+      5.73277748
+     ],
+     [
+      2482.10085,
+      6.15394756
+     ],
+     [
+      2552.1178,
+      6.57511763
+     ],
+     [
+      2622.13475,
+      6.99628771
+     ],
+     [
+      2692.15169,
+      7.41745779
+     ],
+     [
+      2762.16864,
+      7.83862786
+     ],
+     [
+      2832.18559,
+      8.25979794
+     ],
+     [
+      2902.20254,
+      8.68096802
+     ],
+     [
+      2972.21949,
+      9.10213809
+     ],
+     [
+      3042.23644,
+      9.52330817
+     ],
+     [
+      3112.25339,
+      9.94447825
+     ],
+     [
+      3182.27034,
+      10.3656483
+     ],
+     [
+      3252.28729,
+      10.7868184
+     ],
+     [
+      3322.30424,
+      11.2079885
+     ],
+     [
+      3392.32119,
+      11.6291586
+     ],
+     [
+      3462.33814,
+      12.0503286
+     ],
+     [
+      3532.35508,
+      12.4714987
+     ],
+     [
+      3602.37203,
+      12.8926688
+     ],
+     [
+      3672.38898,
+      13.3138389
+     ],
+     [
+      3742.40593,
+      13.7350089
+     ],
+     [
+      3812.42288,
+      14.156179
+     ],
+     [
+      3882.43983,
+      14.5773491
+     ],
+     [
+      3952.45678,
+      14.9985192
+     ],
+     [
+      4022.47373,
+      15.4196892
+     ],
+     [
+      4092.49068,
+      15.8408593
+     ],
+     [
+      4162.50763,
+      16.2620294
+     ],
+     [
+      4232.52458,
+      16.6831995
+     ],
+     [
+      4302.54153,
+      17.1043696
+     ],
+     [
+      4372.55847,
+      17.5255396
+     ],
+     [
+      4442.57542,
+      17.9467097
+     ],
+     [
+      4512.59237,
+      18.3678798
+     ],
+     [
+      4582.60932,
+      18.7890499
+     ],
+     [
+      4652.62627,
+      19.2102199
+     ],
+     [
+      4722.64322,
+      19.63139
+     ],
+     [
+      4792.66017,
+      20.0525601
+     ],
+     [
+      4862.67712,
+      20.4737302
+     ],
+     [
+      4932.69407,
+      20.8949003
+     ],
+     [
+      5002.71102,
+      21.3160703
+     ],
+     [
+      5072.72797,
+      21.7372404
+     ],
+     [
+      5142.74492,
+      22.1584105
+     ],
+     [
+      5212.76186,
+      22.5795806
+     ],
+     [
+      5282.77881,
+      23.0007506
+     ],
+     [
+      5352.79576,
+      23.4219207
+     ],
+     [
+      5422.81271,
+      23.8430908
+     ],
+     [
+      5492.82966,
+      24.2642609
+     ],
+     [
+      5562.84661,
+      24.6854309
+     ],
+     [
+      5632.86356,
+      25.106601
+     ],
+     [
+      5702.88051,
+      25.5277711
+     ],
+     [
+      5772.89746,
+      25.9489412
+     ],
+     [
+      5842.91441,
+      26.3701113
+     ],
+     [
+      5912.93136,
+      26.7912813
+     ],
+     [
+      5982.94831,
+      27.2124514
+     ],
+     [
+      6052.96525,
+      27.6336215
+     ],
+     [
+      6122.9822,
+      28.0547916
+     ],
+     [
+      6192.99915,
+      28.4759616
+     ],
+     [
+      6263.0161,
+      28.8971317
+     ],
+     [
+      6333.03305,
+      29.3183018
+     ],
+     [
+      6403.05,
+      29.7394719
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": [
+   0,
+   1
+  ],
+  "hlines": [
+   {
+    "at": 12.45,
+    "label": "price $12.45",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 4131.0,
+    "label": "spot 4,131",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 3528.78106,
+    "y": 12.45,
+    "label": "3,529",
+    "tone": "ink",
+    "square": false
+   },
+   {
+    "x": 4027.18051,
+    "y": 12.45,
+    "label": "4,027",
+    "tone": "ink",
+    "square": false
+   },
+   {
+    "x": 3000.0,
+    "y": 7.50699464,
+    "label": "12x at 3,000",
+    "tone": "red",
+    "square": true
+   },
+   {
+    "x": 3500.0,
+    "y": 9.9130982,
+    "label": "12x at 3,500",
+    "tone": "red",
+    "square": true
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dots: the gold price the share price assumes at 15x and 12x. Red squares: 12x value in the gold stress test."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "$1.08",
+   "bold": false
+  },
+  {
+   "label": "Gold: 3,979.00 realised → 4,131.00 spot",
+   "value": "+0.06",
+   "bold": false
+  },
+  {
+   "label": "Silver: 62.22 realised → 52.86 spot",
+   "value": "−0.10",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "$1.04",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "$0.46",
+   "bold": false
+  },
+  {
+   "label": "Value at 12x / 15x / 25x",
+   "value": "$12.95 / $16.07 / $26.48",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "11.5x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 12x",
+   "value": "+4%",
+   "bold": true
+  },
+  {
+   "label": "Gold price the share price assumes (15x / 12x)",
+   "value": "3,529 / 4,027",
+   "bold": false
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Stress: 12x value at gold $3,000",
+   "value": "$7.51",
+   "bold": false
+  },
+  {
+   "label": "Stress: 12x value at gold $3,500",
+   "value": "$9.91",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "WATCH",
+   "bold": false
+  }
+ ],
+ "price_cases": [
+  {
+   "metal": "gold",
+   "unit": "oz",
+   "kind": "multiples",
+   "headers": [
+    "12x",
+    "15x",
+    "25x sell"
+   ],
+   "rows": [
+    {
+     "price": 3500,
+     "spot": false,
+     "values": [
+      9.9130982,
+      12.2768745,
+      20.1561288
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 4000,
+     "spot": false,
+     "values": [
+      12.3192018,
+      15.284504,
+      25.1688446
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 4131,
+     "spot": true,
+     "values": [
+      12.9496009,
+      16.0725029,
+      26.4821761
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 5000,
+     "spot": false,
+     "values": [
+      17.1314089,
+      21.2997629,
+      35.1942761
+     ],
+     "price_to_nav": null
+    }
+   ],
+   "note": ""
+  },
+  {
+   "metal": "silver",
+   "unit": "oz",
+   "kind": "multiples",
+   "headers": [
+    "12x",
+    "15x",
+    "25x sell"
+   ],
+   "rows": [
+    {
+     "price": 40,
+     "spot": false,
+     "values": [
+      11.330078,
+      14.0480992,
+      23.10817
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 50,
+     "spot": false,
+     "values": [
+      12.5894271,
+      15.6222856,
+      25.731814
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 52.86,
+     "spot": true,
+     "values": [
+      12.9496009,
+      16.0725029,
+      26.4821761
+     ],
+     "price_to_nav": null
+    },
+    {
+     "price": 65,
+     "spot": false,
+     "values": [
+      14.4784507,
+      17.9835651,
+      29.6672798
+     ],
+     "price_to_nav": null
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**Re-price to today's metals**: ounces / pounds sold × (spot − realised price) × (1 − royalty) × (1 − tax).",
+  "**Value** = owner earnings × 12 (cautious) and × 15 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (98 + 40 + 261 − 122) × 4 ÷ 1,028.4m shares = **$1.08** a share; re-priced to today's metals −0.04 → **$1.04**. × 12 + $0.46 net cash = **$12.95** (cautious); × 15 = **$16.07** (fair). Price $12.45.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 1.02031177,
+  "profit_growth": 1.62992921,
+  "eps_then": 0.147531922,
+  "eps_now": 0.798771904,
+  "profit_then": 58900000.0,
+  "profit_now": 692965000.0,
+  "price_growth": 0.560891032,
+  "price_change_1y": -0.334935883,
+  "pe_change": -0.597990283,
+  "pe_now": 14.476744,
+  "roe": 0.10258,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 1.7467488,
+  "grade": "A",
+  "comment": "Profits +163%/yr vs price +56%/yr – P/E down 60% in 2 years. Watch / hold on the value report. FY23 was a loss, so this starts from FY24",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Add-back = non-cash Rainy River acquired-inventory purchase price allocation charge ($40.4m, 10-Q cash flow statement)",
+  "Sustaining capex = 84% of $145.4m (company's sustaining/development split)",
+  "Silver sold 4.3 Moz as rounded in the release"
+ ],
+ "sources": [
+  "Coeur Q3-2026 results, SEC 8-K Ex 99.1 and 10-Q, 4 Nov 2026",
+  "Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "CCJ",
+  "next": "CVVUF"
+ },
+ "chart": "lists/core/CDE.chart.json"
+}

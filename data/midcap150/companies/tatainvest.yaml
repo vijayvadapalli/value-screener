@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 578.3
+  value: 577.2
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance TATAINVEST.NS
 shares_m: 506.215
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1615.0
+  value: 1598.2
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance COLPAL.NS
 shares_m: 272.183
 v2:

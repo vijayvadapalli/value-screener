@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1825.9
+  value: 1823.7
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance BAJAJFINSV.NS
 shares_m: 1603.432
 v2:

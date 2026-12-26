@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2357.5
+  value: 2267.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance MPHASIS.NS
 shares_m: 190.785
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2462.3999
+  value: 2409.3
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance ESCORTS.NS
 shares_m: 111.83
 v2:

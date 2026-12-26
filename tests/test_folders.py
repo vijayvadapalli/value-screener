@@ -52,15 +52,14 @@ def test_company_folders_finds_every_folder(project):
     assert list(loader.company_folders()) == ["data/companies", "data/nifty50/companies"]
 
 
-def test_list_run_uses_the_lists_folder_for_companies_and_results(project, capsys):
+def test_list_run_uses_the_lists_folder_for_companies_and_results(project, capsys, tmp_path):
     assert cli.main(["run", "--list", "nifty50"]) == 0
     text = capsys.readouterr().out
     assert "MSFT" in text and "NEM" in text and "AEM" not in text
     assert "no company file for: TCS" in text and "data/nifty50/companies/<ticker>.yaml" in text
     assert (project / "output" / "nifty50" / "ranked.csv").exists()
-    assert list((project / "output" / "nifty50").glob("Nifty_50_Value_vs_Price_*.html"))   # dated copy, not tracked
-    assert (project / "reports" / "nifty50.html").exists()   # latest, published
-    assert not list((project / "reports").glob("*.pdf")) and not list((project / "output").rglob("*.pdf"))   # no PDFs
+    assert (tmp_path / "site-data" / "lists" / "nifty50.json").exists()   # the app's data (conftest: under tmp_path)
+    assert not list((project / "output").rglob("*.html")) and not (project / "reports").exists()   # no HTML pages any more
     assert (project / "output" / "nifty50" / "signals_log.csv").exists()
     assert not (project / "output" / "ranked.csv").exists()
 

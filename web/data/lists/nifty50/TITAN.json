@@ -1,0 +1,591 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "TITAN",
+ "display_ticker": "TITAN",
+ "name": "Titan Company Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance TITAN.NS"
+ },
+ "screener_url": "https://www.screener.in/company/TITAN/consolidated/",
+ "flags": [
+  "cash conversion 43%"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹4,776.00",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹659.54",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹888.00",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+44.0%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹4,776.00** (24 Dec 2026) Titan Company Ltd. is worth **₹659.54** a share with no growth. The price needs earnings to grow **+44.0%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 887.995381,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 659.539084,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 1160.99819,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1867.01102,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 2314.73411,
+   "kind": "sell"
+  }
+ ],
+ "price": 4776.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    365.413592,
+    524.684417,
+    715.882856,
+    943.813405,
+    1213.74831,
+    1531.44945,
+    1903.19032
+   ],
+   [
+    469.761562,
+    659.539084,
+    887.995381,
+    1160.99819,
+    1484.98921,
+    1867.01102,
+    2314.73411
+   ],
+   [
+    574.109532,
+    794.393751,
+    1060.10791,
+    1378.18298,
+    1756.23011,
+    2202.57258,
+    2726.27789
+   ]
+  ],
+  "gaps": [
+   [
+    -0.923489616,
+    -0.890141454,
+    -0.85010828,
+    -0.802384128,
+    -0.745865095,
+    -0.679344754,
+    -0.601509564
+   ],
+   [
+    -0.901641214,
+    -0.861905552,
+    -0.814071319,
+    -0.756909926,
+    -0.689072611,
+    -0.609084795,
+    -0.51534043
+   ],
+   [
+    -0.879792812,
+    -0.83366965,
+    -0.778034358,
+    -0.711435724,
+    -0.632280128,
+    -0.538824836,
+    -0.429171296
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      313.342043
+     ],
+     [
+      -9.23728814,
+      335.243379
+     ],
+     [
+      -8.47457627,
+      357.824561
+     ],
+     [
+      -7.71186441,
+      381.102133
+     ],
+     [
+      -6.94915254,
+      405.09291
+     ],
+     [
+      -6.18644068,
+      429.813983
+     ],
+     [
+      -5.42372881,
+      455.282718
+     ],
+     [
+      -4.66101695,
+      481.516758
+     ],
+     [
+      -3.89830508,
+      508.534028
+     ],
+     [
+      -3.13559322,
+      536.352733
+     ],
+     [
+      -2.37288136,
+      564.991366
+     ],
+     [
+      -1.61016949,
+      594.468705
+     ],
+     [
+      -0.847457627,
+      624.803817
+     ],
+     [
+      -0.0847457627,
+      656.016062
+     ],
+     [
+      0.677966102,
+      688.125092
+     ],
+     [
+      1.44067797,
+      721.150856
+     ],
+     [
+      2.20338983,
+      755.113602
+     ],
+     [
+      2.96610169,
+      790.033875
+     ],
+     [
+      3.72881356,
+      825.932526
+     ],
+     [
+      4.49152542,
+      862.83071
+     ],
+     [
+      5.25423729,
+      900.749888
+     ],
+     [
+      6.01694915,
+      939.711831
+     ],
+     [
+      6.77966102,
+      979.738622
+     ],
+     [
+      7.54237288,
+      1020.85266
+     ],
+     [
+      8.30508475,
+      1063.07665
+     ],
+     [
+      9.06779661,
+      1106.43362
+     ],
+     [
+      9.83050847,
+      1150.94694
+     ],
+     [
+      10.5932203,
+      1196.64026
+     ],
+     [
+      11.3559322,
+      1243.5376
+     ],
+     [
+      12.1186441,
+      1291.66326
+     ],
+     [
+      12.8813559,
+      1341.04192
+     ],
+     [
+      13.6440678,
+      1391.69855
+     ],
+     [
+      14.4067797,
+      1443.65848
+     ],
+     [
+      15.1694915,
+      1496.94735
+     ],
+     [
+      15.9322034,
+      1551.59118
+     ],
+     [
+      16.6949153,
+      1607.61628
+     ],
+     [
+      17.4576271,
+      1665.04934
+     ],
+     [
+      18.220339,
+      1723.91738
+     ],
+     [
+      18.9830508,
+      1784.24777
+     ],
+     [
+      19.7457627,
+      1846.06823
+     ],
+     [
+      20.5084746,
+      1909.40683
+     ],
+     [
+      21.2711864,
+      1974.29199
+     ],
+     [
+      22.0338983,
+      2040.75249
+     ],
+     [
+      22.7966102,
+      2108.81748
+     ],
+     [
+      23.559322,
+      2178.51645
+     ],
+     [
+      24.3220339,
+      2249.87926
+     ],
+     [
+      25.0847458,
+      2322.93614
+     ],
+     [
+      25.8474576,
+      2397.71769
+     ],
+     [
+      26.6101695,
+      2474.25486
+     ],
+     [
+      27.3728814,
+      2552.579
+     ],
+     [
+      28.1355932,
+      2632.72181
+     ],
+     [
+      28.8983051,
+      2714.71538
+     ],
+     [
+      29.6610169,
+      2798.59216
+     ],
+     [
+      30.4237288,
+      2884.38502
+     ],
+     [
+      31.1864407,
+      2972.12716
+     ],
+     [
+      31.9491525,
+      3061.85221
+     ],
+     [
+      32.7118644,
+      3153.59416
+     ],
+     [
+      33.4745763,
+      3247.3874
+     ],
+     [
+      34.2372881,
+      3343.26671
+     ],
+     [
+      35.0,
+      3441.26727
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 4776.0,
+    "label": "price ₹4,776",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   9.19,
+   7.6,
+   8.01,
+   12.73,
+   15.82,
+   16.91,
+   10.96,
+   24.48,
+   36.61,
+   39.38,
+   37.59,
+   57.14
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   -0.329390355,
+   0.418448381,
+   0.484839817,
+   -0.162121666,
+   1.10191208
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹79.22",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹79.22",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹39.04",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹300.30",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹659.54 / ₹1,161.00 / ₹1,867.01",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+44.0%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "64.1",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "43%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$45.2bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 79.22.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹79.22 (12-month EPS 79.22) × 12.1 (no-growth multiple at 12%) − ₹300.30 net debt = **₹659.54**. To be worth ₹4,776.00, earnings must grow **+44.0%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.29,
+  "profit_growth": 0.17,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 3274.0,
+  "profit_now": 7033.0,
+  "price_growth": 0.09,
+  "price_change_1y": 0.2,
+  "pe_change": -0.191422023,
+  "pe_now": 59.6,
+  "roe": 0.34,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "B",
+  "comment": "Profits +17%/yr vs price +9%/yr – P/E down 19% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/TITAN/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/TITAN/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "TECHM",
+  "next": "TMPV"
+ },
+ "chart": "lists/nifty50/TITAN.chart.json"
+}

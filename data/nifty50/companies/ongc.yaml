@@ -13,9 +13,9 @@ balance:
   cash: 363920.98
   debt: 1742991.33
 price:
-  value: 217.89
+  value: 216.54
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance ONGC.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/ONGC/consolidated/'

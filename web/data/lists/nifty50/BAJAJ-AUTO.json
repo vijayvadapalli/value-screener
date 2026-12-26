@@ -1,0 +1,601 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "BAJAJ-AUTO",
+ "display_ticker": "BAJAJ-AUTO",
+ "name": "Bajaj Auto Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance BAJAJ-AUTO.NS"
+ },
+ "screener_url": "https://www.screener.in/company/BAJAJ-AUTO/consolidated/",
+ "flags": [
+  "cyclical",
+  "cash conversion 46%",
+  "conglomerate / finance arm"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹10,385",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹4,063.13",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−156%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹5,129.94",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+21.7%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹10,385** (24 Dec 2026) Bajaj Auto Ltd. is worth **₹4,063.13** a share with no growth. The price needs earnings to grow **+21.7%** a year for 5 years – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 5129.9389,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 4063.12701,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 6404.76761,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 9701.60331,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 11792.3153,
+   "kind": "sell"
+  }
+ ],
+ "price": 10385.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    2689.66269,
+    3433.40236,
+    4326.23293,
+    5390.58976,
+    6651.09238,
+    8134.64687,
+    9870.54815
+   ],
+   [
+    3176.93162,
+    4063.12701,
+    5129.9389,
+    6404.76761,
+    7917.69359,
+    9701.60331,
+    11792.3153
+   ],
+   [
+    3664.20055,
+    4692.85166,
+    5933.64486,
+    7418.94546,
+    9184.29479,
+    11268.5598,
+    13714.0824
+   ]
+  ],
+  "gaps": [
+   [
+    -0.741005037,
+    -0.669388314,
+    -0.583415221,
+    -0.480925396,
+    -0.359548157,
+    -0.216692646,
+    -0.0495379729
+   ],
+   [
+    -0.694084582,
+    -0.608750409,
+    -0.50602418,
+    -0.383267442,
+    -0.23758367,
+    -0.0658061327,
+    0.135514229
+   ],
+   [
+    -0.647164126,
+    -0.548112503,
+    -0.428633139,
+    -0.285609489,
+    -0.115619183,
+    0.0850803806,
+    0.320566432
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      2446.50656
+     ],
+     [
+      -9.23728814,
+      2548.77823
+     ],
+     [
+      -8.47457627,
+      2654.22454
+     ],
+     [
+      -7.71186441,
+      2762.92275
+     ],
+     [
+      -6.94915254,
+      2874.95138
+     ],
+     [
+      -6.18644068,
+      2990.39024
+     ],
+     [
+      -5.42372881,
+      3109.32043
+     ],
+     [
+      -4.66101695,
+      3231.82432
+     ],
+     [
+      -3.89830508,
+      3357.98562
+     ],
+     [
+      -3.13559322,
+      3487.88936
+     ],
+     [
+      -2.37288136,
+      3621.62187
+     ],
+     [
+      -1.61016949,
+      3759.27084
+     ],
+     [
+      -0.847457627,
+      3900.92532
+     ],
+     [
+      -0.0847457627,
+      4046.67571
+     ],
+     [
+      0.677966102,
+      4196.61378
+     ],
+     [
+      1.44067797,
+      4350.83267
+     ],
+     [
+      2.20338983,
+      4509.42695
+     ],
+     [
+      2.96610169,
+      4672.49255
+     ],
+     [
+      3.72881356,
+      4840.12683
+     ],
+     [
+      4.49152542,
+      5012.42859
+     ],
+     [
+      5.25423729,
+      5189.49803
+     ],
+     [
+      6.01694915,
+      5371.43683
+     ],
+     [
+      6.77966102,
+      5558.3481
+     ],
+     [
+      7.54237288,
+      5750.33642
+     ],
+     [
+      8.30508475,
+      5947.50785
+     ],
+     [
+      9.06779661,
+      6149.96994
+     ],
+     [
+      9.83050847,
+      6357.83172
+     ],
+     [
+      10.5932203,
+      6571.20374
+     ],
+     [
+      11.3559322,
+      6790.19807
+     ],
+     [
+      12.1186441,
+      7014.92829
+     ],
+     [
+      12.8813559,
+      7245.50953
+     ],
+     [
+      13.6440678,
+      7482.05848
+     ],
+     [
+      14.4067797,
+      7724.69337
+     ],
+     [
+      15.1694915,
+      7973.53399
+     ],
+     [
+      15.9322034,
+      8228.70175
+     ],
+     [
+      16.6949153,
+      8490.3196
+     ],
+     [
+      17.4576271,
+      8758.51213
+     ],
+     [
+      18.220339,
+      9033.40552
+     ],
+     [
+      18.9830508,
+      9315.12758
+     ],
+     [
+      19.7457627,
+      9603.80774
+     ],
+     [
+      20.5084746,
+      9899.57708
+     ],
+     [
+      21.2711864,
+      10202.5683
+     ],
+     [
+      22.0338983,
+      10512.9159
+     ],
+     [
+      22.7966102,
+      10830.7559
+     ],
+     [
+      23.559322,
+      11156.2259
+     ],
+     [
+      24.3220339,
+      11489.4656
+     ],
+     [
+      25.0847458,
+      11830.6159
+     ],
+     [
+      25.8474576,
+      12179.8199
+     ],
+     [
+      26.6101695,
+      12537.222
+     ],
+     [
+      27.3728814,
+      12902.9687
+     ],
+     [
+      28.1355932,
+      13277.2079
+     ],
+     [
+      28.8983051,
+      13660.0895
+     ],
+     [
+      29.6610169,
+      14051.7651
+     ],
+     [
+      30.4237288,
+      14452.388
+     ],
+     [
+      31.1864407,
+      14862.1135
+     ],
+     [
+      31.9491525,
+      15281.0984
+     ],
+     [
+      32.7118644,
+      15709.5016
+     ],
+     [
+      33.4745763,
+      16147.4836
+     ],
+     [
+      34.2372881,
+      16595.2068
+     ],
+     [
+      35.0,
+      17052.8355
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 10385.0,
+    "label": "price ₹10,385",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 21.7217383,
+    "y": 10385.0,
+    "label": "needs +21.7%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   104.56,
+   140.35,
+   140.98,
+   145.8,
+   170.29,
+   180.11,
+   167.85,
+   213.08,
+   214.17,
+   276.1,
+   262.29,
+   384.41
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.68066818,
+   0.870792079,
+   0.850804359,
+   -0.191945392,
+   0.245602421
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹369.93",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹469.85",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹270.01",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹419.01",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹4,063.13 / ₹6,404.77 / ₹9,701.60",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+21.7%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "29.2",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "46%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$30.4bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 469.85 and 5-year average 270.01.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹369.93 (cyclical: average of 12-month EPS 469.85 and 5-year average 270.01) × 12.1 (no-growth multiple at 12%) − ₹419.01 net debt = **₹4,063.13**. To be worth ₹10,385, earnings must grow **+21.7%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.2,
+  "profit_growth": 0.21,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 6060.0,
+  "profit_now": 12815.0,
+  "price_growth": 0.16,
+  "price_change_1y": 0.15,
+  "pe_change": -0.1189149,
+  "pe_now": 21.8,
+  "roe": 0.26,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "B",
+  "comment": "Profits +21%/yr vs price +16%/yr – P/E down 12% in 3 years. Watch / hold on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/BAJAJ-AUTO/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/BAJAJ-AUTO/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "AXISBANK",
+  "next": "BAJAJFINSV"
+ },
+ "chart": "lists/nifty50/BAJAJ-AUTO.chart.json"
+}

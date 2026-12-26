@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 142.0
+  value: 140.51
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance ASHOKLEY.NS
 shares_m: 5892.814
 v2:

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2734.3
+  value: 2749.3
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance GLAXO.NS
 shares_m: 169.581
 v2:

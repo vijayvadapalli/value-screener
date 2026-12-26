@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 3331.7
+  value: 3312.8
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance AJANTPHARM.NS
 shares_m: 124.93
 v2:

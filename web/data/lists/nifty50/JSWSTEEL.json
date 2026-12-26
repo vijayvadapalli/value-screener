@@ -1,0 +1,605 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "JSWSTEEL",
+ "display_ticker": "JSWSTEEL",
+ "name": "JSW Steel Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance JSWSTEEL.NS"
+ },
+ "screener_url": "https://www.screener.in/company/JSWSTEEL/consolidated/",
+ "flags": [
+  "cyclical",
+  "one-off quarter removed"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,309.40",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹394.25",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹555.88",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+21.0%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹1,309.40** (24 Dec 2026) JSW Steel Ltd. is worth **₹394.25** a share with no growth. The price needs earnings to grow **+21.0%** a year for 5 years – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 555.882799,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 394.251844,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 749.030049,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1248.52833,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1565.28874,
+   "kind": "sell"
+  }
+ ],
+ "price": 1309.4,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    186.160471,
+    298.843274,
+    434.1146,
+    595.373593,
+    786.35032,
+    1011.12128,
+    1274.12489
+   ],
+   [
+    259.985804,
+    394.251844,
+    555.882799,
+    749.030049,
+    978.251034,
+    1248.52833,
+    1565.28874
+   ],
+   [
+    333.811137,
+    489.660414,
+    677.650998,
+    902.686506,
+    1170.15175,
+    1485.93538,
+    1856.45259
+   ]
+  ],
+  "gaps": [
+   [
+    -0.857827653,
+    -0.771770831,
+    -0.66846296,
+    -0.545308085,
+    -0.399457522,
+    -0.227798017,
+    -0.0269399026
+   ],
+   [
+    -0.801446614,
+    -0.698906489,
+    -0.575467543,
+    -0.427959333,
+    -0.252901303,
+    -0.0464882159,
+    0.195424424
+   ],
+   [
+    -0.745065575,
+    -0.626042146,
+    -0.482472126,
+    -0.310610581,
+    -0.106345084,
+    0.134821585,
+    0.41778875
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      149.320277
+     ],
+     [
+      -9.23728814,
+      164.815293
+     ],
+     [
+      -8.47457627,
+      180.791294
+     ],
+     [
+      -7.71186441,
+      197.259985
+     ],
+     [
+      -6.94915254,
+      214.233263
+     ],
+     [
+      -6.18644068,
+      231.72322
+     ],
+     [
+      -5.42372881,
+      249.742141
+     ],
+     [
+      -4.66101695,
+      268.302509
+     ],
+     [
+      -3.89830508,
+      287.417005
+     ],
+     [
+      -3.13559322,
+      307.098511
+     ],
+     [
+      -2.37288136,
+      327.360109
+     ],
+     [
+      -1.61016949,
+      348.215084
+     ],
+     [
+      -0.847457627,
+      369.676927
+     ],
+     [
+      -0.0847457627,
+      391.759334
+     ],
+     [
+      0.677966102,
+      414.47621
+     ],
+     [
+      1.44067797,
+      437.841667
+     ],
+     [
+      2.20338983,
+      461.870031
+     ],
+     [
+      2.96610169,
+      486.575837
+     ],
+     [
+      3.72881356,
+      511.973839
+     ],
+     [
+      4.49152542,
+      538.079001
+     ],
+     [
+      5.25423729,
+      564.906508
+     ],
+     [
+      6.01694915,
+      592.471763
+     ],
+     [
+      6.77966102,
+      620.790389
+     ],
+     [
+      7.54237288,
+      649.878232
+     ],
+     [
+      8.30508475,
+      679.751358
+     ],
+     [
+      9.06779661,
+      710.426064
+     ],
+     [
+      9.83050847,
+      741.918868
+     ],
+     [
+      10.5932203,
+      774.24652
+     ],
+     [
+      11.3559322,
+      807.425999
+     ],
+     [
+      12.1186441,
+      841.474514
+     ],
+     [
+      12.8813559,
+      876.409508
+     ],
+     [
+      13.6440678,
+      912.248659
+     ],
+     [
+      14.4067797,
+      949.00988
+     ],
+     [
+      15.1694915,
+      986.711324
+     ],
+     [
+      15.9322034,
+      1025.37138
+     ],
+     [
+      16.6949153,
+      1065.00868
+     ],
+     [
+      17.4576271,
+      1105.6421
+     ],
+     [
+      18.220339,
+      1147.29076
+     ],
+     [
+      18.9830508,
+      1189.97401
+     ],
+     [
+      19.7457627,
+      1233.71148
+     ],
+     [
+      20.5084746,
+      1278.52302
+     ],
+     [
+      21.2711864,
+      1324.42874
+     ],
+     [
+      22.0338983,
+      1371.449
+     ],
+     [
+      22.7966102,
+      1419.60442
+     ],
+     [
+      23.559322,
+      1468.91587
+     ],
+     [
+      24.3220339,
+      1519.40447
+     ],
+     [
+      25.0847458,
+      1571.09161
+     ],
+     [
+      25.8474576,
+      1623.99895
+     ],
+     [
+      26.6101695,
+      1678.14837
+     ],
+     [
+      27.3728814,
+      1733.56205
+     ],
+     [
+      28.1355932,
+      1790.26243
+     ],
+     [
+      28.8983051,
+      1848.27221
+     ],
+     [
+      29.6610169,
+      1907.61435
+     ],
+     [
+      30.4237288,
+      1968.31209
+     ],
+     [
+      31.1864407,
+      2030.38893
+     ],
+     [
+      31.9491525,
+      2093.86867
+     ],
+     [
+      32.7118644,
+      2158.77534
+     ],
+     [
+      33.4745763,
+      2225.13329
+     ],
+     [
+      34.2372881,
+      2292.96712
+     ],
+     [
+      35.0,
+      2362.30171
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1309.4,
+    "label": "price ₹1,309",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 21.0235017,
+    "y": 1309.4,
+    "label": "needs +21.0%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   7.43,
+   -1.39,
+   14.57,
+   25.71,
+   31.6,
+   16.67,
+   32.73,
+   85.49,
+   17.14,
+   36.03,
+   14.33,
+   91.26
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.25465661,
+   5.63493597,
+   1.34603811,
+   5.98653681,
+   0.986043594
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹56.05",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹63.25",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹48.85",
+   "bold": false
+  },
+  {
+   "label": "One-off quarter replaced",
+   "value": "66.94 → 13.88",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹284.83",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹394.25 / ₹749.03 / ₹1,248.53",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+21.0%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "28.4",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "171%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$33.9bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 63.25 and 5-year average 48.85.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹56.05 (cyclical: average of 12-month EPS 63.25 and 5-year average 48.85) × 12.1 (no-growth multiple at 12%) − ₹284.83 net debt = **₹394.25**. To be worth ₹1,309.40, earnings must grow **+21.0%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.04,
+  "profit_growth": 0.35,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 4139.0,
+  "profit_now": 31708.0,
+  "price_growth": 0.14,
+  "price_change_1y": 0.2,
+  "pe_change": -0.397838134,
+  "pe_now": 20.4,
+  "roe": 0.09,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "A",
+  "comment": "Profits +35%/yr vs price +14%/yr – P/E down 40% in 3 years. Watch / hold on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/JSWSTEEL/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/JSWSTEEL/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "JIOFIN",
+  "next": "KOTAKBANK"
+ },
+ "chart": "lists/nifty50/JSWSTEEL.chart.json"
+}

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 502.0
+  value: 496.9
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance AIIL.NS
 shares_m: 849.009
 v2:

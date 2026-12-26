@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 391.25
+  value: 393.2
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance HINDPETRO.NS
 shares_m: 2119.225
 v2:

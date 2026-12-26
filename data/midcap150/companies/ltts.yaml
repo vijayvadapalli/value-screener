@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 4694.1001
+  value: 4543.7998
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance LTTS.NS
 shares_m: 106.157
 v2:

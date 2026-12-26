@@ -1,0 +1,542 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "YCA",
+ "display_ticker": "YCA",
+ "name": "Yellow Cake",
+ "model": "physical",
+ "model_label": "Physical holder – NAV",
+ "tier": "C",
+ "signal": "blue",
+ "action": "Would be buy – refresh data",
+ "meta": {
+  "period": "NAV-Oct-2026",
+  "period_end": "2026-10-27",
+  "period_reported": "2026-10-27",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance YCA.L"
+ },
+ "screener_url": null,
+ "flags": [
+  "STALE"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "532p",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value (NAV)",
+   "value": "681p",
+   "caption": "per share · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+22%",
+   "caption": "0.78× NAV · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ 579p",
+   "caption": "0.85× NAV",
+   "tone": "green"
+  },
+  {
+   "label": "Metal priced in",
+   "value": "71.6",
+   "caption": "NAV = price at this metal price",
+   "tone": "grey"
+  }
+ ],
+ "headline": "At **532p** (24 Dec 2026) Yellow Cake trades at **0.78× NAV** (NAV 681p a share). Margin of safety **+22%** – **Would be buy – refresh data**. The price matches NAV at about **71.6**.",
+ "band": [
+  {
+   "label": "Buy level",
+   "value": 5.78522965,
+   "kind": "buy"
+  },
+  {
+   "label": "NAV",
+   "value": 6.80615252,
+   "kind": "value"
+  },
+  {
+   "label": "Sell level",
+   "value": 7.48676778,
+   "kind": "sell"
+  }
+ ],
+ "price": 5.325,
+ "price_ccy": "GBP",
+ "heat": {
+  "title": "Value if the market pays a share of NAV, by metal price",
+  "rows": [
+   "0.5× NAV",
+   "0.7× NAV",
+   "0.8× NAV",
+   "1.0× NAV",
+   "1.2× NAV"
+  ],
+  "cols": [
+   "uranium 69",
+   "uranium 83",
+   "uranium 92",
+   "uranium 106",
+   "uranium 120"
+  ],
+  "values": [
+   [
+    2.56784183,
+    3.06898249,
+    3.40307626,
+    3.90421692,
+    4.40535758
+   ],
+   [
+    3.59497857,
+    4.29657549,
+    4.76430677,
+    5.46590369,
+    6.16750061
+   ],
+   [
+    4.10854693,
+    4.91037198,
+    5.44492202,
+    6.24674707,
+    7.04857212
+   ],
+   [
+    5.13568367,
+    6.13796498,
+    6.80615252,
+    7.80843384,
+    8.81071515
+   ],
+   [
+    6.1628204,
+    7.36555798,
+    8.16738303,
+    9.37012061,
+    10.5728582
+   ]
+  ],
+  "gaps": [
+   [
+    -0.517776182,
+    -0.42366526,
+    -0.360924646,
+    -0.266813724,
+    -0.172702802
+   ],
+   [
+    -0.324886654,
+    -0.193131364,
+    -0.105294504,
+    0.0264607863,
+    0.158216077
+   ],
+   [
+    -0.228441891,
+    -0.0778644161,
+    0.0225205669,
+    0.173098042,
+    0.323675516
+   ],
+   [
+    -0.0355523633,
+    0.15266948,
+    0.278150709,
+    0.466372552,
+    0.654594395
+   ],
+   [
+    0.157337164,
+    0.383203376,
+    0.53378085,
+    0.759647062,
+    0.985513274
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "NAV per share against the uranium price",
+  "x_label": "Uranium price (US$)",
+  "y_label": "Per share (£)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "NAV per share",
+    "points": [
+     [
+      55.2,
+      4.13340235
+     ],
+     [
+      57.077551,
+      4.26976715
+     ],
+     [
+      58.955102,
+      4.40613196
+     ],
+     [
+      60.8326531,
+      4.54249676
+     ],
+     [
+      62.7102041,
+      4.67886157
+     ],
+     [
+      64.5877551,
+      4.81522637
+     ],
+     [
+      66.4653061,
+      4.95159118
+     ],
+     [
+      68.3428571,
+      5.08795598
+     ],
+     [
+      70.2204082,
+      5.22432079
+     ],
+     [
+      72.0979592,
+      5.36068559
+     ],
+     [
+      73.9755102,
+      5.4970504
+     ],
+     [
+      75.8530612,
+      5.6334152
+     ],
+     [
+      77.7306122,
+      5.76978001
+     ],
+     [
+      79.6081633,
+      5.90614481
+     ],
+     [
+      81.4857143,
+      6.04250962
+     ],
+     [
+      83.3632653,
+      6.17887442
+     ],
+     [
+      85.2408163,
+      6.31523923
+     ],
+     [
+      87.1183673,
+      6.45160403
+     ],
+     [
+      88.9959184,
+      6.58796884
+     ],
+     [
+      90.8734694,
+      6.72433364
+     ],
+     [
+      92.7510204,
+      6.86069845
+     ],
+     [
+      94.6285714,
+      6.99706325
+     ],
+     [
+      96.5061224,
+      7.13342806
+     ],
+     [
+      98.3836735,
+      7.26979286
+     ],
+     [
+      100.261224,
+      7.40615766
+     ],
+     [
+      102.138776,
+      7.54252247
+     ],
+     [
+      104.016327,
+      7.67888727
+     ],
+     [
+      105.893878,
+      7.81525208
+     ],
+     [
+      107.771429,
+      7.95161688
+     ],
+     [
+      109.64898,
+      8.08798169
+     ],
+     [
+      111.526531,
+      8.22434649
+     ],
+     [
+      113.404082,
+      8.3607113
+     ],
+     [
+      115.281633,
+      8.4970761
+     ],
+     [
+      117.159184,
+      8.63344091
+     ],
+     [
+      119.036735,
+      8.76980571
+     ],
+     [
+      120.914286,
+      8.90617052
+     ],
+     [
+      122.791837,
+      9.04253532
+     ],
+     [
+      124.669388,
+      9.17890013
+     ],
+     [
+      126.546939,
+      9.31526493
+     ],
+     [
+      128.42449,
+      9.45162974
+     ],
+     [
+      130.302041,
+      9.58799454
+     ],
+     [
+      132.179592,
+      9.72435935
+     ],
+     [
+      134.057143,
+      9.86072415
+     ],
+     [
+      135.934694,
+      9.99708896
+     ],
+     [
+      137.812245,
+      10.1334538
+     ],
+     [
+      139.689796,
+      10.2698186
+     ],
+     [
+      141.567347,
+      10.4061834
+     ],
+     [
+      143.444898,
+      10.5425482
+     ],
+     [
+      145.322449,
+      10.678913
+     ],
+     [
+      147.2,
+      10.8152778
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 5.325,
+    "label": "price £5.33",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 92.0,
+    "label": "spot 92.00",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 70.2204082,
+    "y": 5.325,
+    "label": "70.2",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dot: the metal price at which NAV equals today's share price."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "NAV per share",
+   "value": "681p",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ NAV",
+   "value": "0.78",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+22%",
+   "bold": true
+  },
+  {
+   "label": "Metal price at which NAV = price",
+   "value": "71.6",
+   "bold": false
+  },
+  {
+   "label": "Buy level",
+   "value": "579p",
+   "bold": false
+  },
+  {
+   "label": "Sell level",
+   "value": "749p",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "STALE (would be BUY)",
+   "bold": false
+  }
+ ],
+ "price_cases": [
+  {
+   "metal": "uranium",
+   "unit": "lb",
+   "kind": "nav",
+   "headers": [
+    "NAV / share",
+    "Price ÷ NAV"
+   ],
+   "rows": [
+    {
+     "price": 70,
+     "spot": false,
+     "values": [
+      5.20831275
+     ],
+     "price_to_nav": 1.02240404
+    },
+    {
+     "price": 90,
+     "spot": false,
+     "values": [
+      6.66089436
+     ],
+     "price_to_nav": 0.799442194
+    },
+    {
+     "price": 92.0,
+     "spot": true,
+     "values": [
+      6.80615252
+     ],
+     "price_to_nav": 0.782380351
+    },
+    {
+     "price": 120,
+     "spot": false,
+     "values": [
+      8.83976679
+     ],
+     "price_to_nav": 0.602391458
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "forward": null,
+ "steps": [
+  "**The company holds the metal**: NAV = holdings × today's spot + other net assets, per share.",
+  "**Rule**: BUY ≤ 0.85× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.1×, SELL above."
+ ],
+ "example": "**Worked example:** price 532p ÷ NAV 681p = **0.78× NAV**; buy at or below 579p.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": 3.35247584,
+  "eps_now": 1.66041461,
+  "profit_then": 727006000.0,
+  "profit_now": 419519000.0,
+  "price_growth": -0.0595335334,
+  "price_change_1y": -0.0889649273,
+  "pe_change": null,
+  "pe_now": 12.102272,
+  "roe": 0.08131,
+  "base_label": "FY24",
+  "latest_label": "FY26",
+  "years": 1.99863107,
+  "grade": "n/m",
+  "comment": "Not comparable: holds the metal; profits are revaluations, so it is valued on NAV. Price -6%/yr. Watch / hold on the value report. FY23 was a loss, so this starts from FY24",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "STALE: results are 60 days old (limit 45)",
+  "NAV scaled from the company's published £6.65 at $89.85/lb; GBP/USD held at 26 Oct"
+ ],
+ "sources": [
+  "Yellow Cake NAV update, 27 Oct 2026 (£6.65/share at $89.85/lb)",
+  "Value vs Price – main report (Q3 results), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "XOM",
+  "next": null
+ },
+ "chart": "lists/core/YCA.chart.json"
+}

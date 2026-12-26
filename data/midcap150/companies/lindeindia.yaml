@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 6130.5
+  value: 6126.5
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance LINDEINDIA.NS
 shares_m: 85.288
 v2:

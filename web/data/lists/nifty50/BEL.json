@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "BEL",
+ "display_ticker": "BEL",
+ "name": "Bharat Electronics Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance BEL.NS"
+ },
+ "screener_url": "https://www.screener.in/company/BEL/consolidated/",
+ "flags": [
+  "cash conversion 59%"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹412.40",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹117.67",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹142.90",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+34.1%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹412.40** (24 Dec 2026) Bharat Electronics Ltd. is worth **₹117.67** a share with no growth. The price needs earnings to grow **+34.1%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 142.901485,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 117.668051,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 173.055166,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 251.035628,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 300.487496,
+   "kind": "sell"
+  }
+ ],
+ "price": 412.4,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    85.1813301,
+    102.773096,
+    123.891328,
+    149.066692,
+    178.881516,
+    213.972214,
+    255.031701
+   ],
+   [
+    96.7067623,
+    117.668051,
+    142.901485,
+    173.055166,
+    208.840591,
+    251.035628,
+    300.487496
+   ],
+   [
+    108.232195,
+    132.563006,
+    161.911641,
+    197.04364,
+    238.799666,
+    288.099042,
+    345.943292
+   ]
+  ],
+  "gaps": [
+   [
+    -0.793449733,
+    -0.750792686,
+    -0.699584558,
+    -0.638538574,
+    -0.566242686,
+    -0.481153701,
+    -0.381591413
+   ],
+   [
+    -0.765502516,
+    -0.714674948,
+    -0.653488155,
+    -0.580370597,
+    -0.493597015,
+    -0.391281212,
+    -0.271368825
+   ],
+   [
+    -0.737555299,
+    -0.678557211,
+    -0.607391753,
+    -0.522202619,
+    -0.420951344,
+    -0.301408723,
+    -0.161146238
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      79.4299283
+     ],
+     [
+      -9.23728814,
+      81.8489726
+     ],
+     [
+      -8.47457627,
+      84.3431072
+     ],
+     [
+      -7.71186441,
+      86.9141594
+     ],
+     [
+      -6.94915254,
+      89.5639865
+     ],
+     [
+      -6.18644068,
+      92.2944761
+     ],
+     [
+      -5.42372881,
+      95.1075464
+     ],
+     [
+      -4.66101695,
+      98.0051462
+     ],
+     [
+      -3.89830508,
+      100.989255
+     ],
+     [
+      -3.13559322,
+      104.061884
+     ],
+     [
+      -2.37288136,
+      107.225076
+     ],
+     [
+      -1.61016949,
+      110.480904
+     ],
+     [
+      -0.847457627,
+      113.831475
+     ],
+     [
+      -0.0847457627,
+      117.278927
+     ],
+     [
+      0.677966102,
+      120.82543
+     ],
+     [
+      1.44067797,
+      124.473189
+     ],
+     [
+      2.20338983,
+      128.224439
+     ],
+     [
+      2.96610169,
+      132.08145
+     ],
+     [
+      3.72881356,
+      136.046524
+     ],
+     [
+      4.49152542,
+      140.121999
+     ],
+     [
+      5.25423729,
+      144.310244
+     ],
+     [
+      6.01694915,
+      148.613665
+     ],
+     [
+      6.77966102,
+      153.034701
+     ],
+     [
+      7.54237288,
+      157.575824
+     ],
+     [
+      8.30508475,
+      162.239544
+     ],
+     [
+      9.06779661,
+      167.028405
+     ],
+     [
+      9.83050847,
+      171.944986
+     ],
+     [
+      10.5932203,
+      176.9919
+     ],
+     [
+      11.3559322,
+      182.1718
+     ],
+     [
+      12.1186441,
+      187.487372
+     ],
+     [
+      12.8813559,
+      192.941339
+     ],
+     [
+      13.6440678,
+      198.53646
+     ],
+     [
+      14.4067797,
+      204.275533
+     ],
+     [
+      15.1694915,
+      210.161391
+     ],
+     [
+      15.9322034,
+      216.196905
+     ],
+     [
+      16.6949153,
+      222.384985
+     ],
+     [
+      17.4576271,
+      228.728576
+     ],
+     [
+      18.220339,
+      235.230663
+     ],
+     [
+      18.9830508,
+      241.89427
+     ],
+     [
+      19.7457627,
+      248.722457
+     ],
+     [
+      20.5084746,
+      255.718326
+     ],
+     [
+      21.2711864,
+      262.885016
+     ],
+     [
+      22.0338983,
+      270.225705
+     ],
+     [
+      22.7966102,
+      277.743613
+     ],
+     [
+      23.559322,
+      285.441997
+     ],
+     [
+      24.3220339,
+      293.324155
+     ],
+     [
+      25.0847458,
+      301.393427
+     ],
+     [
+      25.8474576,
+      309.653191
+     ],
+     [
+      26.6101695,
+      318.106868
+     ],
+     [
+      27.3728814,
+      326.757918
+     ],
+     [
+      28.1355932,
+      335.609844
+     ],
+     [
+      28.8983051,
+      344.66619
+     ],
+     [
+      29.6610169,
+      353.930541
+     ],
+     [
+      30.4237288,
+      363.406525
+     ],
+     [
+      31.1864407,
+      373.097812
+     ],
+     [
+      31.9491525,
+      383.008115
+     ],
+     [
+      32.7118644,
+      393.141188
+     ],
+     [
+      33.4745763,
+      403.50083
+     ],
+     [
+      34.2372881,
+      414.090883
+     ],
+     [
+      35.0,
+      424.915232
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 412.4,
+    "label": "price ₹412.40",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 34.1166245,
+    "y": 412.4,
+    "label": "needs +34.1%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   1.51,
+   1.69,
+   2.07,
+   1.96,
+   2.58,
+   2.5,
+   2.87,
+   3.28,
+   4.08,
+   5.45,
+   7.28,
+   8.29
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.75291667,
+   0.401540522,
+   1.16913425,
+   0.105955288,
+   0.254206532
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹8.75",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹8.75",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹5.68",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹11.65",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹117.67 / ₹173.06 / ₹251.04",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+34.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "45.8",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "59%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$32.1bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 8.75.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹8.75 (12-month EPS 8.75) × 12.1 (no-growth multiple at 12%) + ₹11.65 net cash = **₹117.67**. To be worth ₹412.40, earnings must grow **+34.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.16,
+  "profit_growth": 0.27,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 2986.0,
+  "profit_now": 6401.0,
+  "price_growth": 0.32,
+  "price_change_1y": 0.04,
+  "pe_change": 0.122821269,
+  "pe_now": 47.1,
+  "roe": 0.28,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "C",
+  "comment": "Profits +27%/yr vs price +32%/yr – P/E up 12% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/BEL/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/BEL/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "BAJFINANCE",
+  "next": "BHARTIARTL"
+ },
+ "chart": "lists/nifty50/BEL.chart.json"
+}

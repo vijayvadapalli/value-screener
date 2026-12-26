@@ -1,8 +1,8 @@
 """Private weekly research: a captured report next to our own valuation, prices and charts.
 
 The captures live in data/private/research/<date>.yaml and the report goes to output/private/research.html – both
-private (git-ignored; loader.publish refuses them). Only plain support / resistance prices, without any source name or
-commentary, may reach the public charts (public_levels).
+private: git-ignored, and never part of the site, which is built from web/data/ only. Only plain support / resistance
+prices, without any source name or commentary, may reach the public charts (public_levels).
 
     load_weeks()                      → captures, oldest first
     levels(item)                      → [{"lo", "hi", "mid", "kind"}] from support / resistance entries
@@ -207,7 +207,6 @@ def _lv_list(item, kind):
 def build_html(week: dict, rows: list[dict], changed: dict, charts: dict, links: dict, path: Path, weeks: list[dict]) -> Path:
     """output/private/research.html – private; never published."""
     from . import page  # noqa: PLC0415
-    from .html_report import chart_block  # noqa: PLC0415
     rules = [dict(rule, asset=row["key"], price=row["price"]) for row in rows for rule in row["rules"]]
     order = {"triggered": 0, "near": 1, "waiting": 2, "no price": 3}
     rules.sort(key=lambda r: (order[r["status"]], abs(r["gap"]) if r["gap"] is not None else 9))
@@ -272,7 +271,7 @@ def build_html(week: dict, rows: list[dict], changed: dict, charts: dict, links:
 {f"<h4>Rules</h4><ul>{rules_txt}</ul>" if rules_txt else ""}{f"<h4>Notes</h4><ul class='small'>{notes}</ul>" if notes else ""}</div>
 <div>{ours_txt}{"<p><b>Comparison:</b> " + "; ".join(_e(c) for c in row["compare"]) + "</p>" if row["compare"] else ""}
 {f"<h4>Changed since last week</h4><ul class='small'>{changes_txt}</ul>" if changes_txt else ""}</div></div>
-{chart_block(key, charts.get(key)) if charts.get(key) else '<p class="small">No price history for a chart.</p>'}
+{page.chart_block(key, charts.get(key)) if charts.get(key) else '<p class="small">No price history for a chart.</p>'}
 {history}
 </section>""")
     themes = "".join(f"<li>{_e(t)}</li>" for t in week.get("themes") or [])

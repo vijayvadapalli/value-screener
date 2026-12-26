@@ -1,0 +1,516 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "tech",
+ "list_title": "Tech",
+ "as_of": "2026-12-26",
+ "ticker": "HUT",
+ "display_ticker": "HUT",
+ "name": "Hut 8",
+ "model": "leases",
+ "model_label": "Contracted leases – equity DCF",
+ "tier": "C",
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "Q3-2026",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-11-04",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance HUT"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$58.90",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "$37–$71",
+   "caption": "cautious – fair · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−59%",
+   "caption": "on the cautious value · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $29.63",
+   "caption": "0.8× cautious value",
+   "tone": "green"
+  },
+  {
+   "label": "Return a year",
+   "value": "8.3%",
+   "caption": "base case at today's price",
+   "tone": "grey"
+  }
+ ],
+ "headline": "At **$58.90** (24 Dec 2026) Hut 8 is worth about **$37** cautious, **$53** base and **$71** fair, counting only the cash its signed leases hand to shareholders after bonds and tax. The price is **1.59×** the cautious value – **Expensive – don't add**. Bought today, the base case returns about **8.3% a year** if every lease is delivered on time.",
+ "band": [
+  {
+   "label": "Buy · 0.8× cautious",
+   "value": 29.6346766,
+   "kind": "buy"
+  },
+  {
+   "label": "Cautious",
+   "value": 37.0433457,
+   "kind": "value"
+  },
+  {
+   "label": "Base",
+   "value": 52.5539415,
+   "kind": "value"
+  },
+  {
+   "label": "Fair",
+   "value": 70.679987,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 1.5× cautious",
+   "value": 55.5650186,
+   "kind": "sell"
+  }
+ ],
+ "price": 58.9000015,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Return wanted × site value when the leases end (base case)",
+  "rows": [
+   "return 8%",
+   "return 9%",
+   "return 10%",
+   "return 11%",
+   "return 12%",
+   "return 14%"
+  ],
+  "cols": [
+   "0x NOI",
+   "2x NOI",
+   "4x NOI",
+   "7x NOI",
+   "10x NOI"
+  ],
+  "values": [
+   [
+    44.9717467,
+    52.644284,
+    60.3168213,
+    71.8256273,
+    83.3344333
+   ],
+   [
+    43.0482089,
+    49.6142922,
+    56.1803755,
+    66.0295004,
+    75.8786253
+   ],
+   [
+    41.2978161,
+    46.9258788,
+    52.5539415,
+    60.9960355,
+    69.4381296
+   ],
+   [
+    39.7009449,
+    44.5324545,
+    49.3639642,
+    56.6112286,
+    63.8584931
+   ],
+   [
+    38.2405402,
+    42.3945238,
+    46.5485074,
+    52.7794828,
+    59.0104582
+   ],
+   [
+    35.6715787,
+    38.7558386,
+    41.8400984,
+    46.4664883,
+    51.0928781
+   ]
+  ],
+  "gaps": [
+   [
+    -0.236472911,
+    -0.106209123,
+    0.024054665,
+    0.219450347,
+    0.414846029
+   ],
+   [
+    -0.269130598,
+    -0.157652107,
+    -0.0461736159,
+    0.12104412,
+    0.288261857
+   ],
+   [
+    -0.298848641,
+    -0.203295796,
+    -0.107742952,
+    0.0355863151,
+    0.178915582
+   ],
+   [
+    -0.325960206,
+    -0.243931182,
+    -0.161902158,
+    -0.0388586221,
+    0.084184914
+   ],
+   [
+    -0.350754851,
+    -0.280228816,
+    -0.209702781,
+    -0.103913728,
+    0.00187532495
+   ],
+   [
+    -0.394370497,
+    -0.342006154,
+    -0.289641811,
+    -0.211095296,
+    -0.132548781
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "What you earn a year at each purchase price",
+  "x_label": "Price paid per share ($)",
+  "y_label": "Return a year (%)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "Base",
+    "points": [
+     [
+      29.4500008,
+      23.3313796
+     ],
+     [
+      35.3400009,
+      17.8159486
+     ],
+     [
+      41.2300011,
+      14.2970226
+     ],
+     [
+      47.1200012,
+      11.7868341
+     ],
+     [
+      53.0100014,
+      9.86688933
+     ],
+     [
+      58.9000015,
+      8.327715
+     ],
+     [
+      67.7350018,
+      6.48874769
+     ],
+     [
+      76.570002,
+      5.02683168
+     ],
+     [
+      88.3500023,
+      3.46213872
+     ],
+     [
+      103.075003,
+      1.91366913
+     ],
+     [
+      117.800003,
+      0.665606438
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   },
+   {
+    "label": "Cautious",
+    "points": [
+     [
+      29.4500008,
+      17.3257428
+     ],
+     [
+      35.3400009,
+      12.9613568
+     ],
+     [
+      41.2300011,
+      10.0042764
+     ],
+     [
+      47.1200012,
+      7.81634048
+     ],
+     [
+      53.0100014,
+      6.1024453
+     ],
+     [
+      58.9000015,
+      4.70559222
+     ],
+     [
+      67.7350018,
+      3.01297194
+     ],
+     [
+      76.570002,
+      1.65128434
+     ],
+     [
+      88.3500023,
+      0.180386199
+     ],
+     [
+      103.075003,
+      -1.2867693
+     ]
+    ],
+    "tone": "blue",
+    "dashed": true
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 10.0,
+    "label": "10%",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "vlines": [
+   {
+    "at": 58.9000015,
+    "label": "price $58.90",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "marks": [],
+  "zones": [],
+  "bars": [],
+  "note": ""
+ },
+ "extra": {
+  "kind": "bars",
+  "title": "Where the base-case value comes from",
+  "x_label": "",
+  "y_label": "Per share ($)",
+  "x_suffix": "",
+  "series": [],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 58.9000015,
+    "label": "price $58.90",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [],
+  "bars": [
+   {
+    "label": "River Bend",
+    "base": 0.0,
+    "value": 11.272715,
+    "tone": "blue",
+    "text": "+11.3"
+   },
+   {
+    "label": "Beacon Point 1",
+    "base": 11.272715,
+    "value": 16.7921216,
+    "tone": "blue",
+    "text": "+16.8"
+   },
+   {
+    "label": "Beacon Point 2",
+    "base": 28.0648367,
+    "value": 10.4324958,
+    "tone": "blue",
+    "text": "+10.4"
+   },
+   {
+    "label": "Bitcoin",
+    "base": 38.4973324,
+    "value": 4.34863902,
+    "tone": "#4FA884",
+    "text": "+4.3"
+   },
+   {
+    "label": "Bitcoin stake",
+    "base": 42.8459714,
+    "value": 3.74762712,
+    "tone": "#4FA884",
+    "text": "+3.7"
+   },
+   {
+    "label": "Cash + investments",
+    "base": 46.5935986,
+    "value": 1.5575542,
+    "tone": "#4FA884",
+    "text": "+1.6"
+   },
+   {
+    "label": "Other operations",
+    "base": 48.1511528,
+    "value": 5.49827922,
+    "tone": "#4FA884",
+    "text": "+5.5"
+   },
+   {
+    "label": "Other debt",
+    "base": 53.649432,
+    "value": -1.09549048,
+    "tone": "red",
+    "text": "−1.1"
+   },
+   {
+    "label": "Value",
+    "base": 0.0,
+    "value": 52.5539415,
+    "tone": "ink",
+    "text": "52.6"
+   }
+  ],
+  "note": ""
+ },
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Cautious value per share (margin of safety)",
+   "value": "$37.04 (−59%)",
+   "bold": true
+  },
+  {
+   "label": "Base value per share (margin of safety)",
+   "value": "$52.55 (−12%)",
+   "bold": false
+  },
+  {
+   "label": "Fair value per share (margin of safety)",
+   "value": "$70.68 (+17%)",
+   "bold": false
+  },
+  {
+   "label": "Return a year at today's price – base / cautious",
+   "value": "8.3% / 4.7%",
+   "bold": false
+  },
+  {
+   "label": "Cap-rate check – cautious",
+   "value": "$73.10",
+   "bold": false
+  },
+  {
+   "label": "Cap-rate check – base",
+   "value": "$87.73",
+   "bold": false
+  },
+  {
+   "label": "Cap-rate check – fair",
+   "value": "$103.00",
+   "bold": false
+  },
+  {
+   "label": "Buy level (0.8× cautious)",
+   "value": "$29.63",
+   "bold": false
+  },
+  {
+   "label": "Sell level (1.5× cautious)",
+   "value": "$55.57",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Not owner earnings**: the value is in data centres being built under long leases, valued on the cash they hand to shareholders once finished.",
+  "**Pay the bonds first**: net operating income − interest − bond repayments − tax = cash to shareholders.",
+  "**Discount** at the return you want (cautious / base / fair), add the sites' value when the leases end, then add bitcoin, cash and the rest of the business, minus other debt.",
+  "**Rule** on the cautious value: BUY ≤ 0.8×, WATCH ≤ 1.0×, HOLD ≤ 1.5×, SELL above."
+ ],
+ "example": "**Values:** cautious $37.04, base $52.55, fair $70.68 a share against $58.90 = **1.59×** the cautious value.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": 3.33623475,
+  "eps_now": -4.64208424,
+  "profit_then": 331882000.0,
+  "profit_now": -518650000.0,
+  "price_growth": 0.830331064,
+  "price_change_1y": 0.115530348,
+  "pe_change": null,
+  "pe_now": null,
+  "roe": -0.30278,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 1.7467488,
+  "grade": "n/m",
+  "comment": "Not comparable: valued on contracted lease cash, not today's profits. Price +83%/yr. Expensive on the value report. FY23 was a loss, so this starts from FY24",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "River Bend NOI = $7.0bn ÷ 15 years; Beacon Point Phase 1 = company campus NOI $1.3bn − Phase 2 $655m. NOI ≈ rent because the leases are triple-net.",
+  "Phase 1 lease assumed to run to 2042 (bond maturity). Construction-period interest assumed paid from the restricted proceeds, so no equity is needed for River Bend or Phase 1, as management says.",
+  "Phase 2: $5.0bn cost (85% debt, 15% equity = $750m from Hut 8) is an assumption from the Phase 1 bond size; management has not given cost or terms.",
+  "Tax 21% on NOI less interest and 15-year straight-line depreciation; loss carry-forwards and bonus depreciation would lower it (upside).",
+  "American Bitcoin: only its bitcoin is counted, not its mining business or debt. Rest of the business at 3–7x the adjusted EBITDA run-rate.",
+  "Price $52.65 is the 6 Nov 2026 close per Morningstar; earlier sources conflict ($48.46 intraday 6 Nov, $45.95 close 5 Nov, $63.75 cited for 4 Nov).",
+  "Tenant quality is the strongest point: a Google backstop at River Bend and an AA- or better tenant at Beacon Point, so the main risk is delivery, not payment.",
+  "Watch-list dates: 10 Dec 2026 (audit result for Beacon Point's Texas baseload classification) and 17 Dec (expected final classification) – both gate Phase 2 financing.",
+  "Volatility is extreme (beta above 4): closes moved from about $76 (15 Oct) to $46 (5 Nov). Size any options small.",
+  "Morningstar's quantitative model (7 Nov) gives $70.74 fair value / 5 stars, but it does not model the leases and reads the restricted construction cash as low leverage."
+ ],
+ "sources": [
+  "Hut 8 10-Q, quarter to 30 Sep 2026 – sec.gov/Archives/edgar/data/0001964789/000119312526446146/hut-20260930.htm",
+  "Hut 8 Q3 2026 results release (4 Nov 2026) – prnewswire.com; SEC 8-K Ex 99.1 (tm2628741d1)",
+  "River Bend notes 8-K (27 Apr 2026) · Beacon Point notes 8-K (Jun 2026) · Q4 2025 release (25 Feb 2026) for the River Bend lease",
+  "Q3 2026 call coverage – Investing.com transcript, BigGo Finance; price – Morningstar quantitative report (7 Nov 2026)",
+  "Inputs from valuation-models/tests/fixtures/leases_example.yaml (10 Nov 2026)"
+ ],
+ "neighbours": {
+  "previous": "GOOGL",
+  "next": "MSFT"
+ },
+ "chart": "lists/tech/HUT.chart.json"
+}

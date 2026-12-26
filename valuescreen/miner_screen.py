@@ -16,21 +16,16 @@ Shortlist: green producers (at least 20% below the 12x value) with positive free
 from __future__ import annotations
 
 import datetime as dt
-import html
 import re
 from pathlib import Path
 
 import yaml
 
-from . import page
 from . import profit_vs_price as pvp
 from . import screening
-from . import style as S
-from .wording import money
 
 PRODUCER_REVENUE_SHARE = 0.02   # revenue below this share of market value → developer / explorer
 PHYSICAL = re.compile(r"physical|yellow cake|bullion|uranium trust", re.I)   # hold the metal: "profits" are revaluations
-GREY = S.MUTED
 
 
 def _rate(fx):
@@ -148,94 +143,6 @@ def write_drafts(rows: list[dict], raw: dict, folder: Path, today: dt.date) -> t
 
 
 # ------------------------------------------------------------------------------------------------- the HTML report
-def _e(x):
-    return html.escape(str(x), quote=True)
-
-
-def _num(x):
-    return "" if x is None else f"{x:.6g}"
-
-
-def _pct(x, nd=0):
-    return "–" if x is None else S.pct(x, nd)
-
-
-def _x(x):
-    return "–" if x is None else f"{x:.1f}x"
-
-
-def _row(r, in_files):
-    ccy = r.get("currency") or ""
-    value = "–" if r.get("v12") is None else f"{money(r['v12'], ccy)}–{money(r['v15'], ccy)}"
-    mos_class = "pos" if (r.get("mos") or -1) >= 0 else "neg"
-    star = (f' <span class="tag held">{_e(r["in_list"])}</span>' if r.get("in_list") else
-            ' <span class="tag">in your files</span>' if r["ticker"] in in_files else "")
-    flags = " ".join(f"[{_e(f)}]" for f in r["flags"])
-    text = f"{r['ticker']} {r['name']} {' '.join(r['metals'])} {' '.join(r['etfs'])}".lower()
-    grade = r.get("grade", "n/m")
-    return f"""<tr data-signal="{r['signal']}" data-held="{'yes' if r.get('in_list') else 'no'}" data-metal="{_e(' '.join(r['metals']))}" data-stage="{_e(r['stage'])}" data-text="{_e(text)}">
-<td data-v="{_e(r['ticker'])}"><a href="https://finance.yahoo.com/quote/{_e(r['yahoo'])}" target="_blank" rel="noopener"><b>{_e(r['ticker'])}</b></a>{star}<br><small>{_e(r['name'])}</small>{f'<br><span class="flags">{flags}</span>' if flags else ''}</td>
-<td data-v="{ {'green': 0, 'blue': 1, 'red': 2}.get(r['signal'], 3)}"><span class="pill {r['signal']}">{_e(r['action'])}</span></td>
-<td data-v="{_num(r.get('mos'))}" class="{mos_class}">{_pct(r.get('mos'))}</td>
-<td data-v="{_e(' '.join(r['metals']))}">{_e(', '.join(r['metals']))}<br><small>{_e(' '.join(r['etfs']))}</small></td>
-<td data-v="{_e(r['stage'])}">{_e(r['stage'])}<br><small>{_e(r.get('period') or '')}</small></td>
-<td data-v="{_num(r.get('price'))}"><span class="nw">{money(r.get('price'), ccy)}</span><br><small>{_e(r.get('price_date') or '')}</small></td>
-<td data-v="{_num(r.get('market_value_usd'))}">{'–' if r.get('market_value_usd') is None else f"${r['market_value_usd']:,.1f}bn"}</td>
-<td data-v="{_num(r.get('v12'))}"><span class="nw">{value}</span></td>
-<td data-v="{_num(r.get('p_ocf'))}">{_x(r.get('p_ocf'))}</td>
-<td data-v="{_num(r.get('fcf_yield'))}">{_pct(r.get('fcf_yield'), 1)}</td>
-<td data-v="{_num(r.get('ev_ebitda'))}">{_x(r.get('ev_ebitda'))}</td>
-<td data-v="{_num(r.get('pb'))}">{'–' if r.get('pb') is None else f"{r['pb']:.1f}"}</td>
-<td data-v="{_num(r.get('net_cash_share'))}">{_pct(r.get('net_cash_share'))}</td>
-<td data-v="{'ABCDn'.index(grade[0])}" class="c grade g{grade.replace('/', '')}">{_e(grade)}</td>
-<td data-v="{_num(r.get('price_change_1y'))}">{_pct(r.get('price_change_1y'))}</td></tr>"""
-
-
-HEAD = """<tr><th>Ticker</th><th>Signal</th><th>Margin of safety</th><th>Metal / ETFs</th><th>Stage</th><th>Price</th><th>Mkt value</th>
-<th>Value 12x–15x</th><th>Price ÷ op. cash</th><th>FCF yield</th><th>EV / EBITDA</th><th>P/B</th><th>Net cash ÷ price</th><th>Grade</th>
-<th>1 yr</th></tr>"""
-
-def build(rows: list[dict], path: Path, title: str, as_of: dt.date, etfs: list[str], in_files: set, missing: list[str]):
-    metals = sorted({m for r in rows for m in r["metals"]})
-    counts = {s: sum(1 for r in rows if r["signal"] == s) for s in ("green", "blue", "red", "grey")}
-    short = shortlist(rows)
-    short_html = ", ".join(f'<b>{_e(r["ticker"])}</b> ({_pct(r["mos"])}, {r.get("grade", "n/m")})' for r in short) or "none"
-    def buttons(key, values):
-        return f'<button class="on" data-k="{key}" data-v="all">All</button>' + "".join(
-            f'<button data-k="{key}" data-v="{_e(v)}">{_e(label)}</button>' for v, label in values)
-    body = f"""
-<h1>{_e(title)} – quick screen</h1>
-<p class="sub">{len(rows)} companies from {_e(', '.join(e for e in etfs if not e.endswith(' list')))}
-{f"plus {sum(1 for r in rows if any(e.endswith(' list') for e in r['etfs']))} from your {next(e for r in rows for e in r['etfs'] if e.endswith(' list'))} not in them" if any(e.endswith(' list') for r in rows for e in r['etfs']) else ''} · run {as_of:%d %b %Y} · <span class="pos">{counts['green']} cheap</span>,
-{counts['blue']} fair or watch, <span class="neg">{counts['red']} expensive or loss-making</span>, {counts['grey']} not valued (developers, explorers, physical holders, no data)</p>
-<p class="method"><b>Signals:</b> Cheap = at least 20% below the 12x value · Fair = at or below the 15x value · Watch = between
-15x and 25x · Expensive = at or above 25x, or no positive earnings · Not valued = developers, explorers, physical holders.<br>
-<b>How it works.</b> Yahoo's latest twelve months (or latest year). Value = net profit per share × 12 / 15 + net cash
-per share – owner earnings taken as net profit (sustaining capex assumed equal to depreciation) and metals <b>not</b> re-priced to
-today's spot. Margin of safety at 12x; green = at least 20% below the 12x value. Companies with revenue under 2% of their market value
-are developers or explorers and are not valued (net cash ÷ price instead). This is a filter, not a verdict: a shortlisted company gets
-a full company file (metal sold, realised prices, AISC) before any decision. Click a ticker for its Yahoo page; click a column to sort.</p>
-<div class="short"><b>Shortlist</b> (producers at least 20% below their 12x value, positive free cash flow, grade not D): {short_html}<br>
-<small>Next: <code>python tools/screen_miners.py --promote</code> writes draft company files for these to data/miners/companies, then
-<code>python tools/update_results.py --folder miners --tickers … --force</code> fills in the reported quarter, and
-<code>python -m valuescreen run --list miners</code> values them properly.</small></div>
-<div class="controls"><span class="lab">Signal</span>{buttons('signal', [('green', 'Cheap'), ('blue', 'Fair / watch'), ('red', 'Expensive'), ('grey', 'Not valued')])}
-<span class="lab">Metal</span>{buttons('metal', [(m, m.title()) for m in metals])}
-<span class="lab">Stage</span>{buttons('stage', [('producer', 'Producers'), ('developer / explorer', 'Developers'), ('physical holder', 'Physical')])}
-<span class="lab">List</span>{buttons('held', [('yes', next((r['in_list'].title() + ' list' for r in rows if r.get('in_list')), 'Your list'))])}
-<input id="q" type="search" placeholder="Search ticker, name, ETF"><span class="lab" id="count"></span></div>
-<div class="wrap"><table class="sum" id="sum"><thead>{HEAD}</thead><tbody>{''.join(_row(r, in_files) for r in rows)}</tbody></table></div>
-<p class="small">No figures from Yahoo for: {_e(', '.join(missing)) or 'none'}.</p>
-<footer>Prices in each exchange's currency; values converted from the statements' currency where it differs (flagged). Market value in
-US$.</footer>
-"""
-    html_page = page.document(f"{_e(title)} – quick screen", page.report_css() + page.asset("screen-miners.css"), body,
-                              scripts=f"<script>{page.asset('screen-miners.js')}</script>")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html_page, encoding="utf-8")
-    return path
-
-
 def tickers_in_files(folders) -> set:
     """Tickers and Yahoo symbols that already have a company file in any of these folders."""
     found = set()

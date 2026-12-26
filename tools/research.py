@@ -6,7 +6,7 @@
 Each capture is one YAML file per report (see data/private/research/*.yaml): support / resistance levels, targets,
 IF / THEN rules, stance and notes per asset. The report puts them next to today's price (output/prices.sqlite – any
 symbol not there yet is downloaded first) and our own valuation, with charts showing both sets of levels.
-Nothing here is published: output/ is git-ignored and loader.publish refuses private paths.
+Nothing here is published: output/ is git-ignored, and the site is built only from web/data/.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+APP = "http://localhost:5173"   # the app in web/ (npm run dev); the private pages join it in Stage 5
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import update_history  # noqa: E402
@@ -138,7 +139,7 @@ def main():
             results[key] = result
             list_name = report or lists.get(key)
             if list_name:
-                links[key] = f"../../reports/{list_name}.html#c-{key}"
+                links[key] = f"{APP}/{list_name}/{key}"   # the company's page in the app
     rows = R.evaluate(week, prices, results)
     path = R.build_html(week, rows, R.changes(week, previous), charts, links, R.OUT / "research.html", weeks)
     near = [f"{r['asset'] if 'asset' in r else row['key']}" for row in rows for r in row["rules"] if r["status"] in ("near", "triggered")]

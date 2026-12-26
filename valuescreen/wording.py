@@ -1,15 +1,16 @@
 """What the reports say about each company: headlines, the calculation steps, worked examples, the key-figure rows and
 the "how to read" cards, and the notes under the summary tables. Each model writes its own words (kinds/<model>.py);
-these functions add the shared parts. Plain functions on a result dict (see engine.run); html_report.py lays them out.
+these functions add the shared parts. Plain functions on a result dict (see engine.run); the app in web/ lays them out.
 
-Text uses a small paragraph mark-up (<b>, <br/>, <font>), which html_report.markup() turns into HTML."""
+Text uses a small paragraph mark-up (<b>, <br/>, <font>), which site/out.rich() turns into the app's rich text
+(**bold**, line breaks)."""
 from __future__ import annotations
 
 import re
 
 from . import kinds
 from . import style as S
-from .fmt import day, esc, flag_text, has_earnings, money, net_cash_term, per_year, price_date, signed  # noqa: F401 (re-exported)
+from .fmt import esc, money, price_date
 
 MODEL_LABEL = {m: k.label for m, k in kinds.KINDS.items()}
 BUY_RULE = {m: k.buy_rule for m, k in kinds.KINDS.items() if k.buy_rule}

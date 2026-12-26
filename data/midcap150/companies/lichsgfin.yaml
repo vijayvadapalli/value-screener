@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 540.5
+  value: 572.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance LICHSGFIN.NS
 shares_m: 549.703
 v2:

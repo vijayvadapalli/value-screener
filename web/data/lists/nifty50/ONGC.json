@@ -1,0 +1,600 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "ONGC",
+ "display_ticker": "ONGC",
+ "name": "Oil & Natural Gas Corporation Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch – capped at blue",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance ONGC.NS"
+ },
+ "screener_url": "https://www.screener.in/company/ONGC/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹216.54",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹328.70",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+34%",
+   "caption": "at no growth · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹433.04",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "−6.7%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹216.54** (24 Dec 2026) Oil & Natural Gas Corporation Ltd. is worth **₹328.70** a share with no growth. The price needs earnings to grow **−6.7%** a year for 5 years – **Watch – capped at blue**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 433.039162,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 328.70252,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 557.720326,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 880.158397,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1084.63481,
+   "kind": "sell"
+  }
+ ],
+ "price": 216.54,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    194.374568,
+    267.114009,
+    354.434881,
+    458.531413,
+    581.811452,
+    726.906474,
+    896.681589
+   ],
+   [
+    242.030584,
+    328.70252,
+    433.039162,
+    557.720326,
+    705.687946,
+    880.158397,
+    1084.63481
+   ],
+   [
+    289.6866,
+    390.291031,
+    511.643443,
+    656.909239,
+    829.564441,
+    1033.41032,
+    1272.58803
+   ]
+  ],
+  "gaps": [
+   [
+    -0.102361834,
+    0.233555043,
+    0.636810203,
+    1.11753678,
+    1.6868544,
+    2.35691546,
+    3.14095127
+   ],
+   [
+    0.11771767,
+    0.517975986,
+    0.999811408,
+    1.57559955,
+    2.25892651,
+    3.06464578,
+    4.00893511
+   ],
+   [
+    0.337797173,
+    0.802396928,
+    1.36281261,
+    2.03366232,
+    2.83099862,
+    3.7723761,
+    4.87691894
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      170.593343
+     ],
+     [
+      -9.23728814,
+      180.595746
+     ],
+     [
+      -8.47457627,
+      190.908637
+     ],
+     [
+      -7.71186441,
+      201.53957
+     ],
+     [
+      -6.94915254,
+      212.496226
+     ],
+     [
+      -6.18644068,
+      223.786411
+     ],
+     [
+      -5.42372881,
+      235.418055
+     ],
+     [
+      -4.66101695,
+      247.399216
+     ],
+     [
+      -3.89830508,
+      259.73808
+     ],
+     [
+      -3.13559322,
+      272.442962
+     ],
+     [
+      -2.37288136,
+      285.522307
+     ],
+     [
+      -1.61016949,
+      298.984692
+     ],
+     [
+      -0.847457627,
+      312.838824
+     ],
+     [
+      -0.0847457627,
+      327.093546
+     ],
+     [
+      0.677966102,
+      341.757831
+     ],
+     [
+      1.44067797,
+      356.840792
+     ],
+     [
+      2.20338983,
+      372.351675
+     ],
+     [
+      2.96610169,
+      388.299863
+     ],
+     [
+      3.72881356,
+      404.69488
+     ],
+     [
+      4.49152542,
+      421.546385
+     ],
+     [
+      5.25423729,
+      438.864182
+     ],
+     [
+      6.01694915,
+      456.658213
+     ],
+     [
+      6.77966102,
+      474.938562
+     ],
+     [
+      7.54237288,
+      493.715459
+     ],
+     [
+      8.30508475,
+      512.999276
+     ],
+     [
+      9.06779661,
+      532.800531
+     ],
+     [
+      9.83050847,
+      553.129889
+     ],
+     [
+      10.5932203,
+      573.99816
+     ],
+     [
+      11.3559322,
+      595.416306
+     ],
+     [
+      12.1186441,
+      617.395436
+     ],
+     [
+      12.8813559,
+      639.946809
+     ],
+     [
+      13.6440678,
+      663.081837
+     ],
+     [
+      14.4067797,
+      686.812084
+     ],
+     [
+      15.1694915,
+      711.149266
+     ],
+     [
+      15.9322034,
+      736.105256
+     ],
+     [
+      16.6949153,
+      761.69208
+     ],
+     [
+      17.4576271,
+      787.921923
+     ],
+     [
+      18.220339,
+      814.807125
+     ],
+     [
+      18.9830508,
+      842.360187
+     ],
+     [
+      19.7457627,
+      870.593766
+     ],
+     [
+      20.5084746,
+      899.520685
+     ],
+     [
+      21.2711864,
+      929.153923
+     ],
+     [
+      22.0338983,
+      959.506625
+     ],
+     [
+      22.7966102,
+      990.592098
+     ],
+     [
+      23.559322,
+      1022.42382
+     ],
+     [
+      24.3220339,
+      1055.01542
+     ],
+     [
+      25.0847458,
+      1088.3807
+     ],
+     [
+      25.8474576,
+      1122.53365
+     ],
+     [
+      26.6101695,
+      1157.48839
+     ],
+     [
+      27.3728814,
+      1193.25925
+     ],
+     [
+      28.1355932,
+      1229.8607
+     ],
+     [
+      28.8983051,
+      1267.3074
+     ],
+     [
+      29.6610169,
+      1305.61416
+     ],
+     [
+      30.4237288,
+      1344.796
+     ],
+     [
+      31.1864407,
+      1384.86809
+     ],
+     [
+      31.9491525,
+      1425.84578
+     ],
+     [
+      32.7118644,
+      1467.74459
+     ],
+     [
+      33.4745763,
+      1510.58023
+     ],
+     [
+      34.2372881,
+      1554.36858
+     ],
+     [
+      35.0,
+      1599.12572
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 216.54,
+    "label": "price ₹216.54",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": -6.6733456,
+    "y": 216.54,
+    "label": "needs -6.7%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   14.29,
+   10.03,
+   19.03,
+   17.23,
+   24.28,
+   8.59,
+   12.96,
+   36.19,
+   28.17,
+   39.06,
+   28.8,
+   32.93
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.58737372,
+   2.56913173,
+   1.7883415,
+   2.37042448,
+   2.26375193
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹36.18",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹39.33",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹33.03",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹109.66",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹328.70 / ₹557.72 / ₹880.16",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "−6.7%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "9.0",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "206%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$29.0bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "BUY",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 39.33 and 5-year average 33.03.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹36.18 (cyclical: average of 12-month EPS 39.33 and 5-year average 33.03) × 12.1 (no-growth multiple at 12%) − ₹109.66 net debt = **₹328.70**. To be worth ₹216.54, earnings must grow **−6.7%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": -0.01,
+  "profit_growth": 0.01,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 32778.0,
+  "profit_now": 50714.0,
+  "price_growth": 0.02,
+  "price_change_1y": -0.08,
+  "pe_change": 0.0299980297,
+  "pe_now": 5.48,
+  "roe": 0.13,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "C",
+  "comment": "Profits +1%/yr vs price +2%/yr – P/E up 3% in 3 years. Watch / hold on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/ONGC/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Signal capped at blue: cyclical."
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/ONGC/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "NTPC",
+  "next": "POWERGRID"
+ },
+ "chart": "lists/nifty50/ONGC.chart.json"
+}

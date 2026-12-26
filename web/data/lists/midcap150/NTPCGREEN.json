@@ -1,0 +1,562 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "NTPCGREEN",
+ "display_ticker": "NTPCGREEN",
+ "name": "NTPC Green Energy Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance NTPCGREEN.NS"
+ },
+ "screener_url": "https://www.screener.in/company/NTPCGREEN/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹79.02",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "−₹35.60",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "–",
+   "caption": "at no growth · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+82.1%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹79.02** (24 Dec 2026) NTPC Green Energy Ltd. is worth **−₹35.60** a share with no growth. The price needs earnings to grow **+82.1%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": -33.8107357,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": -35.5951,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": -31.6784397,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": -26.164107,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": -22.6671535,
+   "kind": "sell"
+  }
+ ],
+ "price": 79.02,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    -37.8923752,
+    -36.6483861,
+    -35.1550254,
+    -33.3747675,
+    -31.2664335,
+    -28.7850199,
+    -25.8815276
+   ],
+   [
+    -37.0773625,
+    -35.5951,
+    -33.8107357,
+    -31.6784397,
+    -29.1478989,
+    -26.164107,
+    -22.6671535
+   ],
+   [
+    -36.2623498,
+    -34.5418139,
+    -32.4664461,
+    -29.9821119,
+    -27.0293644,
+    -23.5431942,
+    -19.4527794
+   ]
+  ],
+  "gaps": [
+   [
+    -1.47952892,
+    -1.46378621,
+    -1.44488769,
+    -1.42235849,
+    -1.39567747,
+    -1.36427512,
+    -1.32753135
+   ],
+   [
+    -1.46921491,
+    -1.45045685,
+    -1.42787567,
+    -1.40089142,
+    -1.36886736,
+    -1.3311074,
+    -1.28685337
+   ],
+   [
+    -1.45890091,
+    -1.43712748,
+    -1.41086366,
+    -1.37942435,
+    -1.34205726,
+    -1.29793969,
+    -1.24617539
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      -38.2990815
+     ],
+     [
+      -9.23728814,
+      -38.1280205
+     ],
+     [
+      -8.47457627,
+      -37.9516496
+     ],
+     [
+      -7.71186441,
+      -37.7698395
+     ],
+     [
+      -6.94915254,
+      -37.5824588
+     ],
+     [
+      -6.18644068,
+      -37.3893742
+     ],
+     [
+      -5.42372881,
+      -37.1904499
+     ],
+     [
+      -4.66101695,
+      -36.9855482
+     ],
+     [
+      -3.89830508,
+      -36.7745291
+     ],
+     [
+      -3.13559322,
+      -36.5572504
+     ],
+     [
+      -2.37288136,
+      -36.3335675
+     ],
+     [
+      -1.61016949,
+      -36.1033339
+     ],
+     [
+      -0.847457627,
+      -35.8664007
+     ],
+     [
+      -0.0847457627,
+      -35.6226166
+     ],
+     [
+      0.677966102,
+      -35.3718281
+     ],
+     [
+      1.44067797,
+      -35.1138795
+     ],
+     [
+      2.20338983,
+      -34.8486125
+     ],
+     [
+      2.96610169,
+      -34.5758668
+     ],
+     [
+      3.72881356,
+      -34.2954794
+     ],
+     [
+      4.49152542,
+      -34.0072851
+     ],
+     [
+      5.25423729,
+      -33.7111163
+     ],
+     [
+      6.01694915,
+      -33.406803
+     ],
+     [
+      6.77966102,
+      -33.0941726
+     ],
+     [
+      7.54237288,
+      -32.7730503
+     ],
+     [
+      8.30508475,
+      -32.4432587
+     ],
+     [
+      9.06779661,
+      -32.1046178
+     ],
+     [
+      9.83050847,
+      -31.7569453
+     ],
+     [
+      10.5932203,
+      -31.4000564
+     ],
+     [
+      11.3559322,
+      -31.0337634
+     ],
+     [
+      12.1186441,
+      -30.6578766
+     ],
+     [
+      12.8813559,
+      -30.2722032
+     ],
+     [
+      13.6440678,
+      -29.8765482
+     ],
+     [
+      14.4067797,
+      -29.4707138
+     ],
+     [
+      15.1694915,
+      -29.0544995
+     ],
+     [
+      15.9322034,
+      -28.6277024
+     ],
+     [
+      16.6949153,
+      -28.1901168
+     ],
+     [
+      17.4576271,
+      -27.7415343
+     ],
+     [
+      18.220339,
+      -27.2817438
+     ],
+     [
+      18.9830508,
+      -26.8105316
+     ],
+     [
+      19.7457627,
+      -26.3276812
+     ],
+     [
+      20.5084746,
+      -25.8329734
+     ],
+     [
+      21.2711864,
+      -25.326186
+     ],
+     [
+      22.0338983,
+      -24.8070944
+     ],
+     [
+      22.7966102,
+      -24.275471
+     ],
+     [
+      23.559322,
+      -23.7310852
+     ],
+     [
+      24.3220339,
+      -23.173704
+     ],
+     [
+      25.0847458,
+      -22.6030912
+     ],
+     [
+      25.8474576,
+      -22.0190079
+     ],
+     [
+      26.6101695,
+      -21.4212122
+     ],
+     [
+      27.3728814,
+      -20.8094594
+     ],
+     [
+      28.1355932,
+      -20.1835017
+     ],
+     [
+      28.8983051,
+      -19.5430887
+     ],
+     [
+      29.6610169,
+      -18.8879667
+     ],
+     [
+      30.4237288,
+      -18.2178793
+     ],
+     [
+      31.1864407,
+      -17.5325669
+     ],
+     [
+      31.9491525,
+      -16.8317669
+     ],
+     [
+      32.7118644,
+      -16.1152139
+     ],
+     [
+      33.4745763,
+      -15.3826392
+     ],
+     [
+      34.2372881,
+      -14.6337711
+     ],
+     [
+      35.0,
+      -13.8683351
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 79.02,
+    "label": "price ₹79.02",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   0.23,
+   0.46,
+   0.56,
+   0.62
+  ],
+  "cash_conversion": [
+   0.0994152047,
+   4.71137026,
+   4.32700422,
+   4.57965451
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹0.62",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹0.77",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹0.47",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹43.09",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "−₹35.60 / −₹31.68 / −₹26.16",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+82.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "197.4",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "402%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$7.1bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 0.77 and 5-year average 0.47.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹0.62 (cyclical: average of 12-month EPS 0.77 and 5-year average 0.47) × 12.1 (no-growth multiple at 12%) − ₹43.09 net debt = **−₹35.60**. To be worth ₹79.02, earnings must grow **+82.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": 0.228868495,
+  "eps_then": 0.46,
+  "eps_now": 0.77,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": null,
+  "price_change_1y": -0.152782251,
+  "pe_change": null,
+  "pe_now": 102.623377,
+  "roe": null,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "n/m",
+  "comment": "Not comparable: no price history. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹1,418 cr − total debt ₹37,742 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/NTPCGREEN/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "NMDC",
+  "next": "NYKAA"
+ },
+ "chart": "lists/midcap150/NTPCGREEN.chart.json"
+}

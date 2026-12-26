@@ -6,7 +6,7 @@
     python tools/screen_miners.py --promote EDV.TO,NST.AX   # ... or for these tickers
     python tools/screen_miners.py --refresh            # ignore today's cached Yahoo figures
 
-Writes output/miners/Miners_Screen_<date>.html and copies it to reports/miners-screen.html. Draft company files go to
+Writes the page data to web/data/<list>-screen.json (the app in web/ shows it). Draft company files go to
 data/miners/companies (never overwritten); `python -m valuescreen run --list miners` then values the companies that
 have files. Method: valuescreen/miner_screen.py.
 """
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from valuescreen import growth_data, loader  # noqa: E402
 from valuescreen import miner_screen as ms  # noqa: E402
+from valuescreen.site import out as site_out, screens as site_screens  # noqa: E402
 
 
 def add_list(entries: list[dict], list_name: str) -> tuple[list[dict], set]:
@@ -77,8 +78,7 @@ def main():
         r["in_list"] = args.also.lower() if r["ticker"] in held else None
     etfs = sorted({x for e in entries for x in e.get("etfs", [])})
     title = f"{name.replace('_', ' ').title()}"
-    path = ms.build(rows, out / f"{title.replace(' ', '_')}_Screen_{today:%d%b%Y}.html", title, today, etfs, in_files, missing)
-    published = loader.publish(path, name, "-screen.html")
+    data = site_out.pages("miners screen", site_screens.write_miners, rows, title, today, etfs, in_files, missing, name)
 
     short = ms.shortlist(rows)
     print(f"\n{len(rows)} screened, {len(missing)} without figures. Shortlist ({len(short)}):")
@@ -95,7 +95,7 @@ def main():
         if written:
             print(f"Next: python tools/update_results.py --folder {folder} --tickers {','.join(written[:5])} --force --dry-run\n"
                   f"      python -m valuescreen run --list {name}")
-    print(f"\nReport: {path}\nPublished copy: {published}")
+    print(f"\nSite data: {len(data)} files in web/data/")
     return 0
 
 

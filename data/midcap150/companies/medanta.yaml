@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1582.1
+  value: 1563.7
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance MEDANTA.NS
 shares_m: 268.884
 v2:

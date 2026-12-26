@@ -150,13 +150,13 @@ def test_curve_is_equal_weighted_buy_and_hold(tmp_path):
 
 
 def test_us_backtest_section_is_price_only():
-    from valuescreen import html_report
+    from valuescreen.site import lists
     row = {"ticker": "GRW", "name": "Grower", "pe": 13.0, "last_fy": "Sep 2022", "eps_cagr_5y": 0.2, "eps_cagr_3y": 0.2,
            "expected_return": 0.12, "price_return": 0.5, "total_return": None}
     b = {"start": dt.date(2022, 11, 16), "years": 4.0, "picks": [row], "screened": 1, "best": row, "worst": row,
          "picks_ret": 0.5, "all_ret": 0.5, "all_ret_median": 0.5, "index_price": 0.25, "short_history": 0,
          "skipped": {"not listed then": [], "no SEC figures then": ["X"]}, "dividends": False, "ret": "price_return",
          "rules": "us_growth_screen"}
-    html = html_report.backtest_html([b], loader.load_config(), "S&P 500", href=lambda t: None)
-    assert "Picks, price only" in html and "with dividends" not in html and 'href="#c-' not in html
-    assert "filed on or before" in html and "1 no SEC figures then" in html and "settings panel" not in html
+    d = lists.backtest([b], loader.load_config(), "S&P 500")
+    assert d["dividends"] is False and d["panel"] is None and d["starts"][0]["picks"][0]["link"] is None
+    assert d["starts"][0]["note"] == "Of today's members, left out: 1 no SEC figures then."

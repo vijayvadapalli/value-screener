@@ -13,9 +13,9 @@ balance:
   cash: 9288.9
   debt: 25612.5
 price:
-  value: 3203.5
+  value: 3211.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance TRENT.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/TRENT/consolidated/'

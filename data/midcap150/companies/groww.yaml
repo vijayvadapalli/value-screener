@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 242.68
+  value: 239.82
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance GROWW.NS
 shares_m: 6272.756
 v2:

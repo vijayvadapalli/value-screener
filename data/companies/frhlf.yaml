@@ -16,7 +16,7 @@ shares_m: 166
 balance:
   net_cash: -251
 price:
-  value: 11.91
+  value: 11.88
   currency: USD
   date: '2026-12-24'
   source: yfinance FRHLF

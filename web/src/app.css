@@ -1,0 +1,148 @@
+/* The site's look: one palette (the reports' – valuescreen/style.py), light and dark, and the base elements.
+   Components keep their own styles; only what every page shares lives here. */
+
+:root {
+	--bg: #ffffff;
+	--ink: #14171c;
+	--ink2: #4b5361;
+	--muted: #8b93a1;
+	--line: #e3e6eb;
+	--soft: #f5f6f8;
+	--card: #ffffff;
+
+	/* signals: green = buy, blue = watch / hold, red = expensive or no valid value */
+	--green: #17895f;
+	--blue: #2f64cf;
+	--red: #c8463d;
+	--grey: #8b93a1;
+	--price: #e2722f; /* the market price, everywhere */
+	--late: #b7791f; /* stale data */
+
+	/* row tints in the signal's colour */
+	--tint-green: #eaf7f0;
+	--tint-blue: #ecf2fc;
+	--tint-red: #fbedeb;
+
+	/* profit-vs-price grades */
+	--grade-a: #17895f;
+	--grade-b: #4fa884;
+	--grade-c: #b7791f;
+	--grade-d: #c8463d;
+
+	--font: Inter, -apple-system, 'Segoe UI', system-ui, sans-serif;
+	--radius: 8px;
+	--page-width: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #121417;
+		--ink: #eceef2;
+		--ink2: #b4bac5;
+		--muted: #868d99;
+		--line: #2a2e35;
+		--soft: #1b1e23;
+		--card: #171a1e;
+		--tint-green: #16302a;
+		--tint-blue: #192640;
+		--tint-red: #3a1e1d;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 14px/1.45 var(--font);
+	font-variant-numeric: tabular-nums;
+}
+
+main {
+	max-width: var(--page-width);
+	margin: 0 auto;
+	padding: 20px 16px 60px;
+}
+
+h1 {
+	font-size: 28px;
+	margin: 4px 0 2px;
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	font-size: 22px;
+	margin: 28px 0 8px;
+}
+
+h3 {
+	font-size: 14px;
+	margin: 18px 0 6px;
+}
+
+a {
+	color: var(--blue);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+small,
+.muted {
+	color: var(--muted);
+}
+
+/* the line under a page's title */
+.sub {
+	color: var(--ink2);
+	margin: 0 0 12px;
+}
+
+/* gains and losses */
+.pos {
+	color: var(--green);
+	font-weight: 600;
+}
+
+.neg {
+	color: var(--red);
+	font-weight: 600;
+}
+
+/* explanations under a table or chart */
+.notes {
+	font-size: 12.5px;
+	color: var(--ink2);
+	max-width: 1100px;
+	margin: 6px 0;
+}
+
+/* a page's longer explanation of its method */
+.method {
+	color: var(--ink2);
+	font-size: 13px;
+	max-width: 1000px;
+}
+
+.small {
+	font-size: 12.5px;
+	color: var(--ink2);
+}
+
+code {
+	font-size: 12px;
+	background: var(--soft);
+	border-radius: 4px;
+	padding: 0 4px;
+}

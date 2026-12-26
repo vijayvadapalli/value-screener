@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1177.3
+  value: 1125.5
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance VOLTAS.NS
 shares_m: 329.896
 v2:

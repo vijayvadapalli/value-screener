@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1401.1
+  value: 1393.3
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance AXISBANK.NS
 shares_m: 3117.551
 v2:

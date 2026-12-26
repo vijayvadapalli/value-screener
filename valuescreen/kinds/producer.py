@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from .. import plot, screening
+from .. import curve_spec as cs
+from .. import screening
 from .. import style as S
 from ..fmt import has_earnings, money, net_cash_term, per_year, signed
 from .base import NO_LEVELS, Kind
@@ -160,39 +161,24 @@ class ProducerKind(Kind):
                    (f"{hi}x fair", r["v_high"], "value")]
         return pts + [(f"{r['sell_multiple']}x sell zone", r["v_sell"], "sell")]
 
-    def curve(self, ax, r, c, cfg):
-        """Value per share against the metal price, with the metal price the share price assumes."""
+    def curve_data(self, r, c, cfg):
         if not (bool(r.get("terms")) and (r.get("oe") or 0) > 0):
-            return False
+            return None
         metal = r.get("primary_metal") or r["terms"][0]["metal"]
         t = next((x for x in r["terms"] if x["metal"] == metal), None)
         if not t or not t["sens"]:
-            return False
+            return None
         spot, lo, hi, nc, ccy = t["spot"], r["mult_lo"], r["mult_hi"], r["nc"], r["price_ccy"]
         xs = np.linspace(spot * 0.55, spot * 1.55, 60)
         at = lambda x, k: (r["oe"] + t["sens"] * (x - spot)) * k + nc  # noqa: E731
-        ax.fill_between(xs, at(xs, lo), at(xs, hi), color=S.SIGNAL["blue"], alpha=0.10, lw=0)
-        ax.plot(xs, at(xs, hi), color=S.SIGNAL["blue"], lw=1.6, label=f"{hi}x fair")
-        ax.plot(xs, at(xs, lo), color=S.SIGNAL["blue"], lw=1.4, ls=(0, (4, 2)), label=f"{lo}x cautious")
-        plot.price_line(ax, r["price"], ccy)
-        ax.axvline(spot, color=S.MUTED, lw=0.8, ls=":")
-        ax.text(spot, 1.0, f" spot {spot:,.0f}" if spot >= 100 else f" spot {spot:.2f}", transform=ax.get_xaxis_transform(),
-                fontsize=6.5, color=S.MUTED, va="top")
-        for key in ("implied_metal_hi", "implied_metal_lo"):
-            x = r.get(key)
-            if x and xs[0] <= x <= xs[-1]:
-                plot.mark(ax, x, r["price"], f"{x:,.0f}")
-        for g, v12, _ in r.get("stress", []):
-            if xs[0] <= g <= xs[-1]:
-                ax.plot([g], [v12], "s", ms=3.6, color=S.SIGNAL["red"], zorder=5)
-        ax.legend(loc="upper left")
-        ax.set_xlabel(f"{metal.title()} price (US$)")
-        plot.per_share_axis(ax, ccy)
-        plot.title(ax, f"Value per share against the {metal} price")
-        ax.text(0, -0.30, f"Dots: the {metal} price the share price assumes at {hi}x and {lo}x."
-                + (" Red squares: 12x value in the gold stress test." if r.get("stress") else ""),
-                transform=ax.transAxes, fontsize=6.3, color=S.MUTED)
-        return True
+        marks = [cs.mark(x, r["price"], f"{x:,.0f}") for x in (r.get("implied_metal_hi"), r.get("implied_metal_lo"))
+                 if x and xs[0] <= x <= xs[-1]]
+        marks += [cs.mark(g, v12, f"12x at {g:,.0f}", "red", square=True) for g, v12, _ in r.get("stress", []) if xs[0] <= g <= xs[-1]]
+        return cs.xy(f"Value per share against the {metal} price", f"{metal.title()} price (US$)", cs.per_share(ccy),
+                     series=[cs.line(f"{lo}x cautious", xs, at(xs, lo), dashed=True), cs.line(f"{hi}x fair", xs, at(xs, hi))],
+                     fill=(0, 1), hlines=[cs.price_rule(r["price"], ccy)], vlines=[cs.spot_rule(spot)], marks=marks,
+                     note=f"Dots: the {metal} price the share price assumes at {hi}x and {lo}x."
+                     + (" Red squares: 12x value in the gold stress test." if r.get("stress") else ""))
 
     def heat_grid(self, r, c, cfg):
         if (r.get("oe") or 0) <= 0:

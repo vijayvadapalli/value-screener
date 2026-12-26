@@ -55,7 +55,7 @@ def validate_company(c: dict, src: str = "") -> dict:
         if f not in pr:
             raise ValidationError(f"{t}: price.{f} is required")
     pr["date"] = _date(pr["date"], "price.date", t)
-    from . import kinds  # noqa: PLC0415 - imported here: the models need numpy and matplotlib, most file reads do not
+    from . import kinds  # noqa: PLC0415 - imported here: the models need numpy, most file reads do not
     problem = kinds.of(c["model"]).check(c)   # what this model needs in the file
     if problem:
         raise ValidationError(f"{t}: {problem}")
@@ -125,40 +125,6 @@ def companies_folder(folder: str | None = None) -> Path:
 def output_folder(folder: str | None = None) -> Path:
     """Where results go: output/, or output/<folder>/."""
     return ROOT / "output" / _folder_name(folder) if folder else ROOT / "output"
-
-
-def reports_folder() -> Path:
-    """reports/ – the latest report for each list under a fixed name. Git tracks it and GitHub Pages publishes it;
-    the dated copies stay in output/, which git ignores."""
-    return ROOT / "reports"
-
-
-def publish(dated: Path, list_name: str | None, kind: str) -> Path:
-    """Copies a dated report from output/ to reports/<list><kind>, e.g. reports/core.html, replacing the previous one."""
-    import shutil  # noqa: PLC0415
-    src = Path(dated).resolve()
-    private_dirs = [(ROOT / "data" / "private").resolve(), (ROOT / "output" / "private").resolve()]
-    if src.parent.name == "private" or any(d == src or d in src.parents for d in private_dirs) or "private" in (list_name or "").lower():
-        raise ValidationError(f"refusing to publish a private file: {dated}")   # private research never reaches reports/
-    target = reports_folder() / f"{(list_name or 'all').lower()}{kind}"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(dated, target)
-    return target
-
-
-def publish_dir(src: Path, name: str) -> Path:
-    """Copies a folder of report files (a multi-page report's company pages, or its assets) to reports/<name>/,
-    replacing what was there so pages of companies that left a list do not linger."""
-    import shutil  # noqa: PLC0415
-    src = Path(src).resolve()
-    private_dirs = [(ROOT / "data" / "private").resolve(), (ROOT / "output" / "private").resolve()]
-    if any(d == src or d in src.parents for d in private_dirs) or "private" in name.lower():
-        raise ValidationError(f"refusing to publish a private folder: {src}")
-    target = reports_folder() / name
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.copytree(src, target)
-    return target
 
 
 def company_folders() -> dict[str, Path]:

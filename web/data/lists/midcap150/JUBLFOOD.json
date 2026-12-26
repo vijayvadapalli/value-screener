@@ -1,0 +1,584 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "JUBLFOOD",
+ "display_ticker": "JUBLFOOD",
+ "name": "Jubilant Foodworks Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance JUBLFOOD.NS"
+ },
+ "screener_url": "https://www.screener.in/company/JUBLFOOD/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹412.45",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "−₹3.78",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "–",
+   "caption": "at no growth · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹11.77",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+54.5%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹412.45** (24 Dec 2026) Jubilant Foodworks Ltd. is worth **−₹3.78** a share with no growth. The price needs earnings to grow **+54.5%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 11.765233,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": -3.77856197,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 30.3399006,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 78.3758653,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 108.838216,
+   "kind": "sell"
+  }
+ ],
+ "price": 412.45,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    -23.7903823,
+    -12.9538542,
+    0.0549766757,
+    15.5630006,
+    33.9289324,
+    55.5448021,
+    80.8374464
+   ],
+   [
+    -16.690716,
+    -3.77856197,
+    11.765233,
+    30.3399006,
+    52.3837224,
+    78.3758653,
+    108.838216
+   ],
+   [
+    -9.59104978,
+    5.39673029,
+    23.4754894,
+    45.1168005,
+    70.8385124,
+    101.206929,
+    136.838986
+   ]
+  ],
+  "gaps": [
+   [
+    -1.05768065,
+    -1.03140709,
+    -0.999866707,
+    -0.96226694,
+    -0.917738072,
+    -0.865329611,
+    -0.804006676
+   ],
+   [
+    -1.04046725,
+    -1.00916126,
+    -0.971474765,
+    -0.926439809,
+    -0.872993763,
+    -0.809974869,
+    -0.736117793
+   ],
+   [
+    -1.02325385,
+    -0.986915431,
+    -0.943082824,
+    -0.890612679,
+    -0.828249455,
+    -0.754620127,
+    -0.66822891
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      -27.3332458
+     ],
+     [
+      -9.23728814,
+      -25.8431145
+     ],
+     [
+      -8.47457627,
+      -24.3067276
+     ],
+     [
+      -7.71186441,
+      -22.7229595
+     ],
+     [
+      -6.94915254,
+      -21.090666
+     ],
+     [
+      -6.18644068,
+      -19.4086843
+     ],
+     [
+      -5.42372881,
+      -17.675833
+     ],
+     [
+      -4.66101695,
+      -15.8909116
+     ],
+     [
+      -3.89830508,
+      -14.0527005
+     ],
+     [
+      -3.13559322,
+      -12.159961
+     ],
+     [
+      -2.37288136,
+      -10.211435
+     ],
+     [
+      -1.61016949,
+      -8.20584477
+     ],
+     [
+      -0.847457627,
+      -6.14189305
+     ],
+     [
+      -0.0847457627,
+      -4.01826266
+     ],
+     [
+      0.677966102,
+      -1.83361645
+     ],
+     [
+      1.44067797,
+      0.413402854
+     ],
+     [
+      2.20338983,
+      2.72417282
+     ],
+     [
+      2.96610169,
+      5.10009144
+     ],
+     [
+      3.72881356,
+      7.5425773
+     ],
+     [
+      4.49152542,
+      10.0530697
+     ],
+     [
+      5.25423729,
+      12.633029
+     ],
+     [
+      6.01694915,
+      15.2839362
+     ],
+     [
+      6.77966102,
+      18.007294
+     ],
+     [
+      7.54237288,
+      20.8046261
+     ],
+     [
+      8.30508475,
+      23.6774777
+     ],
+     [
+      9.06779661,
+      26.6274159
+     ],
+     [
+      9.83050847,
+      29.6560295
+     ],
+     [
+      10.5932203,
+      32.764929
+     ],
+     [
+      11.3559322,
+      35.9557473
+     ],
+     [
+      12.1186441,
+      39.2301394
+     ],
+     [
+      12.8813559,
+      42.5897829
+     ],
+     [
+      13.6440678,
+      46.0363777
+     ],
+     [
+      14.4067797,
+      49.5716467
+     ],
+     [
+      15.1694915,
+      53.1973352
+     ],
+     [
+      15.9322034,
+      56.9152121
+     ],
+     [
+      16.6949153,
+      60.727069
+     ],
+     [
+      17.4576271,
+      64.6347211
+     ],
+     [
+      18.220339,
+      68.6400069
+     ],
+     [
+      18.9830508,
+      72.7447886
+     ],
+     [
+      19.7457627,
+      76.9509521
+     ],
+     [
+      20.5084746,
+      81.2604073
+     ],
+     [
+      21.2711864,
+      85.6750882
+     ],
+     [
+      22.0338983,
+      90.1969528
+     ],
+     [
+      22.7966102,
+      94.8279839
+     ],
+     [
+      23.559322,
+      99.5701883
+     ],
+     [
+      24.3220339,
+      104.425598
+     ],
+     [
+      25.0847458,
+      109.396269
+     ],
+     [
+      25.8474576,
+      114.484284
+     ],
+     [
+      26.6101695,
+      119.691749
+     ],
+     [
+      27.3728814,
+      125.020796
+     ],
+     [
+      28.1355932,
+      130.473583
+     ],
+     [
+      28.8983051,
+      136.052292
+     ],
+     [
+      29.6610169,
+      141.759132
+     ],
+     [
+      30.4237288,
+      147.596338
+     ],
+     [
+      31.1864407,
+      153.566171
+     ],
+     [
+      31.9491525,
+      159.670917
+     ],
+     [
+      32.7118644,
+      165.91289
+     ],
+     [
+      33.4745763,
+      172.29443
+     ],
+     [
+      34.2372881,
+      178.817902
+     ],
+     [
+      35.0,
+      185.485701
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 412.45,
+    "label": "price ₹412.45",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   0.88,
+   2.97,
+   4.85,
+   4.24,
+   3.51,
+   6.37,
+   5.35,
+   6.05,
+   3.19,
+   6.49
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   2.22488038,
+   2.90651558,
+   2.525,
+   7.640553,
+   4.26576577
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹5.39",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹5.39",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹5.49",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹69.08",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "−₹3.78 / ₹30.34 / ₹78.38",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+54.5%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "89.3",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "356%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$2.9bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 5.39.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹5.39 (12-month EPS 5.39) × 12.1 (no-growth multiple at 12%) − ₹69.08 net debt = **−₹3.78**. To be worth ₹412.45, earnings must grow **+54.5%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": -0.0451599895,
+  "eps_then": 6.05,
+  "eps_now": 5.39,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": -0.0332681714,
+  "price_change_1y": -0.268251585,
+  "pe_change": 0.0314226921,
+  "pe_now": 76.5213358,
+  "roe": 0.17,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "C",
+  "comment": "Profits -5%/yr vs price -3%/yr – P/E up 3% in 2 years. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹304 cr − total debt ₹4,850 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/JUBLFOOD/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "JSWINFRA",
+  "next": "JYOTIRES"
+ },
+ "chart": "lists/midcap150/JUBLFOOD.chart.json"
+}

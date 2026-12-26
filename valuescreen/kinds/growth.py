@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from .. import plot, screening
+from .. import curve_spec as cs
+from .. import screening
 from .. import style as S
 from ..fmt import esc, has_earnings, money, net_cash_term
 from ..models import dcf_factor
@@ -123,22 +124,17 @@ class GrowthKind(Kind):
         return [(f"Buy · {r['growth_buy']*100:.0f}%/yr", r["v_buy"], "buy"), ("No growth", r["v0"], "value"),
                 ("10%/yr", r["v10"], "value"), ("20%/yr", r["v20"], "value"), ("Sell · 25%/yr", r["v_sell"], "sell")]
 
-    def curve(self, ax, r, c, cfg):
-        """Value per share by growth, with the growth the price needs."""
+    def curve_data(self, r, c, cfg):
         g = r.get("implied_growth")
         if g is None or not r.get("value_fn"):
-            return False
+            return None
         gs = np.linspace(-0.10, 0.35, 60)
-        ax.axvspan(-10, r["growth_buy"] * 100, color=S.BAND["buy"], lw=0)
-        ax.axvspan(cfg["zones"]["growth_sell"] * 100, 35, color=S.BAND["sell"], lw=0)
-        ax.plot(gs * 100, [r["value_fn"](x) for x in gs], color=S.SIGNAL["blue"], lw=1.6)
-        plot.price_line(ax, r["price"], r["price_ccy"])
-        if -0.10 <= g <= 0.35:
-            plot.mark(ax, g * 100, r["price"], f"needs {g*100:+.1f}%/yr")
-        ax.set_xlabel("Earnings growth a year for 5 years (%)")
-        plot.per_share_axis(ax, r["price_ccy"])
-        plot.title(ax, f"Value per share by growth · {r['discount_rate']*100:.0f}% return, 15x exit")
-        return True
+        return cs.xy(f"Value per share by growth · {r['discount_rate']*100:.0f}% return, 15x exit",
+                     "Earnings growth a year for 5 years (%)", cs.per_share(r["price_ccy"]), x_suffix="%",
+                     series=[cs.line("Value per share", gs * 100, [r["value_fn"](x) for x in gs])],
+                     zones=[cs.zone(-10, r["growth_buy"] * 100, "buy"), cs.zone(cfg["zones"]["growth_sell"] * 100, 35, "sell")],
+                     hlines=[cs.price_rule(r["price"], r["price_ccy"])],
+                     marks=[cs.mark(g * 100, r["price"], f"needs {g*100:+.1f}%/yr")] if -0.10 <= g <= 0.35 else [])
 
     def heat_grid(self, r, c, cfg):
         if r.get("implied_growth") is None:

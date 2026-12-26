@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1294.1
+  value: 1281.5
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance NESTLEIND.NS
 shares_m: 1926.669
 v2:

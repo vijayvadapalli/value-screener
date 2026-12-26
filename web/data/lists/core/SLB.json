@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "SLB",
+ "display_ticker": "SLB",
+ "name": "SLB",
+ "model": "producer",
+ "model_label": "Producer / royalty – owner earnings",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "Q3-2026",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-10-23",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance SLB"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$47.03",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "$25.05–$32.86",
+   "caption": "12x–15x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−88%",
+   "caption": "at 12x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $20.04",
+   "caption": "20% margin at 12x",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **$47.03** (24 Dec 2026) SLB is worth **$25.05–$32.86** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−88%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 20.0437355,
+   "kind": "buy"
+  },
+  {
+   "label": "12x cautious",
+   "value": 25.0546693,
+   "kind": "value"
+  },
+  {
+   "label": "15x fair",
+   "value": 32.8629259,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 58.8904476,
+   "kind": "sell"
+  }
+ ],
+ "price": 47.03,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by multiple (no metal re-pricing)",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "at today's prices"
+  ],
+  "values": [
+   [
+    19.849165
+   ],
+   [
+    25.0546693
+   ],
+   [
+    32.8629259
+   ],
+   [
+    45.8766867
+   ],
+   [
+    58.8904476
+   ]
+  ],
+  "gaps": [
+   [
+    -0.577946736
+   ],
+   [
+    -0.467261975
+   ],
+   [
+    -0.301234832
+   ],
+   [
+    -0.0245229278
+   ],
+   [
+    0.252188976
+   ]
+  ]
+ },
+ "curve": null,
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "$2.60",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "$2.60",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−$6.18",
+   "bold": false
+  },
+  {
+   "label": "Value at 12x / 15x / 25x",
+   "value": "$25.05 / $32.86 / $58.89",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "20.4x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 12x",
+   "value": "−88%",
+   "bold": true
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**No re-pricing to spot**: earnings stay at the company's own realised prices.",
+  "**Value** = owner earnings × 12 (cautious) and × 15 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (958 + 698 − 682) × 4 ÷ 1,497.0m shares = **$2.60** a share. × 12 − $6.18 net debt = **$25.05** (cautious); × 15 = **$32.86** (fair). Price $47.03.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.039795364,
+  "profit_growth": -0.118614817,
+  "eps_then": 2.94533987,
+  "eps_now": 2.0816461,
+  "profit_then": 4203000000.0,
+  "profit_now": 3097000000.0,
+  "price_growth": -0.0361560343,
+  "price_change_1y": 0.238609357,
+  "pe_change": 0.278692715,
+  "pe_now": 22.830097,
+  "roe": 0.1166,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "C",
+  "comment": "Profits -12%/yr vs price -4%/yr – P/E up 28% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Adjusted EPS $0.64 × 1,497m shares; all capital investment treated as sustaining"
+ ],
+ "sources": [
+  "SLB Q3-2026 results, 23 Oct 2026",
+  "Value vs Price – main report (Q3 results), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "RGLD",
+  "next": "SPUT"
+ },
+ "chart": "lists/core/SLB.chart.json"
+}

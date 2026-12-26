@@ -1,0 +1,1401 @@
+{
+ "schema": 1,
+ "kind": "list",
+ "list": "oil",
+ "title": "Oil",
+ "as_of": "2026-12-26",
+ "spot": {
+  "gold": 3646.69995,
+  "silver": 42.4239998,
+  "copper": 5.45499992,
+  "uranium": 92.0
+ },
+ "previous_run": "2026-12-25",
+ "counts": {
+  "green": 0,
+  "blue": 13,
+  "red": 1,
+  "grey": 0
+ },
+ "grades": {
+  "A": 0,
+  "B": 2,
+  "C": 7,
+  "D": 5,
+  "n/m": 0
+ },
+ "tabbed": false,
+ "company_pages": true,
+ "companies": [
+  {
+   "ticker": "CNQ",
+   "display_ticker": "CNQ",
+   "name": "Canadian Natural Resources Limited",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 66.0299988,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$43.71–C$58.60",
+   "value_basis": "10–13x",
+   "value_low": 43.7058075,
+   "margin_of_safety": -0.510783179,
+   "previous_margin_of_safety": null,
+   "buy_level": 34.964646,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$66.03** (24 Dec 2026) Canadian Natural Resources Limited is worth **C$43.71–C$58.60** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−51%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "B",
+   "pe_change": -0.145736975,
+   "profit_growth": 0.233589304,
+   "price_growth": 0.164887478,
+   "roe": 0.32384998,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "COP",
+   "display_ticker": "COP",
+   "name": "ConocoPhillips",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 136.240005,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$81.75–$109.65",
+   "value_basis": "10–13x",
+   "value_low": 81.7467131,
+   "margin_of_safety": -0.666611419,
+   "previous_margin_of_safety": null,
+   "buy_level": 65.3973705,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$136.24** (24 Dec 2026) ConocoPhillips is worth **$81.75–$109.65** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−67%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.134117678,
+   "profit_growth": 0.0125819961,
+   "price_growth": 0.0600211785,
+   "roe": 0.17656,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CVE",
+   "display_ticker": "CVE",
+   "name": "Cenovus Energy Inc.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 37.7799988,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$21.51–C$28.96",
+   "value_basis": "10–13x",
+   "value_low": 21.5113854,
+   "margin_of_safety": -0.756279206,
+   "previous_margin_of_safety": null,
+   "buy_level": 17.2091083,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$37.78** (24 Dec 2026) Cenovus Energy Inc. is worth **C$21.51–C$28.96** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−76%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "B",
+   "pe_change": -0.21356117,
+   "profit_growth": 0.326833341,
+   "price_growth": 0.215793521,
+   "roe": 0.2744,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "CVX",
+   "display_ticker": "CVX",
+   "name": "Chevron",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 209.729996,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$102.34–$136.24",
+   "value_basis": "10–13x",
+   "value_low": 102.344875,
+   "margin_of_safety": -1.04924766,
+   "previous_margin_of_safety": -1.04924766,
+   "buy_level": 81.8758999,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$209.73** (24 Dec 2026) Chevron is worth **$102.34–$136.24** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−105%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.180362266,
+   "profit_growth": 0.0657265947,
+   "price_growth": 0.131995246,
+   "roe": 0.13853,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "EOG",
+   "display_ticker": "EOG",
+   "name": "EOG Resources, Inc.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 147.720001,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$100.56–$131.99",
+   "value_basis": "10–13x",
+   "value_low": 100.562347,
+   "margin_of_safety": -0.46893948,
+   "previous_margin_of_safety": null,
+   "buy_level": 80.4498774,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$147.72** (24 Dec 2026) EOG Resources, Inc. is worth **$100.56–$131.99** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−47%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.0276224071,
+   "profit_growth": 0.0648405136,
+   "price_growth": 0.0754483462,
+   "roe": 0.25829,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "IMO",
+   "display_ticker": "IMO",
+   "name": "Imperial Oil Limited",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 167.610001,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$107.27–C$140.26",
+   "value_basis": "10–13x",
+   "value_low": 107.272696,
+   "margin_of_safety": -0.562466556,
+   "previous_margin_of_safety": null,
+   "buy_level": 85.8181572,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$167.61** (24 Dec 2026) Imperial Oil Limited is worth **C$107.27–C$140.26** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−56%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 0.596743252,
+   "profit_growth": 0.127476236,
+   "price_growth": 0.336728692,
+   "roe": 0.25237,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "PEY",
+   "display_ticker": "PEY",
+   "name": "Peyto Exploration & Development Corp.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 24.6599998,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$9.41–C$13.61",
+   "value_basis": "10–13x",
+   "value_low": 9.40616588,
+   "margin_of_safety": -1.62168456,
+   "previous_margin_of_safety": null,
+   "buy_level": 7.52493271,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$24.66** (24 Dec 2026) Peyto Exploration & Development Corp. is worth **C$9.41–C$13.61** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−162%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.135858279,
+   "profit_growth": 0.239215715,
+   "price_growth": 0.297996587,
+   "roe": 0.19042999,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "PSK",
+   "display_ticker": "PSK",
+   "name": "PrairieSky Royalty Ltd.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 34.9199982,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$14.51–C$18.98",
+   "value_basis": "10–13x",
+   "value_low": 14.5123751,
+   "margin_of_safety": -1.40622214,
+   "previous_margin_of_safety": null,
+   "buy_level": 11.6099001,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$34.92** (24 Dec 2026) PrairieSky Royalty Ltd. is worth **C$14.51–C$18.98** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−141%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.18967273,
+   "profit_growth": 0.0893434045,
+   "price_growth": 0.160392584,
+   "roe": 0.108909994,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "SLB",
+   "display_ticker": "SLB",
+   "name": "SLB",
+   "sector": "energy",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 47.0299988,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$25.05–$32.86",
+   "value_basis": "12–15x",
+   "value_low": 25.0546693,
+   "margin_of_safety": -0.877095169,
+   "previous_margin_of_safety": -0.877095169,
+   "buy_level": 20.0437355,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$47.03** (24 Dec 2026) SLB is worth **$25.05–$32.86** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−88%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.278692715,
+   "profit_growth": -0.118614817,
+   "price_growth": -0.0361560343,
+   "roe": 0.1166,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "SU",
+   "display_ticker": "SU",
+   "name": "Suncor Energy Inc.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 97.1999969,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$69.68–C$92.26",
+   "value_basis": "10–13x",
+   "value_low": 69.676275,
+   "margin_of_safety": -0.395022868,
+   "previous_margin_of_safety": null,
+   "buy_level": 55.74102,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$97.20** (24 Dec 2026) Suncor Energy Inc. is worth **C$69.68–C$92.26** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−40%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 0.55222353,
+   "profit_growth": 0.151916606,
+   "price_growth": 0.351727691,
+   "roe": 0.23455,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "TOU",
+   "display_ticker": "TOU",
+   "name": "Tourmaline Oil Corp.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 62.7200012,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$33.94–C$45.26",
+   "value_basis": "10–13x",
+   "value_low": 33.9413064,
+   "margin_of_safety": -0.847895909,
+   "previous_margin_of_safety": null,
+   "buy_level": 27.1530451,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$62.72** (24 Dec 2026) Tourmaline Oil Corp. is worth **C$33.94–C$45.26** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−85%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 1.44204867,
+   "profit_growth": -0.263750319,
+   "price_growth": 0.0187981104,
+   "roe": 0.05052,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "TPL",
+   "display_ticker": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 279.170013,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$39.96–$50.41",
+   "value_basis": "10–13x",
+   "value_low": 39.9623052,
+   "margin_of_safety": -5.98583358,
+   "previous_margin_of_safety": null,
+   "buy_level": 31.9698441,
+   "add_level": null,
+   "signal": "red",
+   "action": "Expensive – don't add",
+   "action_short": "Expensive",
+   "headline": "At **$279.17** (24 Dec 2026) Texas Pacific Land Corporation is worth **$39.96–$50.41** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **< −200%** – **Expensive – don't add**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "C",
+   "pe_change": 0.102263298,
+   "profit_growth": 0.144620681,
+   "price_growth": 0.185891015,
+   "roe": 0.37068,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "WCP",
+   "display_ticker": "WCP",
+   "name": "Whitecap Resources Inc.",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 16.1399994,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$5.56–C$7.81",
+   "value_basis": "10–13x",
+   "value_low": 5.56288016,
+   "margin_of_safety": -1.90137464,
+   "previous_margin_of_safety": null,
+   "buy_level": 4.45030413,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **C$16.14** (24 Dec 2026) Whitecap Resources Inc. is worth **C$5.56–C$7.81** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−190%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 1.12755579,
+   "profit_growth": -0.0552912298,
+   "price_growth": 0.243309755,
+   "roe": 0.13725,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "XOM",
+   "display_ticker": "XOM",
+   "name": "ExxonMobil Holdings Corporation",
+   "sector": "energy",
+   "model": "cashflow",
+   "model_label": "Cash-flow (oil & gas)",
+   "price": 160.160004,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$92.75–$122.19",
+   "value_basis": "10–13x",
+   "value_low": 92.7456265,
+   "margin_of_safety": -0.726873921,
+   "previous_margin_of_safety": null,
+   "buy_level": 74.1965012,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$160.16** (24 Dec 2026) ExxonMobil Holdings Corporation is worth **$92.75–$122.19** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−73%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "D",
+   "pe_change": 0.470951588,
+   "profit_growth": 0.0315158023,
+   "price_growth": 0.186990677,
+   "roe": 0.15528,
+   "flags": [
+    "cyclical"
+   ],
+   "npa": "",
+   "growth": null
+  }
+ ],
+ "screen": null,
+ "resource_screen": {
+  "metal_drop": 0.2,
+  "min_volume_growth": 0.05,
+  "min_return": 0.1,
+  "years": 5,
+  "max_cost_ratio": 0.6,
+  "rows": [
+   {
+    "ticker": "SU",
+    "name": "Suncor Energy Inc.",
+    "model": "cashflow",
+    "price": 97.1999969,
+    "price_ccy": "CAD",
+    "fair": 92.2565895,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.105844681,
+    "sales_growth": 0.100817457,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0103850924,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "EOG",
+    "name": "EOG Resources, Inc.",
+    "model": "cashflow",
+    "price": 147.720001,
+    "price_ccy": "USD",
+    "fair": 131.990703,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0909997631,
+    "sales_growth": 0.0860400244,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0222657967,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "CNQ",
+    "name": "Canadian Natural Resources Limited",
+    "model": "cashflow",
+    "price": 66.0299988,
+    "price_ccy": "CAD",
+    "fair": 58.6037256,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.126661449,
+    "sales_growth": 0.121539591,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0235797283,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "IMO",
+    "name": "Imperial Oil Limited",
+    "model": "cashflow",
+    "price": 167.610001,
+    "price_ccy": "CAD",
+    "fair": 140.255332,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0403742716,
+    "sales_growth": 0.035644679,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0350076047,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "COP",
+    "name": "ConocoPhillips",
+    "model": "cashflow",
+    "price": 136.240005,
+    "price_ccy": "USD",
+    "fair": 109.653778,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0756543983,
+    "sales_growth": 0.0707644204,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0424889609,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "CVE",
+    "name": "Cenovus Energy Inc.",
+    "model": "cashflow",
+    "price": 37.7799988,
+    "price_ccy": "CAD",
+    "fair": 28.9610816,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0481846087,
+    "sales_growth": 0.0434195098,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0517768202,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "XOM",
+    "name": "ExxonMobil Holdings Corporation",
+    "model": "cashflow",
+    "price": 160.160004,
+    "price_ccy": "USD",
+    "fair": 122.194404,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0602824801,
+    "sales_growth": 0.0554623837,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0526740168,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "TOU",
+    "name": "Tourmaline Oil Corp.",
+    "model": "cashflow",
+    "price": 62.7200012,
+    "price_ccy": "CAD",
+    "fair": 45.2617836,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0139090269,
+    "sales_growth": 0.00929974648,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0631606563,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "SLB",
+    "name": "SLB",
+    "model": "producer",
+    "price": 47.0299988,
+    "price_ccy": "USD",
+    "fair": 32.8629259,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": null,
+    "sales_growth": 0.039795364,
+    "metal": null,
+    "metal_growth": null,
+    "expected_return": -0.0691788303,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "CVX",
+    "name": "Chevron",
+    "model": "cashflow",
+    "price": 209.729996,
+    "price_ccy": "USD",
+    "fair": 136.235934,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.055824095,
+    "sales_growth": 0.0510242667,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.0826686734,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "PEY",
+    "name": "Peyto Exploration & Development Corp.",
+    "model": "cashflow",
+    "price": 24.6599998,
+    "price_ccy": "CAD",
+    "fair": 13.6064796,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.116494448,
+    "sales_growth": 0.11141881,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.11212763,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "PSK",
+    "name": "PrairieSky Royalty Ltd.",
+    "model": "cashflow",
+    "price": 34.9199982,
+    "price_ccy": "CAD",
+    "fair": 18.9844392,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.0542176541,
+    "sales_growth": 0.0494251287,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.114752494,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "WCP",
+    "name": "Whitecap Resources Inc.",
+    "model": "cashflow",
+    "price": 16.1399994,
+    "price_ccy": "CAD",
+    "fair": 7.81398981,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.173103216,
+    "sales_growth": 0.167770231,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.135044299,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "TPL",
+    "name": "Texas Pacific Land Corporation",
+    "model": "cashflow",
+    "price": 279.170013,
+    "price_ccy": "USD",
+    "fair": 50.4095687,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": 0.17331491,
+    "sales_growth": 0.167980963,
+    "metal": "oil",
+    "metal_growth": -0.00454604925,
+    "expected_return": -0.289884744,
+    "signal": "red",
+    "action": "Expensive – don't add",
+    "tier": "",
+    "missed": [
+     "value",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   }
+  ]
+ },
+ "backtest": null,
+ "buy_zone": null,
+ "markets": [],
+ "etf_lookthroughs": [],
+ "scenario_grids": [
+  {
+   "title": "Metal-price scenarios – value per share",
+   "cols": [
+    "-25%\nAu 2,735 · Ag 31.8\nU 69",
+    "-10%\nAu 3,282 · Ag 38.2\nU 83",
+    "Spot\nAu 3,647 · Ag 42.4\nU 92",
+    "+15%\nAu 4,194 · Ag 48.8\nU 106",
+    "+30%\nAu 4,741 · Ag 55.2\nU 120"
+   ],
+   "rows": [
+    {
+     "ticker": "SU",
+     "label": "1. SU",
+     "price": 97.1999969,
+     "cells": [
+      {
+       "low": 69.676275,
+       "high": 92.2565895,
+       "gap": -0.167011988
+      },
+      {
+       "low": 69.676275,
+       "high": 92.2565895,
+       "gap": -0.167011988
+      },
+      {
+       "low": 69.676275,
+       "high": 92.2565895,
+       "gap": -0.167011988
+      },
+      {
+       "low": 69.676275,
+       "high": 92.2565895,
+       "gap": -0.167011988
+      },
+      {
+       "low": 69.676275,
+       "high": 92.2565895,
+       "gap": -0.167011988
+      }
+     ]
+    },
+    {
+     "ticker": "EOG",
+     "label": "2. EOG",
+     "price": 147.720001,
+     "cells": [
+      {
+       "low": 100.562347,
+       "high": 131.990703,
+       "gap": -0.212858625
+      },
+      {
+       "low": 100.562347,
+       "high": 131.990703,
+       "gap": -0.212858625
+      },
+      {
+       "low": 100.562347,
+       "high": 131.990703,
+       "gap": -0.212858625
+      },
+      {
+       "low": 100.562347,
+       "high": 131.990703,
+       "gap": -0.212858625
+      },
+      {
+       "low": 100.562347,
+       "high": 131.990703,
+       "gap": -0.212858625
+      }
+     ]
+    },
+    {
+     "ticker": "CNQ",
+     "label": "3. CNQ",
+     "price": 66.0299988,
+     "cells": [
+      {
+       "low": 43.7058075,
+       "high": 58.6037256,
+       "gap": -0.225279911
+      },
+      {
+       "low": 43.7058075,
+       "high": 58.6037256,
+       "gap": -0.225279911
+      },
+      {
+       "low": 43.7058075,
+       "high": 58.6037256,
+       "gap": -0.225279911
+      },
+      {
+       "low": 43.7058075,
+       "high": 58.6037256,
+       "gap": -0.225279911
+      },
+      {
+       "low": 43.7058075,
+       "high": 58.6037256,
+       "gap": -0.225279911
+      }
+     ]
+    },
+    {
+     "ticker": "IMO",
+     "label": "4. IMO",
+     "price": 167.610001,
+     "cells": [
+      {
+       "low": 107.272696,
+       "high": 140.255332,
+       "gap": -0.261595287
+      },
+      {
+       "low": 107.272696,
+       "high": 140.255332,
+       "gap": -0.261595287
+      },
+      {
+       "low": 107.272696,
+       "high": 140.255332,
+       "gap": -0.261595287
+      },
+      {
+       "low": 107.272696,
+       "high": 140.255332,
+       "gap": -0.261595287
+      },
+      {
+       "low": 107.272696,
+       "high": 140.255332,
+       "gap": -0.261595287
+      }
+     ]
+    },
+    {
+     "ticker": "COP",
+     "label": "5. COP",
+     "price": 136.240005,
+     "cells": [
+      {
+       "low": 81.7467131,
+       "high": 109.653778,
+       "gap": -0.297561349
+      },
+      {
+       "low": 81.7467131,
+       "high": 109.653778,
+       "gap": -0.297561349
+      },
+      {
+       "low": 81.7467131,
+       "high": 109.653778,
+       "gap": -0.297561349
+      },
+      {
+       "low": 81.7467131,
+       "high": 109.653778,
+       "gap": -0.297561349
+      },
+      {
+       "low": 81.7467131,
+       "high": 109.653778,
+       "gap": -0.297561349
+      }
+     ]
+    },
+    {
+     "ticker": "XOM",
+     "label": "6. XOM",
+     "price": 160.160004,
+     "cells": [
+      {
+       "low": 92.7456265,
+       "high": 122.194404,
+       "gap": -0.328983437
+      },
+      {
+       "low": 92.7456265,
+       "high": 122.194404,
+       "gap": -0.328983437
+      },
+      {
+       "low": 92.7456265,
+       "high": 122.194404,
+       "gap": -0.328983437
+      },
+      {
+       "low": 92.7456265,
+       "high": 122.194404,
+       "gap": -0.328983437
+      },
+      {
+       "low": 92.7456265,
+       "high": 122.194404,
+       "gap": -0.328983437
+      }
+     ]
+    },
+    {
+     "ticker": "CVE",
+     "label": "7. CVE",
+     "price": 37.7799988,
+     "cells": [
+      {
+       "low": 21.5113854,
+       "high": 28.9610816,
+       "gap": -0.332021326
+      },
+      {
+       "low": 21.5113854,
+       "high": 28.9610816,
+       "gap": -0.332021326
+      },
+      {
+       "low": 21.5113854,
+       "high": 28.9610816,
+       "gap": -0.332021326
+      },
+      {
+       "low": 21.5113854,
+       "high": 28.9610816,
+       "gap": -0.332021326
+      },
+      {
+       "low": 21.5113854,
+       "high": 28.9610816,
+       "gap": -0.332021326
+      }
+     ]
+    },
+    {
+     "ticker": "TOU",
+     "label": "8. TOU",
+     "price": 62.7200012,
+     "cells": [
+      {
+       "low": 33.9413064,
+       "high": 45.2617836,
+       "gap": -0.368597828
+      },
+      {
+       "low": 33.9413064,
+       "high": 45.2617836,
+       "gap": -0.368597828
+      },
+      {
+       "low": 33.9413064,
+       "high": 45.2617836,
+       "gap": -0.368597828
+      },
+      {
+       "low": 33.9413064,
+       "high": 45.2617836,
+       "gap": -0.368597828
+      },
+      {
+       "low": 33.9413064,
+       "high": 45.2617836,
+       "gap": -0.368597828
+      }
+     ]
+    },
+    {
+     "ticker": "SLB",
+     "label": "9. SLB",
+     "price": 47.0299988,
+     "cells": [
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248387
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248387
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248387
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248387
+      },
+      {
+       "low": 25.0546693,
+       "high": 32.8629259,
+       "gap": -0.384248387
+      }
+     ]
+    },
+    {
+     "ticker": "CVX",
+     "label": "10. CVX",
+     "price": 209.729996,
+     "cells": [
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219155
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219155
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219155
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219155
+      },
+      {
+       "low": 102.344875,
+       "high": 136.235934,
+       "gap": -0.431219155
+      }
+     ]
+    },
+    {
+     "ticker": "PSK",
+     "label": "11. PSK",
+     "price": 34.9199982,
+     "cells": [
+      {
+       "low": 14.5123751,
+       "high": 18.9844392,
+       "gap": -0.520377777
+      },
+      {
+       "low": 14.5123751,
+       "high": 18.9844392,
+       "gap": -0.520377777
+      },
+      {
+       "low": 14.5123751,
+       "high": 18.9844392,
+       "gap": -0.520377777
+      },
+      {
+       "low": 14.5123751,
+       "high": 18.9844392,
+       "gap": -0.520377777
+      },
+      {
+       "low": 14.5123751,
+       "high": 18.9844392,
+       "gap": -0.520377777
+      }
+     ]
+    },
+    {
+     "ticker": "PEY",
+     "label": "12. PEY",
+     "price": 24.6599998,
+     "cells": [
+      {
+       "low": 9.40616588,
+       "high": 13.6064796,
+       "gap": -0.533401346
+      },
+      {
+       "low": 9.40616588,
+       "high": 13.6064796,
+       "gap": -0.533401346
+      },
+      {
+       "low": 9.40616588,
+       "high": 13.6064796,
+       "gap": -0.533401346
+      },
+      {
+       "low": 9.40616588,
+       "high": 13.6064796,
+       "gap": -0.533401346
+      },
+      {
+       "low": 9.40616588,
+       "high": 13.6064796,
+       "gap": -0.533401346
+      }
+     ]
+    },
+    {
+     "ticker": "WCP",
+     "label": "13. WCP",
+     "price": 16.1399994,
+     "cells": [
+      {
+       "low": 5.56288016,
+       "high": 7.81398981,
+       "gap": -0.585598808
+      },
+      {
+       "low": 5.56288016,
+       "high": 7.81398981,
+       "gap": -0.585598808
+      },
+      {
+       "low": 5.56288016,
+       "high": 7.81398981,
+       "gap": -0.585598808
+      },
+      {
+       "low": 5.56288016,
+       "high": 7.81398981,
+       "gap": -0.585598808
+      },
+      {
+       "low": 5.56288016,
+       "high": 7.81398981,
+       "gap": -0.585598808
+      }
+     ]
+    },
+    {
+     "ticker": "TPL",
+     "label": "14. TPL",
+     "price": 279.170013,
+     "cells": [
+      {
+       "low": 39.9623052,
+       "high": 50.4095687,
+       "gap": -0.838141868
+      },
+      {
+       "low": 39.9623052,
+       "high": 50.4095687,
+       "gap": -0.838141868
+      },
+      {
+       "low": 39.9623052,
+       "high": 50.4095687,
+       "gap": -0.838141868
+      },
+      {
+       "low": 39.9623052,
+       "high": 50.4095687,
+       "gap": -0.838141868
+      },
+      {
+       "low": 39.9623052,
+       "high": 50.4095687,
+       "gap": -0.838141868
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rules_note": "**Rules.** Tier A: start at or below the 15x value, add at or below 12x. Tiers B and C: buy only with a 20% margin at 12x and AISC ≤ 60% of spot, or ≤ 0.8× NAV (0.85× physical). Red = ≥ 25x, ≥ 1.5× NAV or no valid value. Before buying: price vs 200-day average (below = buy in thirds), RSI/MACD; sell puts at 12x. [Flags]: STALE = results > ~100 days old and newer ones out (or due); price age. (Previous run.)",
+ "growth_note": "**Columns.** Value per share with no growth, 10% and 20% a year for 5 years (15x exit, discounted at 10% US / 12% India). Growth needed = the growth that makes the value equal the price; previous run in (brackets). Green ≤ 5% a year (≤ 10% for tier A), blue 5–25%, red ≥ 25%. Cyclicals, cash conversion below 70% and lenders with bad-loan warning signs are capped at blue. Quality = 5-year cash conversion, or price-to-book against the fair multiple (5-yr ROE × no-growth multiple) for financials; P/ABV = on book less bad loans not provided for. Shade = market value.",
+ "log": [
+  "spot gold = 3,646.70 (GC=F, 2026-12-24)",
+  "spot silver = 42.42 (SI=F, 2026-12-24)",
+  "spot copper = 5.45 (HG=F, 2026-12-24)",
+  "spot uranium = 92.0 (manual, config.yaml)",
+  "previous figures in brackets are from the run of 2026-12-25",
+  "resource screen: 0 shortlisted, 0 near misses of 14"
+ ]
+}

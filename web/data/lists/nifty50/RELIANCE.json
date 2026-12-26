@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "RELIANCE",
+ "display_ticker": "RELIANCE",
+ "name": "Reliance Industries Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance RELIANCE.NS"
+ },
+ "screener_url": "https://www.screener.in/company/RELIANCE/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,228.80",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹589.33",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−109%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹750.87",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+16.1%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **₹1,228.80** (24 Dec 2026) Reliance Industries Ltd. is worth **₹589.33** a share with no growth. The price needs earnings to grow **+16.1%** a year for 5 years – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 750.87019,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 589.327191,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 943.912333,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1443.1388,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1759.72683,
+   "kind": "sell"
+  }
+ ],
+ "price": 1228.8,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    381.349058,
+    493.970541,
+    629.168255,
+    790.339494,
+    981.212295,
+    1205.86094,
+    1468.72143
+   ],
+   [
+    455.134216,
+    589.327191,
+    750.87019,
+    943.912333,
+    1173.00858,
+    1443.1388,
+    1759.72683
+   ],
+   [
+    528.919375,
+    684.683842,
+    872.572125,
+    1097.48517,
+    1364.80486,
+    1680.41666,
+    2050.73224
+   ]
+  ],
+  "gaps": [
+   [
+    -0.689657342,
+    -0.598005745,
+    -0.487981563,
+    -0.356820073,
+    -0.20148739,
+    -0.0186678583,
+    0.195248558
+   ],
+   [
+    -0.629610826,
+    -0.520404304,
+    -0.388940275,
+    -0.231842177,
+    -0.0454031742,
+    0.174429359,
+    0.432069362
+   ],
+   [
+    -0.569564311,
+    -0.442802863,
+    -0.289898987,
+    -0.10686428,
+    0.110681042,
+    0.367526576,
+    0.668890165
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      344.528912
+     ],
+     [
+      -9.23728814,
+      360.015496
+     ],
+     [
+      -8.47457627,
+      375.982803
+     ],
+     [
+      -7.71186441,
+      392.442532
+     ],
+     [
+      -6.94915254,
+      409.406573
+     ],
+     [
+      -6.18644068,
+      426.887012
+     ],
+     [
+      -5.42372881,
+      444.896128
+     ],
+     [
+      -4.66101695,
+      463.446396
+     ],
+     [
+      -3.89830508,
+      482.55049
+     ],
+     [
+      -3.13559322,
+      502.221286
+     ],
+     [
+      -2.37288136,
+      522.471858
+     ],
+     [
+      -1.61016949,
+      543.315484
+     ],
+     [
+      -0.847457627,
+      564.765648
+     ],
+     [
+      -0.0847457627,
+      586.836038
+     ],
+     [
+      0.677966102,
+      609.540552
+     ],
+     [
+      1.44067797,
+      632.893294
+     ],
+     [
+      2.20338983,
+      656.908582
+     ],
+     [
+      2.96610169,
+      681.600944
+     ],
+     [
+      3.72881356,
+      706.985124
+     ],
+     [
+      4.49152542,
+      733.07608
+     ],
+     [
+      5.25423729,
+      759.888989
+     ],
+     [
+      6.01694915,
+      787.439243
+     ],
+     [
+      6.77966102,
+      815.742459
+     ],
+     [
+      7.54237288,
+      844.814472
+     ],
+     [
+      8.30508475,
+      874.671342
+     ],
+     [
+      9.06779661,
+      905.329355
+     ],
+     [
+      9.83050847,
+      936.805022
+     ],
+     [
+      10.5932203,
+      969.115082
+     ],
+     [
+      11.3559322,
+      1002.2765
+     ],
+     [
+      12.1186441,
+      1036.30649
+     ],
+     [
+      12.8813559,
+      1071.22247
+     ],
+     [
+      13.6440678,
+      1107.04212
+     ],
+     [
+      14.4067797,
+      1143.78334
+     ],
+     [
+      15.1694915,
+      1181.46427
+     ],
+     [
+      15.9322034,
+      1220.10328
+     ],
+     [
+      16.6949153,
+      1259.71902
+     ],
+     [
+      17.4576271,
+      1300.33032
+     ],
+     [
+      18.220339,
+      1341.95631
+     ],
+     [
+      18.9830508,
+      1384.61634
+     ],
+     [
+      19.7457627,
+      1428.33001
+     ],
+     [
+      20.5084746,
+      1473.11716
+     ],
+     [
+      21.2711864,
+      1518.9979
+     ],
+     [
+      22.0338983,
+      1565.99257
+     ],
+     [
+      22.7966102,
+      1614.12179
+     ],
+     [
+      23.559322,
+      1663.4064
+     ],
+     [
+      24.3220339,
+      1713.86753
+     ],
+     [
+      25.0847458,
+      1765.52655
+     ],
+     [
+      25.8474576,
+      1818.40509
+     ],
+     [
+      26.6101695,
+      1872.52504
+     ],
+     [
+      27.3728814,
+      1927.90857
+     ],
+     [
+      28.1355932,
+      1984.5781
+     ],
+     [
+      28.8983051,
+      2042.5563
+     ],
+     [
+      29.6610169,
+      2101.86615
+     ],
+     [
+      30.4237288,
+      2162.53086
+     ],
+     [
+      31.1864407,
+      2224.57392
+     ],
+     [
+      31.9491525,
+      2288.01911
+     ],
+     [
+      32.7118644,
+      2352.89047
+     ],
+     [
+      33.4745763,
+      2419.21231
+     ],
+     [
+      34.2372881,
+      2487.00922
+     ],
+     [
+      35.0,
+      2556.30608
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1228.8,
+    "label": "price ₹1,229",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 16.101274,
+    "y": 1228.8,
+    "label": "needs +16.1%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   18.04,
+   22.73,
+   22.78,
+   28.21,
+   30.93,
+   30.75,
+   38.75,
+   44.87,
+   49.29,
+   51.45,
+   51.47,
+   59.69
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.63098239,
+   1.5526401,
+   2.00946596,
+   2.19782558,
+   2.00631827
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹56.02",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹60.68",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹51.35",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹89.38",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹589.33 / ₹943.91 / ₹1,443.14",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+16.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "23.5",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "190%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$176.6bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 60.68 and 5-year average 51.35.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹56.02 (cyclical: average of 12-month EPS 60.68 and 5-year average 51.35) × 12.1 (no-growth multiple at 12%) − ₹89.38 net debt = **₹589.33**. To be worth ₹1,228.80, earnings must grow **+16.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.06,
+  "profit_growth": 0.05,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 74088.0,
+  "profit_now": 95625.0,
+  "price_growth": -0.02,
+  "price_change_1y": -0.21,
+  "pe_change": -0.186962963,
+  "pe_now": 20.2,
+  "roe": 0.09,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "B",
+  "comment": "Profits +5%/yr vs price -2%/yr – P/E down 19% in 3 years. Watch / hold on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/RELIANCE/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/RELIANCE/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "POWERGRID",
+  "next": "SBILIFE"
+ },
+ "chart": "lists/nifty50/RELIANCE.chart.json"
+}

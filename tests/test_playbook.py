@@ -215,18 +215,21 @@ def test_previous_run_is_the_latest_earlier_date(tmp_path):
 
 
 # ------------------------------------------------------------------------------------------------- reports
-def test_html_report_has_a_summary_row_and_a_section_per_company(tmp_path):
-    from valuescreen import html_report, wording
+def test_list_page_has_a_summary_row_and_a_page_per_company():
+    from valuescreen import wording
+    from valuescreen.site import lists, out as site_out, parts, schema
     cfg = cfg_with()
     cos = {**copy.deepcopy(COS), **copy.deepcopy(EXTRA),
            "TEST": indian([4, 4, 4, 4, 4, 4, 15, 4], kind="cyclical", eps_annual=[10, 12, 14, 15, 16],
                           cfo_annual=[9, 10, 12, 14, 15], profit_annual=[10, 12, 14, 15, 16], years=["2022", "2023", "2024", "2025", "2026"])}
     tickers = ["ABRA", "AEM", "CCJ", "HUT", "MSFT", "TEST", "UEC", "YCA"]
     res = run(cos, tickers, cfg)
-    out = html_report.build(res, cos, cfg, [], tmp_path / "r.html", "Test")
-    page = out.read_text(encoding="utf-8")
-    assert all(f'id="c-{t}"' in page for t in tickers)
-    assert html_report.file_name("core", dt.date(2026, 11, 12)).startswith("Core_Value_vs_Price_12Nov2026")
+    page = site_out.clean(lists.list_page("test", res, cfg, [], parts.ReportExtras(), "Test"))
+    site_out.check(page, schema.ListPage)
+    assert sorted(r["ticker"] for r in page["companies"]) == sorted(tickers)
+    for t in tickers:
+        company = site_out.clean(lists.company_page(res[t], cos[t], cfg, None, (None, None), None, "test", None))
+        site_out.check(company, schema.CompanyPage)
     assert wording.list_title("nifty50") == "Nifty 50"
 
 
@@ -282,9 +285,9 @@ def test_profit_vs_price_grades():
     assert demerged["grade"] == "n/m" and "demerger" in demerged["nm_reason"] and demerged["price_growth"] == 0.05
 
 
-def test_combined_html_links_every_company(tmp_path):
-    from valuescreen import html_report
+def test_list_page_links_every_company_and_grades_it():
     from valuescreen import profit_vs_price as pvp
+    from valuescreen.site import lists, out as site_out, parts
     cfg = cfg_with()
     cos = {**copy.deepcopy(COS), **copy.deepcopy(EXTRA)}
     tickers = ["AEM", "HUT", "MSFT", "UEC", "YCA"]
@@ -292,12 +295,10 @@ def test_combined_html_links_every_company(tmp_path):
     raw = {"MSFT": {"source": "yahoo", "years": 3.0, "eps_then": 9.0, "eps_now": 14.0, "price_then": 330.0, "price": 555.8,
                     "currency": "USD", "report_ccy": "USD", "price_date": "2026-11-04", "base_label": "FY23", "latest_label": "TTM Sep 26"}}
     rows = pvp.rows([{"ticker": t} for t in tickers], raw, res, cos)
-    out = html_report.build(res, cos, cfg, rows, tmp_path / "r.html", "Test")
-    page = out.read_text()
-    for t in tickers:
-        assert f'href="#c-{t}"' in page and f'id="c-{t}"' in page
-    assert 'class="c grade gB"' in page or 'class="c grade gC"' in page   # MSFT graded from the figures above
-    assert "data:image/png;base64," in page
+    page = site_out.clean(lists.list_page("test", res, cfg, rows, parts.ReportExtras(), "Test"))
+    by_t = {r["ticker"]: r for r in page["companies"]}
+    assert set(by_t) == set(tickers)
+    assert by_t["MSFT"]["grade"] in ("B", "C")   # graded from the figures above
 
 
 # ------------------------------------------------------------------------------------------------- miners screen

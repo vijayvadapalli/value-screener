@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 906.0
+  value: 907.6
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance FORTIS.NS
 shares_m: 754.159
 v2:

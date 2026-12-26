@@ -202,19 +202,6 @@ def section_html(rs: list[dict], entries: list[dict], cfg: dict, href=None, priv
             f'<div><h3>Decision log</h3>{log}{log_note}</div></div></section>')
 
 
-def answer_line(rs: list[dict], href=None) -> str:
-    """One sentence for the top of the report: who is in the buy zone, who to review."""
-    href = href or (lambda t: f"#c-{t}")
-    buy, review = split(rs)
-
-    def names(xs):
-        out = [f'<a href="{e(href(r["ticker"]))}"><b>{e(r["display_ticker"])}</b></a>' for r in xs]
-        return out[0] if len(out) == 1 else ", ".join(out[:-1]) + " and " + out[-1]
-    first = (f"<b>Buy zone today:</b> {names(buy)}." if buy else "<b>Nothing is in the buy zone today.</b>")
-    second = f" To review (two of three): {names(review)}." if review else ""
-    return (f'<div class="answer" id="bz-answer"><p>{first}{second} <a href="#buyzone">The lists and the decision log</a>.</p></div>')
-
-
 def write_private(rs: list[dict], entries: list[dict], cfg: dict, title: str, list_name: str, out: Path | None = None) -> Path:
     """output/private/<list>-decisions.html – the lists with the whole log; private, never published."""
     from . import page  # noqa: PLC0415

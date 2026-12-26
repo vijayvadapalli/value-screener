@@ -12,7 +12,7 @@ from matplotlib import font_manager as fm  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-FONTS = HERE.parent / "valuescreen" / "fonts"
+FONTS = HERE / "fonts"
 for f in FONTS.glob("*.ttf"):
     fm.fontManager.addfont(str(f))
 plt.rcParams["font.family"] = "Inter" if any(FONTS.glob("*.ttf")) else "DejaVu Sans"
@@ -50,16 +50,19 @@ COLUMNS = [
         ("Research merge", ["their levels vs our value"], PRIVATE),
     ]),
     ("OUTPUTS", GREEN, [
-        ("Full reports", ["one HTML per list: value,", "profit vs price, markets"], BUILT),
-        ("Screen reports", ["miners, US; Nifty 50 and", "Midcap 150 in three tabs"], BUILT),
+        ("List pages (JSON)", ["each list + a page per", "company: value, profit vs price"], BUILT),
+        ("Screen pages", ["miners, US; Nifty 50 and", "Midcap 150 in three tabs"], BUILT),
         ("Model portfolio pages", ["sleeves, entry, risk,", "market value"], BUILT),
-        ("Charts in reports", ["interactive, in the", "HTML reports"], BUILT),
+        ("Chart data", ["prices, levels and value", "lines per company"], BUILT),
         ("Private research", ["research.html +", "weekly brief"], PRIVATE),
+        ("Company files for others", ["vs-company.js draws them", "(portfolio-manager)"], BUILT),
     ]),
     ("PUBLISHED", GREEN, [
-        ("reports/", ["latest at fixed names", "in git"], BUILT),
-        ("GitHub Pages", ["README links,", "screenshots"], BUILT),
+        ("web/data/", ["the page data,", "typed schema – in git"], BUILT),
+        ("Svelte app", ["web/ – static pages, charts", "drawn in the browser"], BUILT),
+        ("Cloudflare", ["builds the app on", "every push"], BUILT),
         ("/weekly routine", ["prices, results, news,", "screens, reports, brief"], BUILT),
+        ("Publish from the Mac", ["each run, no commit", "needed"], NEXT),
     ]),
 ]
 
@@ -89,7 +92,7 @@ def draw(path):
     fig.patch.set_facecolor("white")
     ax.text(0.3, H - 0.45, "Value Screener – architecture", fontsize=20, weight="bold", color=INK)
     ax.text(0.3, H - 0.9, "Value from reported numbers vs today's price · solid = built · dashed = next · red = private, "
-            "never in git or on Pages", fontsize=11.5, color=MUTED)
+            "never in git or on the site", fontsize=11.5, color=MUTED)
     xs = [0.3 + i * (COL_W + GAP) for i in range(len(COLUMNS))]
     for x, (title, colour, boxes) in zip(xs, COLUMNS):
         ax.text(x, TOP + 0.15, title, fontsize=11.5, weight="bold", color=colour)

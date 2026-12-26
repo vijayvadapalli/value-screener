@@ -13,9 +13,9 @@ balance:
   cash: 100281.2
   debt: 6137.7
 price:
-  value: 1564.5
+  value: 1536.6
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance CIPLA.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/CIPLA/consolidated/'

@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "MYRUF",
+ "display_ticker": "MYRUF",
+ "name": "Myriad Uranium",
+ "model": "liquid",
+ "model_label": "Not valued – liquid assets only",
+ "tier": "C",
+ "signal": "red",
+ "action": "No value – don't add",
+ "meta": {
+  "period": "Q (31 Jul 2026)",
+  "period_end": "2026-07-31",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance MYRUF"
+ },
+ "screener_url": null,
+ "flags": [
+  "STALE"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$0.20",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "Not valued",
+   "caption": "no earnings, no single study",
+   "tone": "grey"
+  },
+  {
+   "label": "Liquid assets",
+   "value": "29%",
+   "caption": "of the market value",
+   "tone": "grey"
+  }
+ ],
+ "headline": "**Not valued:** At **$0.20** (24 Dec 2026) Myriad Uranium has no earnings value and no single study, so this framework gives no value. Liquid assets cover **29%** of the market value; the rest pays for projects and growth.",
+ "band": [],
+ "price": 0.205,
+ "price_ccy": "USD",
+ "heat": null,
+ "curve": {
+  "kind": "stack",
+  "title": "What the price buys: liquid assets cover 29%",
+  "x_label": "Market value ($m)",
+  "y_label": "",
+  "x_suffix": "",
+  "series": [],
+  "fill": null,
+  "hlines": [],
+  "vlines": [],
+  "marks": [],
+  "zones": [],
+  "bars": [
+   {
+    "label": "Cash (31 Jul 2026): $8.26m",
+    "base": 0.0,
+    "value": 8.261486,
+    "tone": "#17895F",
+    "text": ""
+   },
+   {
+    "label": "Paid for projects and growth: $20.65m",
+    "base": 8.261486,
+    "value": 20.653764,
+    "tone": "rest",
+    "text": "71% of the price"
+   }
+  ],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Market value",
+   "value": "$29m",
+   "bold": false
+  },
+  {
+   "label": "Cash (31 Jul 2026)",
+   "value": "$8m",
+   "bold": false
+  },
+  {
+   "label": "Liquid assets ÷ market value",
+   "value": "29%",
+   "bold": true
+  },
+  {
+   "label": "Zone",
+   "value": "NOT VALUED · stale",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Not valued**: no meaningful earnings and no single study covers the company, so neither the earnings nor the NAV model applies.",
+  "**Instead**: liquid assets (cash, securities, metal at spot) as a share of the market value. The signal is red – there is no valid value to buy against."
+ ],
+ "example": null,
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": -0.056079577,
+  "eps_now": -0.0553697839,
+  "profit_then": -1498575.0,
+  "profit_now": -6089983.0,
+  "price_growth": -0.0761502266,
+  "price_change_1y": -0.216211084,
+  "pe_change": null,
+  "pe_now": null,
+  "roe": -0.52247,
+  "base_label": "FY23",
+  "latest_label": "FY26",
+  "years": 3.00068446,
+  "grade": "n/m",
+  "comment": "Not comparable: no meaningful profits; not valued. Price -8%/yr. Expensive on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "CAD",
+  "unit": "m"
+ },
+ "notes": [
+  "STALE: results are 148 days old (limit 100)",
+  "DRAFT from Yahoo data, not yet checked against Myriad's own filings (SEDAR+)",
+  "Not valued – explorer with no feasibility study and no revenue",
+  "Shares 141.05m are Yahoo's current count; the 31 Jul balance sheet shows 113.9m, so shares were issued after the quarter. Any cash raised then is not counted here, which understates liquid assets",
+  "No debt; current liabilities C$0.8m not deducted",
+  "Main listing CSE (M.CN); MYRUF is the US OTC line"
+ ],
+ "sources": [
+  "Yahoo Finance balance sheet for MYRUF / M.CN, quarter to 31 Jul 2026 (draft, 17 Nov 2026)"
+ ],
+ "neighbours": {
+  "previous": "MTA",
+  "next": "NEM"
+ },
+ "chart": "lists/core/MYRUF.chart.json"
+}

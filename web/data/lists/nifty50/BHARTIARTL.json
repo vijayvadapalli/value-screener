@@ -1,0 +1,597 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "BHARTIARTL",
+ "display_ticker": "BHARTIARTL",
+ "name": "Bharti Airtel Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance BHARTIARTL.NS"
+ },
+ "screener_url": "https://www.screener.in/company/BHARTIARTL/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,940.00",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹384.84",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹531.86",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+32.1%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹1,940.00** (24 Dec 2026) Bharti Airtel Ltd. is worth **₹384.84** a share with no growth. The price needs earnings to grow **+32.1%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 531.86128,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 384.844087,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 707.545241,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1161.88169,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1450.00241,
+   "kind": "sell"
+  }
+ ],
+ "price": 1940.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    195.567167,
+    298.061824,
+    421.102677,
+    567.781539,
+    741.491223,
+    945.939653,
+    1185.16396
+   ],
+   [
+    262.717628,
+    384.844087,
+    531.86128,
+    707.545241,
+    916.041352,
+    1161.88169,
+    1450.00241
+   ],
+   [
+    329.86809,
+    471.626351,
+    642.619883,
+    847.308944,
+    1090.59148,
+    1377.82374,
+    1714.84086
+   ]
+  ],
+  "gaps": [
+   [
+    -0.899192182,
+    -0.846359885,
+    -0.782936764,
+    -0.707329104,
+    -0.617788029,
+    -0.512402241,
+    -0.389090743
+   ],
+   [
+    -0.864578542,
+    -0.801626759,
+    -0.725844701,
+    -0.635285958,
+    -0.527813736,
+    -0.40109191,
+    -0.252576078
+   ],
+   [
+    -0.829964902,
+    -0.756893634,
+    -0.668752638,
+    -0.563242812,
+    -0.437839443,
+    -0.289781579,
+    -0.116061413
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      162.057857
+     ],
+     [
+      -9.23728814,
+      176.151901
+     ],
+     [
+      -8.47457627,
+      190.683441
+     ],
+     [
+      -7.71186441,
+      205.663126
+     ],
+     [
+      -6.94915254,
+      221.101775
+     ],
+     [
+      -6.18644068,
+      237.010388
+     ],
+     [
+      -5.42372881,
+      253.40014
+     ],
+     [
+      -4.66101695,
+      270.282384
+     ],
+     [
+      -3.89830508,
+      287.668655
+     ],
+     [
+      -3.13559322,
+      305.57067
+     ],
+     [
+      -2.37288136,
+      324.000328
+     ],
+     [
+      -1.61016949,
+      342.969713
+     ],
+     [
+      -0.847457627,
+      362.491097
+     ],
+     [
+      -0.0847457627,
+      382.576937
+     ],
+     [
+      0.677966102,
+      403.23988
+     ],
+     [
+      1.44067797,
+      424.492764
+     ],
+     [
+      2.20338983,
+      446.348618
+     ],
+     [
+      2.96610169,
+      468.820665
+     ],
+     [
+      3.72881356,
+      491.922321
+     ],
+     [
+      4.49152542,
+      515.667201
+     ],
+     [
+      5.25423729,
+      540.069116
+     ],
+     [
+      6.01694915,
+      565.142076
+     ],
+     [
+      6.77966102,
+      590.900291
+     ],
+     [
+      7.54237288,
+      617.358174
+     ],
+     [
+      8.30508475,
+      644.53034
+     ],
+     [
+      9.06779661,
+      672.431611
+     ],
+     [
+      9.83050847,
+      701.077013
+     ],
+     [
+      10.5932203,
+      730.481781
+     ],
+     [
+      11.3559322,
+      760.661357
+     ],
+     [
+      12.1186441,
+      791.631397
+     ],
+     [
+      12.8813559,
+      823.407765
+     ],
+     [
+      13.6440678,
+      856.006541
+     ],
+     [
+      14.4067797,
+      889.44402
+     ],
+     [
+      15.1694915,
+      923.736711
+     ],
+     [
+      15.9322034,
+      958.901342
+     ],
+     [
+      16.6949153,
+      994.954861
+     ],
+     [
+      17.4576271,
+      1031.91443
+     ],
+     [
+      18.220339,
+      1069.79745
+     ],
+     [
+      18.9830508,
+      1108.62153
+     ],
+     [
+      19.7457627,
+      1148.4045
+     ],
+     [
+      20.5084746,
+      1189.16443
+     ],
+     [
+      21.2711864,
+      1230.91961
+     ],
+     [
+      22.0338983,
+      1273.68857
+     ],
+     [
+      22.7966102,
+      1317.49004
+     ],
+     [
+      23.559322,
+      1362.34303
+     ],
+     [
+      24.3220339,
+      1408.26674
+     ],
+     [
+      25.0847458,
+      1455.28062
+     ],
+     [
+      25.8474576,
+      1503.40437
+     ],
+     [
+      26.6101695,
+      1552.6579
+     ],
+     [
+      27.3728814,
+      1603.06139
+     ],
+     [
+      28.1355932,
+      1654.63524
+     ],
+     [
+      28.8983051,
+      1707.4001
+     ],
+     [
+      29.6610169,
+      1761.37686
+     ],
+     [
+      30.4237288,
+      1816.58665
+     ],
+     [
+      31.1864407,
+      1873.05085
+     ],
+     [
+      31.9491525,
+      1930.79111
+     ],
+     [
+      32.7118644,
+      1989.82929
+     ],
+     [
+      33.4745763,
+      2050.18752
+     ],
+     [
+      34.2372881,
+      2111.8882
+     ],
+     [
+      35.0,
+      2174.95394
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1940.0,
+    "label": "price ₹1,940",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 32.0692413,
+    "y": 1940.0,
+    "label": "needs +32.1%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2015",
+   "Mar 2016",
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   10.42,
+   13.7,
+   8.57,
+   2.48,
+   0.92,
+   -57.9,
+   -26.96,
+   7.6,
+   14.97,
+   13.2,
+   58.85,
+   43.81
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   6.62456352,
+   5.31659477,
+   9.2192101,
+   2.62351591,
+   3.61381309
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹50.98",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹50.98",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹27.69",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹232.84",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹384.84 / ₹707.55 / ₹1,161.88",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+32.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "42.6",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "418%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$128.7bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 50.98.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹50.98 (12-month EPS 50.98) × 12.1 (no-growth multiple at 12%) − ₹232.84 net debt = **₹384.84**. To be worth ₹1,940.00, earnings must grow **+32.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.15,
+  "profit_growth": 0.45,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 12287.0,
+  "profit_now": 38472.0,
+  "price_growth": 0.24,
+  "price_change_1y": -0.08,
+  "pe_change": -0.374595432,
+  "pe_now": 36.2,
+  "roe": 0.2,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "A",
+  "comment": "Profits +45%/yr vs price +24%/yr – P/E down 37% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/BHARTIARTL/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/BHARTIARTL/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "BEL",
+  "next": "BSE"
+ },
+ "chart": "lists/nifty50/BHARTIARTL.chart.json"
+}

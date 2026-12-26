@@ -1,0 +1,584 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "THERMAX",
+ "display_ticker": "THERMAX",
+ "name": "Thermax Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance THERMAX.NS"
+ },
+ "screener_url": "https://www.screener.in/company/THERMAX/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹2,677.70",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹636.32",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹778.69",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+38.6%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹2,677.70** (24 Dec 2026) Thermax Ltd. is worth **₹636.32** a share with no growth. The price needs earnings to grow **+38.6%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 778.692417,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 636.318176,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 948.828101,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1388.81615,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 1667.83772,
+   "kind": "sell"
+  }
+ ],
+ "price": 2677.7,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    453.018813,
+    552.276584,
+    671.431683,
+    813.478277,
+    981.702034,
+    1179.69378,
+    1411.36314
+   ],
+   [
+    518.048594,
+    636.318176,
+    778.692417,
+    948.828101,
+    1150.73969,
+    1388.81615,
+    1667.83772
+   ],
+   [
+    583.078376,
+    720.359768,
+    885.953151,
+    1084.17792,
+    1319.77735,
+    1597.93852,
+    1924.3123
+   ]
+  ],
+  "gaps": [
+   [
+    -0.830817936,
+    -0.793749642,
+    -0.749250595,
+    -0.696202608,
+    -0.633378633,
+    -0.559437661,
+    -0.472919619
+   ],
+   [
+    -0.80653225,
+    -0.762363903,
+    -0.709193555,
+    -0.645655562,
+    -0.570250703,
+    -0.4813399,
+    -0.377137947
+   ],
+   [
+    -0.782246564,
+    -0.730978165,
+    -0.669136516,
+    -0.595108517,
+    -0.507122772,
+    -0.40324214,
+    -0.281356275
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      420.56776
+     ],
+     [
+      -9.23728814,
+      434.2167
+     ],
+     [
+      -8.47457627,
+      448.28932
+     ],
+     [
+      -7.71186441,
+      462.79593
+     ],
+     [
+      -6.94915254,
+      477.747012
+     ],
+     [
+      -6.18644068,
+      493.153215
+     ],
+     [
+      -5.42372881,
+      509.025361
+     ],
+     [
+      -4.66101695,
+      525.374447
+     ],
+     [
+      -3.89830508,
+      542.211642
+     ],
+     [
+      -3.13559322,
+      559.548293
+     ],
+     [
+      -2.37288136,
+      577.395924
+     ],
+     [
+      -1.61016949,
+      595.766237
+     ],
+     [
+      -0.847457627,
+      614.671116
+     ],
+     [
+      -0.0847457627,
+      634.122624
+     ],
+     [
+      0.677966102,
+      654.133011
+     ],
+     [
+      1.44067797,
+      674.714707
+     ],
+     [
+      2.20338983,
+      695.880331
+     ],
+     [
+      2.96610169,
+      717.642688
+     ],
+     [
+      3.72881356,
+      740.014771
+     ],
+     [
+      4.49152542,
+      763.009764
+     ],
+     [
+      5.25423729,
+      786.641041
+     ],
+     [
+      6.01694915,
+      810.922172
+     ],
+     [
+      6.77966102,
+      835.866916
+     ],
+     [
+      7.54237288,
+      861.489232
+     ],
+     [
+      8.30508475,
+      887.803274
+     ],
+     [
+      9.06779661,
+      914.823395
+     ],
+     [
+      9.83050847,
+      942.564146
+     ],
+     [
+      10.5932203,
+      971.040281
+     ],
+     [
+      11.3559322,
+      1000.26676
+     ],
+     [
+      12.1186441,
+      1030.25873
+     ],
+     [
+      12.8813559,
+      1061.03157
+     ],
+     [
+      13.6440678,
+      1092.60084
+     ],
+     [
+      14.4067797,
+      1124.98233
+     ],
+     [
+      15.1694915,
+      1158.19202
+     ],
+     [
+      15.9322034,
+      1192.24612
+     ],
+     [
+      16.6949153,
+      1227.16103
+     ],
+     [
+      17.4576271,
+      1262.95339
+     ],
+     [
+      18.220339,
+      1299.64002
+     ],
+     [
+      18.9830508,
+      1337.23799
+     ],
+     [
+      19.7457627,
+      1375.76458
+     ],
+     [
+      20.5084746,
+      1415.23727
+     ],
+     [
+      21.2711864,
+      1455.67378
+     ],
+     [
+      22.0338983,
+      1497.09205
+     ],
+     [
+      22.7966102,
+      1539.51023
+     ],
+     [
+      23.559322,
+      1582.94671
+     ],
+     [
+      24.3220339,
+      1627.4201
+     ],
+     [
+      25.0847458,
+      1672.94924
+     ],
+     [
+      25.8474576,
+      1719.55319
+     ],
+     [
+      26.6101695,
+      1767.25125
+     ],
+     [
+      27.3728814,
+      1816.06295
+     ],
+     [
+      28.1355932,
+      1866.00804
+     ],
+     [
+      28.8983051,
+      1917.10653
+     ],
+     [
+      29.6610169,
+      1969.37865
+     ],
+     [
+      30.4237288,
+      2022.84486
+     ],
+     [
+      31.1864407,
+      2077.52587
+     ],
+     [
+      31.9491525,
+      2133.44263
+     ],
+     [
+      32.7118644,
+      2190.61632
+     ],
+     [
+      33.4745763,
+      2249.06838
+     ],
+     [
+      34.2372881,
+      2308.82049
+     ],
+     [
+      35.0,
+      2369.89455
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 2677.7,
+    "label": "price ₹2,678",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   18.72,
+   19.48,
+   27.31,
+   17.83,
+   17.34,
+   26.21,
+   37.79,
+   54.15,
+   53.25,
+   60.47
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.04166667,
+   1.01995565,
+   0.384136858,
+   1.72248804,
+   0.752777778
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹49.37",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹49.37",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹46.37",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹38.14",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹636.32 / ₹948.83 / ₹1,388.82",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+38.6%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "53.5",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "96%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$3.4bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 49.37.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹49.37 (12-month EPS 49.37) × 12.1 (no-growth multiple at 12%) + ₹38.14 net cash = **₹636.32**. To be worth ₹2,677.70, earnings must grow **+38.6%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": -0.0362959846,
+  "eps_then": 54.15,
+  "eps_now": 49.37,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": -0.164183216,
+  "price_change_1y": -0.107611856,
+  "pe_change": -0.299449077,
+  "pe_now": 54.2373911,
+  "roe": 0.12,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "A",
+  "comment": "Profits -4%/yr vs price -16%/yr – P/E down 30% in 2 years. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹3,360 cr − total debt ₹2,906 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/THERMAX/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "TATAINVEST",
+  "next": "TIINDIA"
+ },
+ "chart": "lists/midcap150/THERMAX.chart.json"
+}

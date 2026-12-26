@@ -52,7 +52,7 @@ class Kind:
         """The last card: what the price assumes (metal price, growth) or the return a year."""
         return None
 
-    # ---- summary tables (html_report, profit_vs_price)
+    # ---- summary tables (site/lists.py, profit_vs_price)
     def summary_detail(self, r: Result) -> str:
         """The value report's verdict in a few words, shown next to the profit-vs-price grade."""
         raise NotImplementedError
@@ -67,21 +67,21 @@ class Kind:
             return f"{r.get('primary_metal', '')} {r['implied_metal_hi']:,.0f}", None
         return "–", None
 
-    # ---- charts (charts.py, price_chart.py)
+    # ---- charts (the app draws them from this data; price_chart.py)
     def band_points(self, r: Result) -> list[tuple]:
         """[(label, value, kind)] for the valuation band; kind is buy | value | sell."""
         return []
 
-    def curve(self, ax, r: Result, c, cfg) -> bool:
-        """Draws the model's main chart on `ax`; False when there is nothing to draw."""
-        return False
+    def curve_data(self, r: Result, c, cfg):
+        """The model's main chart as data for the app (curve_spec), or None."""
+        return None
+
+    def extra_data(self, r: Result):
+        """A second chart as data for the app (curve_spec), or None: the lease model's value bridge."""
+        return None
 
     def heat_grid(self, r: Result, c, cfg):
         """(title, rows, cols, values) for the sensitivity heatmap, or None."""
-        return None
-
-    def extra_chart(self, r: Result, path):
-        """A second chart some models add (the lease value bridge), as a PNG path, or None."""
         return None
 
     def value_lines(self, r: Result) -> list[tuple]:

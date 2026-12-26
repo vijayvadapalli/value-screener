@@ -2,7 +2,7 @@
 applies. Shown instead: liquid assets as a share of the market value. Always red – no valid value to buy against."""
 from __future__ import annotations
 
-from .. import plot
+from .. import curve_spec as cs
 from .. import style as S
 from ..fmt import esc, money
 from .base import NO_LEVELS, Kind
@@ -48,21 +48,15 @@ class LiquidKind(Kind):
         return "not valued"
 
     # ---- charts
-    def curve(self, ax, r, c, cfg):
-        """What the price buys: the liquid assets, then what is left for projects and growth."""
+    def curve_data(self, r, c, cfg):
         ccy, mv = r["price_ccy"], r["market_value"]
         greens = ["#17895F", "#4FA884", "#8CC9AE", "#BFE2D2"]
-        left = 0.0
+        parts, left = [], 0.0
         for (label, amount), colour in zip(r["liquid_items"], greens):
-            ax.barh(0, amount, left=left, color=colour, height=0.5, label=f"{label}: {plot.fmt_money(amount, ccy)}m")
+            parts.append(cs.bar(f"{label}: {cs.fmt_money(amount, ccy)}m", left, amount, colour))
             left += amount
         rest = mv - left
-        ax.barh(0, rest, left=left, color="#E9ECF1", height=0.5, label=f"Paid for projects and growth: {plot.fmt_money(rest, ccy)}m")
-        ax.text(left + rest / 2, 0, f"{rest / mv * 100:.0f}% of the price", ha="center", va="center", fontsize=7.5, color=S.INK2)
-        ax.set_yticks([])
-        ax.set_ylim(-0.6, 1.4)
-        ax.grid(False)
-        ax.legend(loc="upper left", ncol=1, fontsize=6.6)
-        ax.set_xlabel(f"Market value ({S.CURRENCY_SYMBOL.get(ccy, '')}m)")
-        plot.title(ax, f"What the price buys: liquid assets cover {r['liquid_ratio']*100:.0f}%")
-        return True
+        parts.append(cs.bar(f"Paid for projects and growth: {cs.fmt_money(rest, ccy)}m", left, rest, "rest",
+                            f"{rest / mv * 100:.0f}% of the price"))
+        return cs.stack(f"What the price buys: liquid assets cover {r['liquid_ratio']*100:.0f}%",
+                        f"Market value ({S.CURRENCY_SYMBOL.get(ccy, '')}m)", parts)

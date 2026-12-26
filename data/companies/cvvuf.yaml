@@ -18,7 +18,7 @@ debt: 0.55
 price:
   value: 0.17
   currency: USD
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance CVVUF
 comment: Explorer / project generator – no resource study, no earnings. The price pays for exploration upside.
 sources:

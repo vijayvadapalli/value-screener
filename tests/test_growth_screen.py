@@ -120,43 +120,6 @@ def test_state_owned_companies_are_flagged():
     assert "state-owned" not in G.evaluate(result(), company(), CFG)["flags"] or "TEST" in CFG["growth_screen"].get("state_owned", [])
 
 
-def test_multi_page_report_splits_companies_and_shares_assets(tmp_path):
-    from test_playbook import COS, cfg_with
-    from valuescreen import html_report
-    from valuescreen.engine import run
-    cfg = cfg_with()
-    tickers = ["AEM", "CCJ", "YCA"]
-    res = run(COS, tickers, cfg)
-    (tmp_path / "single").mkdir()
-    single = html_report.build(res, COS, cfg, [], tmp_path / "single" / "s.html", "Test")
-    path = html_report.build(res, COS, cfg, [], tmp_path / "Test_16Nov2026.html", "Test", html_report.ReportExtras(pages="testlist"))
-    summary = path.read_text()
-    assert 'id="c-AEM"' not in summary and 'href="testlist/AEM.html"' in summary and 'href="assets/report.css?v=' in summary
-    assert (tmp_path / "testlist.html").read_text() == summary
-    aem = (tmp_path / "testlist" / "AEM.html").read_text()
-    assert 'id="c-AEM"' in aem and 'href="../testlist.html#summary"' in aem and 'href="CCJ.html"' in aem
-    assert {p.name for p in (tmp_path / "assets").iterdir()} >= {"report.css", "report.js", "charts.js", "sma-colours.js"}
-    # the company's section is the one the single page has, apart from the links
-    import re
-    old = re.search(r'<section class="company" id="c-AEM">.*?</section>', single.read_text(), re.S).group(0)
-    new = re.search(r'<section class="company" id="c-AEM">.*?</section>', aem, re.S).group(0)
-    new = re.sub(r'href="([^"/#]+)\.html"', r'href="#c-\1"', new.replace('href="../testlist.html#summary"', 'href="#summary"'))
-    assert new == old
-
-
-def test_publishing_a_folder_replaces_it_and_refuses_private_folders(tmp_path, monkeypatch):
-    monkeypatch.setattr(loader, "reports_folder", lambda: tmp_path / "reports")
-    src = tmp_path / "out" / "testlist"
-    src.mkdir(parents=True)
-    (src / "A.html").write_text("a")
-    (tmp_path / "reports" / "testlist").mkdir(parents=True)
-    (tmp_path / "reports" / "testlist" / "OLD.html").write_text("old")      # a company that left the list
-    target = loader.publish_dir(src, "testlist")
-    assert sorted(p.name for p in target.iterdir()) == ["A.html"]
-    with pytest.raises(loader.ValidationError):
-        loader.publish_dir(src, "private-notes")
-
-
 @pytest.mark.parametrize("eps, ni, shares_then, shares_now, splits, expected", [
     (49.16, 34.34e9, None, 12.37e9, [20.0], 2.458),       # Alphabet 2019: not restated – the 2022 split applies
     (2.93, 40.27e9, None, 12.37e9, [20.0], 2.93),         # Alphabet 2020: already restated in a later filing
@@ -179,15 +142,15 @@ def test_us_screen_uses_the_us_thresholds_and_shows_insiders():
     assert G.rows_us([r, dict(r, ticker="GREY", signal="grey")], cfg)[0]["ticker"] == "TEST"   # 'not valued' rows are left out
 
 
-def test_us_pages_go_to_the_interesting_companies_only():
-    from valuescreen import us_pages
+def test_us_company_pages_go_to_the_interesting_companies_only():
+    from valuescreen import us_screen
     rows = [{"ticker": "A", "tier": "shortlist", "signal": "blue"}, {"ticker": "B", "tier": "", "signal": "green"},
             {"ticker": "C", "tier": "", "signal": "red"}, {"ticker": "D", "tier": "near miss", "signal": "red"}]
-    assert us_pages.interesting(rows) == ["A", "B", "D"]
+    assert us_screen.interesting(rows) == ["A", "B", "D"]
     cfg = loader.load_config()
-    lines = us_pages.value_lines_input({"eps": 10.0, "nc": 5.0, "v0": 136.0}, cfg, 0.10)
+    lines = us_screen.value_lines_input({"eps": 10.0, "nc": 5.0, "v0": 136.0}, cfg, 0.10)
     assert lines["model"] == "growth" and lines["buy_level"] > lines["v0"] > 0 and lines["call_level"] > lines["buy_level"]
-    assert us_pages.value_lines_input({"eps": -1.0}, cfg, 0.10)["model"] is None
+    assert us_screen.value_lines_input({"eps": -1.0}, cfg, 0.10)["model"] is None
 
 
 def producer(price=10.0, oe=1.0, nc=0.0, exp=1.0, **kw):
@@ -249,18 +212,10 @@ def test_metal_price_growth_from_the_price_history(monkeypatch):
 
 
 def test_quality_cell_shows_roe_and_price_to_book_for_lenders():
-    from valuescreen import html_report as H
+    from valuescreen.site import parts as H
     bank = {"quality_src": {"pb": 0.8, "fair_pb": 1.2, "no_growth_multiple": 12.0, "price": 150.0,
                             "asset_quality": {"bad_loans_ps": 3.0, "gross_npa": 0.016, "net_npa": 0.0042}}}
     cell = H.screen_quality(bank)
-    assert cell.startswith("ROE 10%<br>P/ABV 0.8") and "fair 1.2" in cell and "NPA 1.60% / 0.42%" in cell
-    assert H.screen_quality({"quality_src": {"cash_conversion": 0.55}}) == '<span class="neg">cash 55%</span>'
+    assert cell.startswith("ROE 10%\nP/ABV 0.8") and "fair 1.2" in cell and "NPA 1.60% / 0.42%" in cell
+    assert H.screen_quality({"quality_src": {"cash_conversion": 0.55}}) == "cash 55%"
     assert H.screen_quality({}) == "–"
-
-
-def test_cyclical_and_state_owned_show_as_pills_on_tiered_rows_only():
-    from valuescreen import html_report as H
-    row = {"tier": "shortlist", "flags": ["cyclical", "state-owned", "promoters 51% (< 60%)"]}
-    pills = H.screen_pills(row)
-    assert pills.count('class="pill"') == 2 and "cyclical" in pills and "state-owned" in pills
-    assert H.screen_pills(dict(row, tier="")) == ""

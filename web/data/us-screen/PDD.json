@@ -1,0 +1,92 @@
+{
+ "schema": 1,
+ "kind": "us-company",
+ "as_of": "2026-12-26",
+ "row": {
+  "ticker": "PDD",
+  "name": "PDD Holdings",
+  "yahoo": "PDD",
+  "cik": 1737806,
+  "sector": "Information Technology",
+  "industry": "EDP Services",
+  "indexes": [
+   "Nasdaq-100"
+  ],
+  "signal": "green",
+  "action": "Cheap",
+  "implied_growth": -0.23264513,
+  "price": 90.1299973,
+  "price_date": "2026-12-24",
+  "price_change_1y": -0.205483116,
+  "market_value_bn": 128.290719,
+  "eps": 9.70573475,
+  "basis": "12-month EPS",
+  "nc": 47.3881048,
+  "v0": 174.577941,
+  "mos": 0.483726312,
+  "pe": 9.28626216,
+  "roe": 0.21288,
+  "cash_conversion": null,
+  "pb": null,
+  "fair_pb": null,
+  "nonaccrual": null,
+  "nco_rate": null,
+  "fcf_yield": 0.126144556,
+  "debt_ebitda": null,
+  "share_change_3y": null,
+  "grade": "A",
+  "flags": [
+   "Yahoo figures – SEC figures end 2025-12-31"
+  ],
+  "source": "Yahoo",
+  "in_files": true,
+  "page": "us-screen/PDD"
+ },
+ "screen": {
+  "ticker": "PDD",
+  "name": "PDD Holdings",
+  "link": null,
+  "tier": "",
+  "missed": [
+   "growth",
+   "return"
+  ],
+  "guards": [
+   "not enough history"
+  ],
+  "flags": [],
+  "shown": true,
+  "price": 90.1299973,
+  "eps": 9.70573475,
+  "nc": 47.3881048,
+  "pe": 4.4037771,
+  "pe_trailing": 9.28626216,
+  "eps_cagr_5y": null,
+  "eps_cagr_3y": null,
+  "every_year_positive": false,
+  "growth_needed": -0.23264513,
+  "expected_return": null,
+  "assumed_growth": null,
+  "promoters": 0.0072500003,
+  "pledged": null,
+  "state_owned": false,
+  "cyclical": false,
+  "financial": false,
+  "extra": null,
+  "roe": null,
+  "de": null,
+  "quality": "–",
+  "signal": "green",
+  "action": "Cheap"
+ },
+ "screen_rules": {
+  "min_eps_cagr": 0.15,
+  "min_return": 0.1,
+  "years": 5
+ },
+ "eps_history": null,
+ "green_growth": 0.05,
+ "sec_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1737806&type=10-K",
+ "yahoo_url": "https://finance.yahoo.com/quote/PDD",
+ "chart": "us-screen/PDD.chart.json"
+}

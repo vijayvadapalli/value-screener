@@ -1,0 +1,544 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "tech",
+ "list_title": "Tech",
+ "as_of": "2026-12-26",
+ "ticker": "NVDA",
+ "display_ticker": "NVDA",
+ "name": "Nvidia",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "blue",
+ "action": "Would be buy – refresh data",
+ "meta": {
+  "period": "Q2-FY27 (Jul)",
+  "period_end": "2026-07-26",
+  "period_reported": "2026-08-26",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance NVDA"
+ },
+ "screener_url": null,
+ "flags": [
+  "STALE"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$141.83",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "$116.54",
+   "caption": "13.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−22%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $144.24",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+4.6%",
+   "caption": "a year for 5 years",
+   "tone": "blue"
+  }
+ ],
+ "headline": "At **$141.83** (24 Dec 2026) Nvidia is worth **$116.54** a share with no growth. The price needs earnings to grow **+4.6%** a year for 5 years – **Would be buy – refresh data**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 144.239908,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 116.539823,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 177.357743,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 263.056952,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 317.429741,
+   "kind": "sell"
+  }
+ ],
+ "price": 141.830002,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    80.8301142,
+    100.110096,
+    123.27095,
+    150.897504,
+    183.631553,
+    222.174534,
+    267.290193
+   ],
+   [
+    93.5431238,
+    116.539823,
+    144.239908,
+    177.357743,
+    216.677602,
+    263.056952,
+    317.429741
+   ],
+   [
+    106.256133,
+    132.96955,
+    165.208866,
+    203.817983,
+    249.723652,
+    303.93937,
+    367.569288
+   ]
+  ],
+  "gaps": [
+   [
+    -0.430091566,
+    -0.294154307,
+    -0.1308542,
+    0.0639321854,
+    0.294729962,
+    0.566484741,
+    0.884581466
+   ],
+   [
+    -0.340456021,
+    -0.178313323,
+    0.0169915121,
+    0.250495249,
+    0.527727558,
+    0.85473418,
+    1.23810009
+   ],
+   [
+    -0.250820475,
+    -0.0624723382,
+    0.164837224,
+    0.437058313,
+    0.760725154,
+    1.14298362,
+    1.59161872
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 10% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share ($)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      74.6020685
+     ],
+     [
+      -9.23728814,
+      77.2532059
+     ],
+     [
+      -8.47457627,
+      79.9869836
+     ],
+     [
+      -7.71186441,
+      82.8054156
+     ],
+     [
+      -6.94915254,
+      85.710549
+     ],
+     [
+      -6.18644068,
+      88.7044641
+     ],
+     [
+      -5.42372881,
+      91.7892749
+     ],
+     [
+      -4.66101695,
+      94.9671293
+     ],
+     [
+      -3.89830508,
+      98.2402092
+     ],
+     [
+      -3.13559322,
+      101.610731
+     ],
+     [
+      -2.37288136,
+      105.080946
+     ],
+     [
+      -1.61016949,
+      108.65314
+     ],
+     [
+      -0.847457627,
+      112.329634
+     ],
+     [
+      -0.0847457627,
+      116.112785
+     ],
+     [
+      0.677966102,
+      120.004987
+     ],
+     [
+      1.44067797,
+      124.008666
+     ],
+     [
+      2.20338983,
+      128.126288
+     ],
+     [
+      2.96610169,
+      132.360356
+     ],
+     [
+      3.72881356,
+      136.713406
+     ],
+     [
+      4.49152542,
+      141.188014
+     ],
+     [
+      5.25423729,
+      145.786794
+     ],
+     [
+      6.01694915,
+      150.512396
+     ],
+     [
+      6.77966102,
+      155.367508
+     ],
+     [
+      7.54237288,
+      160.354858
+     ],
+     [
+      8.30508475,
+      165.477209
+     ],
+     [
+      9.06779661,
+      170.737367
+     ],
+     [
+      9.83050847,
+      176.138174
+     ],
+     [
+      10.5932203,
+      181.682513
+     ],
+     [
+      11.3559322,
+      187.373305
+     ],
+     [
+      12.1186441,
+      193.213512
+     ],
+     [
+      12.8813559,
+      199.206135
+     ],
+     [
+      13.6440678,
+      205.354218
+     ],
+     [
+      14.4067797,
+      211.660843
+     ],
+     [
+      15.1694915,
+      218.129133
+     ],
+     [
+      15.9322034,
+      224.762253
+     ],
+     [
+      16.6949153,
+      231.563411
+     ],
+     [
+      17.4576271,
+      238.535854
+     ],
+     [
+      18.220339,
+      245.682872
+     ],
+     [
+      18.9830508,
+      253.007799
+     ],
+     [
+      19.7457627,
+      260.514008
+     ],
+     [
+      20.5084746,
+      268.204918
+     ],
+     [
+      21.2711864,
+      276.083989
+     ],
+     [
+      22.0338983,
+      284.154727
+     ],
+     [
+      22.7966102,
+      292.420679
+     ],
+     [
+      23.559322,
+      300.885437
+     ],
+     [
+      24.3220339,
+      309.552637
+     ],
+     [
+      25.0847458,
+      318.42596
+     ],
+     [
+      25.8474576,
+      327.50913
+     ],
+     [
+      26.6101695,
+      336.805919
+     ],
+     [
+      27.3728814,
+      346.320141
+     ],
+     [
+      28.1355932,
+      356.055658
+     ],
+     [
+      28.8983051,
+      366.016376
+     ],
+     [
+      29.6610169,
+      376.206249
+     ],
+     [
+      30.4237288,
+      386.629276
+     ],
+     [
+      31.1864407,
+      397.289503
+     ],
+     [
+      31.9491525,
+      408.191023
+     ],
+     [
+      32.7118644,
+      419.337975
+     ],
+     [
+      33.4745763,
+      430.734548
+     ],
+     [
+      34.2372881,
+      442.384976
+     ],
+     [
+      35.0,
+      454.293542
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 141.830002,
+    "label": "price $141.83",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 4.59925872,
+    "y": 141.830002,
+    "label": "needs +4.6%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "$8.82",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "$0.96",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "10% · 13.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "$116.54 / $177.36 / $263.06",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+4.6%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "16.0",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$3,444.3bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "STALE (would be BUY)",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: the latest reported earnings, annualised.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 10% (no-growth multiple 13.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS $8.82 × 13.1 (no-growth multiple at 10%) + $0.96 net cash = **$116.54**. To be worth $141.83, earnings must grow **+4.6%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.997342508,
+  "profit_growth": 1.96959955,
+  "eps_then": 0.177119145,
+  "eps_now": 7.96028511,
+  "profit_then": 4368000000.0,
+  "profit_now": 192879000000.0,
+  "price_growth": 0.762946767,
+  "price_change_1y": -0.248025018,
+  "pe_change": -0.838472266,
+  "pe_now": 15.234157,
+  "roe": 1.17364,
+  "base_label": "FY23",
+  "latest_label": "TTM Jul 26",
+  "years": 3.49623546,
+  "grade": "A",
+  "comment": "Profits +197%/yr vs price +76%/yr – P/E down 84% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "STALE: results are 153 days old (limit 100); newer results were due 2026-11-17 - refresh the file",
+  "Equity gains stripped at an ASSUMED 21% tax",
+  "$42.8bn of marketable equity stakes not counted as cash",
+  "Next report confirmed: Q3 FY27 results 17 Nov 2026"
+ ],
+ "sources": [
+  "Nvidia Q2 FY2027 release",
+  "Value vs Price – tech, chips & energy report, 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "MU",
+  "next": "ORCL"
+ },
+ "chart": "lists/tech/NVDA.chart.json"
+}

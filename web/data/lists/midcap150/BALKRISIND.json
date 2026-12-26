@@ -1,0 +1,594 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "BALKRISIND",
+ "display_ticker": "BALKRISIND",
+ "name": "Balkrishna Industries Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance BALKRISIND.NS"
+ },
+ "screener_url": "https://www.screener.in/company/BALKRISIND/consolidated/",
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹2,267.30",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹637.71",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹846.38",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+26.3%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹2,267.30** (24 Dec 2026) Balkrishna Industries Ltd. is worth **₹637.71** a share with no growth. The price needs earnings to grow **+26.3%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 846.382268,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 637.714751,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 1095.7377,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 1740.59602,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 2149.53754,
+   "kind": "sell"
+  }
+ ],
+ "price": 2267.3,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    369.066274,
+    514.541134,
+    689.178051,
+    897.365361,
+    1143.91862,
+    1434.10065,
+    1773.64149
+   ],
+   [
+    464.375671,
+    637.714751,
+    846.382268,
+    1095.7377,
+    1391.66476,
+    1740.59602,
+    2149.53754
+   ],
+   [
+    559.685068,
+    760.888368,
+    1003.58648,
+    1294.11005,
+    1639.4109,
+    2047.0914,
+    2525.43359
+   ]
+  ],
+  "gaps": [
+   [
+    -0.837222126,
+    -0.773059968,
+    -0.696035791,
+    -0.604214105,
+    -0.49547099,
+    -0.367485271,
+    -0.217729682
+   ],
+   [
+    -0.795185608,
+    -0.718733846,
+    -0.626700363,
+    -0.516721341,
+    -0.386201753,
+    -0.232304494,
+    -0.0519395138
+   ],
+   [
+    -0.75314909,
+    -0.664407724,
+    -0.557364934,
+    -0.429228578,
+    -0.276932517,
+    -0.0971237168,
+    0.113850655
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      321.505138
+     ],
+     [
+      -9.23728814,
+      341.509391
+     ],
+     [
+      -8.47457627,
+      362.134601
+     ],
+     [
+      -7.71186441,
+      383.39588
+     ],
+     [
+      -6.94915254,
+      405.308588
+     ],
+     [
+      -6.18644068,
+      427.888333
+     ],
+     [
+      -5.42372881,
+      451.150978
+     ],
+     [
+      -4.66101695,
+      475.112637
+     ],
+     [
+      -3.89830508,
+      499.789683
+     ],
+     [
+      -3.13559322,
+      525.198745
+     ],
+     [
+      -2.37288136,
+      551.356713
+     ],
+     [
+      -1.61016949,
+      578.280738
+     ],
+     [
+      -0.847457627,
+      605.988237
+     ],
+     [
+      -0.0847457627,
+      634.496891
+     ],
+     [
+      0.677966102,
+      663.824652
+     ],
+     [
+      1.44067797,
+      693.98974
+     ],
+     [
+      2.20338983,
+      725.010648
+     ],
+     [
+      2.96610169,
+      756.906143
+     ],
+     [
+      3.72881356,
+      789.69527
+     ],
+     [
+      4.49152542,
+      823.39735
+     ],
+     [
+      5.25423729,
+      858.031986
+     ],
+     [
+      6.01694915,
+      893.619063
+     ],
+     [
+      6.77966102,
+      930.178752
+     ],
+     [
+      7.54237288,
+      967.731508
+     ],
+     [
+      8.30508475,
+      1006.29808
+     ],
+     [
+      9.06779661,
+      1045.89949
+     ],
+     [
+      9.83050847,
+      1086.55708
+     ],
+     [
+      10.5932203,
+      1128.29247
+     ],
+     [
+      11.3559322,
+      1171.12758
+     ],
+     [
+      12.1186441,
+      1215.08462
+     ],
+     [
+      12.8813559,
+      1260.18612
+     ],
+     [
+      13.6440678,
+      1306.4549
+     ],
+     [
+      14.4067797,
+      1353.91408
+     ],
+     [
+      15.1694915,
+      1402.5871
+     ],
+     [
+      15.9322034,
+      1452.4977
+     ],
+     [
+      16.6949153,
+      1503.66994
+     ],
+     [
+      17.4576271,
+      1556.12817
+     ],
+     [
+      18.220339,
+      1609.89709
+     ],
+     [
+      18.9830508,
+      1665.00169
+     ],
+     [
+      19.7457627,
+      1721.46729
+     ],
+     [
+      20.5084746,
+      1779.31953
+     ],
+     [
+      21.2711864,
+      1838.58436
+     ],
+     [
+      22.0338983,
+      1899.28809
+     ],
+     [
+      22.7966102,
+      1961.45732
+     ],
+     [
+      23.559322,
+      2025.11899
+     ],
+     [
+      24.3220339,
+      2090.30039
+     ],
+     [
+      25.0847458,
+      2157.02912
+     ],
+     [
+      25.8474576,
+      2225.33312
+     ],
+     [
+      26.6101695,
+      2295.24068
+     ],
+     [
+      27.3728814,
+      2366.78042
+     ],
+     [
+      28.1355932,
+      2439.9813
+     ],
+     [
+      28.8983051,
+      2514.87262
+     ],
+     [
+      29.6610169,
+      2591.48404
+     ],
+     [
+      30.4237288,
+      2669.84555
+     ],
+     [
+      31.1864407,
+      2749.98751
+     ],
+     [
+      31.9491525,
+      2831.94061
+     ],
+     [
+      32.7118644,
+      2915.73592
+     ],
+     [
+      33.4745763,
+      3001.40483
+     ],
+     [
+      34.2372881,
+      3088.97912
+     ],
+     [
+      35.0,
+      3178.49092
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 2267.3,
+    "label": "price ₹2,267",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [
+   {
+    "x": 26.3074423,
+    "y": 2267.3,
+    "label": "needs +26.3%/yr",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   37.08,
+   38.06,
+   40.02,
+   49.64,
+   60.91,
+   74.25,
+   54.7,
+   76.12,
+   85.61,
+   64.3
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.632752613,
+   1.36991485,
+   1.4153637,
+   1.06586103,
+   1.80933226
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹72.36",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹73.72",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹71.00",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹238.99",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹637.71 / ₹1,095.74 / ₹1,740.60",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+26.3%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "34.6",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "123%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$4.7bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: cyclical: average of 12-month EPS 73.72 and 5-year average 71.00.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹72.36 (cyclical: average of 12-month EPS 73.72 and 5-year average 71.00) × 12.1 (no-growth multiple at 12%) − ₹238.99 net debt = **₹637.71**. To be worth ₹2,267.30, earnings must grow **+26.3%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": -0.0127347365,
+  "eps_then": 76.12,
+  "eps_now": 73.72,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": -0.00869701098,
+  "price_change_1y": -0.0138743489,
+  "pe_change": 0.0102544929,
+  "pe_now": 30.7555616,
+  "roe": 0.15,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "C",
+  "comment": "Profits -1%/yr vs price -1%/yr – P/E up 1% in 2 years. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹1,431 cr − total debt ₹6,052 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/BALKRISIND/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "AUROPHARMA",
+  "next": "BANKINDIA"
+ },
+ "chart": "lists/midcap150/BALKRISIND.chart.json"
+}

@@ -1,10 +1,10 @@
-"""The settings panel's JavaScript (valuescreen/assets/screen.js) must judge exactly as growth_screen.py does. Runs the
-page's own script in Node against random companies and many settings, and compares with Python. Skipped without Node."""
+"""The app's settings panel (web/src/lib/screen.ts) must judge exactly as growth_screen.py does. Node runs screen.ts as
+it is (type stripping) on the JSON the app reads (valuescreen/site/lists.py), against random companies and many
+settings, and the answers are compared with Python's. Skipped without Node."""
 import copy
 import datetime as dt
 import json
 import random
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -12,11 +12,19 @@ from pathlib import Path
 import pytest
 
 from valuescreen import growth_screen as G
-from valuescreen import html_report, loader
+from valuescreen import loader
+from valuescreen.site import lists, out, parts, schema
 
 NODE = shutil.which("node")
-SCRIPT = Path(__file__).resolve().parent.parent / "valuescreen" / "assets" / "screen.js"
+SCREEN_TS = Path(__file__).resolve().parent.parent / "web" / "src" / "lib" / "screen.ts"
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js is not installed")
+
+
+def run_ts(body: str, data: dict):
+    """Runs `body` in Node with S = screen.ts and `input` = data; `body` ends by writing JSON to stdout."""
+    prog = f"const S = require({json.dumps(str(SCREEN_TS))});\nconst input = JSON.parse(require('fs').readFileSync(0, 'utf8'));\n{body}"
+    res = subprocess.run([NODE, "-e", prog], input=json.dumps(data), capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
 
 
 def companies(n=300, seed=7):
@@ -72,28 +80,35 @@ def py_screen(items, base_cfg, st):
 
 
 def node(rows_json, rules, settings):
-    prog = f"""
-const S = require({json.dumps(str(SCRIPT))});
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const out = input.settings.map(st => {{
-  const s = Object.assign({{}}, input.rules, st);
-  return {{rows: S.screenAll(input.rows, s).map(r => [r.ticker, r.tier, r.missed, r.ret]), funnel: S.funnel(input.rows, s),
-          url: S.writeSettings(s, input.rules), back: S.readSettings('?' + S.writeSettings(s, input.rules), input.rules)}};
-}});
-process.stdout.write(JSON.stringify(out));"""
-    res = subprocess.run([NODE, "-e", prog], input=json.dumps({"rows": rows_json, "rules": rules, "settings": settings}),
-                         capture_output=True, text=True, check=True)
-    return json.loads(res.stdout)
+    return run_ts("""process.stdout.write(JSON.stringify(input.settings.map(st => {
+  const s = Object.assign({}, input.rules, st);
+  return {rows: S.screenAll(input.rows, s).map(r => [r.ticker, r.tier, r.missed, r.expected_return]),
+          funnel: S.funnel(input.rows, s).map(x => [x.label, x.n]),
+          url: S.writeSettings(s, input.rules), back: S.readSettings('?' + S.writeSettings(s, input.rules), input.rules)};
+})));""", {"rows": rows_json, "rules": rules, "settings": settings})
+
+
+def screen_data(rows, cfg, key="growth_screen", **kw):
+    """The growth screen as the app's JSON carries it (lists.growth_screen, cleaned as out.write cleans it)."""
+    return out.clean(lists.growth_screen(rows, cfg, key, panel=True, **kw))
 
 
 def embedded(rows, cfg):
-    """The JSON exactly as the page embeds it."""
-    html = html_report.screen_panel(rows, cfg["growth_screen"], lambda t: f"midcap150/{t}.html")
-    get = lambda i: json.loads(re.search(rf'<script type="application/json" id="{i}">(.*?)</script>', html, re.S).group(1))  # noqa: E731
-    return get("screen-data"), get("screen-rules")
+    """The rows and the starting rules the app's panel reads."""
+    d = screen_data(rows, cfg)
+    out.check(d, schema.GrowthScreen)
+    return d["rows"], d["panel_rules"]
 
 
-def test_javascript_judges_exactly_like_python():
+def backtest_ts(panel, rules, settings):
+    return run_ts("""process.stdout.write(JSON.stringify(input.settings.map(st =>
+  S.backtestAll(input.panel, Object.assign({}, input.rules, st)).map(b => ({
+    picks: b.picks.map(p => [p.ticker, p.expected_return]), picks_return: b.picks_return, screened: b.screened,
+    all: b.all_return, without: b.without_quality && b.without_quality.picks.map(p => p.ticker)})))));""",
+                  {"panel": panel, "rules": rules, "settings": settings})
+
+
+def test_the_app_judges_exactly_like_python():
     cfg = {"growth_screen": loader.load_config()["growth_screen"]}
     items = companies()
     data, rules = embedded(py_rows(items, cfg), cfg)
@@ -110,7 +125,7 @@ def test_javascript_judges_exactly_like_python():
         assert set(js) == set(py), st
         for t in py:
             assert js[t][0] == py[t][0] and js[t][1] == py[t][1], (st, t, js[t], py[t])
-            assert (js[t][2] is None) == (py[t][2] is None) and (py[t][2] is None or abs(js[t][2] - py[t][2]) < 1e-8)   # the page keeps 9 digits
+            assert (js[t][2] is None) == (py[t][2] is None) and (py[t][2] is None or abs(js[t][2] - py[t][2]) < 1e-8)
         # the funnel ends with exactly the shortlist
         assert res["funnel"][-1][1] == sum(1 for v in py.values() if v[0] == "shortlist")
         assert all(a[1] >= b[1] for a, b in zip(res["funnel"], res["funnel"][1:]))
@@ -121,9 +136,8 @@ def test_javascript_judges_exactly_like_python():
 
 def test_expected_return_matches_for_other_holding_years():
     cfg = loader.load_config()["growth_screen"]
-    prog = f"""const S = require({json.dumps(str(SCRIPT))});
-process.stdout.write(JSON.stringify([3, 5, 7, 10].map(y => S.expectedReturn(10, 5, 150, 0.24, {{haircut: 0.5, cap: 0.15, years: y, exit: 15}}))));"""
-    js = json.loads(subprocess.run([NODE, "-e", prog], capture_output=True, text=True, check=True).stdout)
+    js = run_ts("""process.stdout.write(JSON.stringify([3, 5, 7, 10].map(y =>
+  S.expectedReturn(10, 5, 150, 0.24, {haircut: 0.5, cap: 0.15, years: y, exit: 15}))));""", {})
     for years, (ret, assumed) in zip([3, 5, 7, 10], js):
         py_ret, py_assumed = G.expected_return(10, 5, 150, 0.24, dict(cfg, years=years, exit_multiple=15))
         assert abs(ret - py_ret) < 1e-12 and assumed == py_assumed
@@ -152,10 +166,9 @@ def us_rows(n=250, seed=11):
 def test_us_panel_judges_exactly_like_python():
     base = loader.load_config()
     rows = [G.evaluate_us(copy.deepcopy(r), base) for r in us_rows()]
-    html = html_report.screen_panel(rows, base["us_growth_screen"], lambda t: None, "us")
-    assert "Promoter rule" not in html and "government-owned" not in html and "Reset to the default rules" in html
-    get = lambda i: json.loads(re.search(rf'<script type="application/json" id="{i}">(.*?)</script>', html, re.S).group(1))  # noqa: E731
-    data, rules = get("screen-data"), get("screen-rules")
+    d = screen_data(rows, base, "us_growth_screen", owners="Insiders")
+    data, rules = d["rows"], d["panel_rules"]
+    assert d["market"] == "us" and rules["market"] == "us" and not rules["no_promoters"]
     rnd = random.Random(5)
     keys = ("pe", "growth", "ret", "exit", "cyc")
     settings = [{k: rules[k] for k in keys}] + [{"pe": rnd.choice([12, 15, 18, 22, 30]), "growth": rnd.choice([0.08, 0.12, 0.15, 0.2]),
@@ -221,91 +234,59 @@ def test_backtest_repicked_in_the_browser_matches_python(tmp_path):
     base["growth_screen"]["state_owned"] = state
     run = lambda cfg: [backtest.run_start(entries, cos, cfg, con, st, today, "^NSEI") for st in starts]  # noqa: E731
     results = run(base)
-    html = html_report.backtest_html(results, base, "Nifty 50", panel=True)
-    bt = json.loads(re.search(r'<script type="application/json" id="bt-data">(.*?)</script>', html, re.S).group(1))
-    rules = json.loads(re.search(r'id="screen-rules">(.*?)</script>',
-                                 html_report.screen_panel([], base["growth_screen"], lambda t: None), re.S).group(1))
+    panel = out.clean(lists.backtest_panel(results, base, None))
+    out.check(panel, schema.BacktestPanel)
+    rules = out.clean(parts.panel_rules([], base["growth_screen"]))
     rnd = random.Random(9)
     keys = ("pe", "growth", "ret", "exit", "promoters", "prule", "psu", "cyc")
     settings = [{k: rules[k] for k in keys}] + [
         {"pe": rnd.choice([10, 15, 20, 25, 35]), "growth": rnd.choice([0.05, 0.1, 0.2, 0.3]), "ret": rnd.choice([0.0, 0.08, 0.12, 0.2]),
          "exit": rnd.choice([10, 15, 20]), "promoters": rnd.choice([0.4, 0.6]), "prule": rnd.random() < 0.5,
          "psu": rnd.random() < 0.5, "cyc": rnd.random() < 0.5} for _ in range(25)]
-    prog = f"""const S = require({json.dumps(str(SCRIPT))});
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-process.stdout.write(JSON.stringify(input.settings.map(st => S.backtestAll(input.bt, Object.assign({{}}, input.rules, st)))));"""
-    js = json.loads(subprocess.run([NODE, "-e", prog], input=json.dumps({"bt": bt, "rules": rules, "settings": settings}),
-                                   capture_output=True, text=True, check=True).stdout)
-    assert sum(1 for b in bt["starts"] for r in b["rows"] if r.get("short")) > 5   # the one-year-short hold is covered
+    js = backtest_ts(panel, rules, settings)
+    assert sum(1 for b in panel["starts"] for r in b["rows"] if r["short_history"]) > 5   # the one-year-short hold is covered
     some = 0
     for st, res in zip(settings, js):
         cfg = copy.deepcopy(base)
         cfg["growth_screen"].update(max_pe=st["pe"], min_eps_cagr=st["growth"], min_return=st["ret"], exit_multiple=st["exit"])
         for b, j in zip(run(cfg), res):
-            out = lambda r: (st["cyc"] and r["cyclical"]) or (st["prule"] and r["promoters"] is not None and r["promoters"] < st["promoters"]) \
+            left_out = lambda r: (st["cyc"] and r["cyclical"]) or (st["prule"] and r["promoters"] is not None and r["promoters"] < st["promoters"]) \
                 or (st["psu"] and r["state_owned"])  # noqa: E731
-            picks = [r for r in b["picks"] if not out(r)]
-            assert [r["t"] for r in j["picks"]] == [r["ticker"] for r in picks], st
+            picks = [r for r in b["picks"] if not left_out(r)]
+            assert [t for t, _ in j["picks"]] == [r["ticker"] for r in picks], st
             mean = sum(r["total_return"] for r in picks) / len(picks) if picks else None
-            assert (j["picks_ret"] is None) == (mean is None) and (mean is None or abs(j["picks_ret"] - mean) < 1e-4)
-            for r, p in zip(j["picks"], picks):
-                assert abs(r["er"] - p["expected_return"]) < 1e-8
+            assert (j["picks_return"] is None) == (mean is None) and (mean is None or abs(j["picks_return"] - mean) < 1e-4)
+            for (_, er), p in zip(j["picks"], picks):
+                assert abs(er - p["expected_return"]) < 1e-8
             alls = [r["total_return"] for r in b["all_rows"] if not (st["cyc"] and r["cyclical"])]
             assert j["screened"] == len(alls) and abs(j["all"] - sum(alls) / len(alls)) < 1e-7
             some += len(picks)
     assert some > 20   # the settings did pick stocks
-    assert any("prom" not in r for b in bt["starts"] for r in b["rows"]) and any("prom" in r for b in bt["starts"] for r in b["rows"])
+    rows = [r for b in panel["starts"] for r in b["rows"]]
+    assert any(r["promoters"] is None for r in rows) and any(r["promoters"] is not None for r in rows)
 
 
-def test_funnel_sentence_and_near_misses_match_between_server_and_browser():
-    """At the default rules the page shows what the server wrote; once a slider moves, the browser writes the funnel
-    sentence and the near-miss line. Both must read the same at the defaults."""
+def test_funnel_and_near_misses_match_between_python_and_the_app():
+    """At the default rules the page shows what Python wrote; once a slider moves, the app counts again. Both must read
+    the same at the defaults, with the same words for each step."""
     cfg = {"growth_screen": loader.load_config()["growth_screen"]}
     rows = py_rows(companies(), cfg)
     data, rules = embedded(rows, cfg)
-    prog = f"""
-const S = require({json.dumps(str(SCRIPT))});
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const steps = S.funnel(input.rows, input.rules);
-const judged = S.screenAll(input.rows, input.rules);
-process.stdout.write(JSON.stringify({{steps, text: S.funnelText(steps),
-  near: judged.filter(r => r.tier === 'near miss').map(r => [r.ticker, S.shortOf(r)])}}));"""
-    res = json.loads(subprocess.run([NODE, "-e", prog], input=json.dumps({"rows": data, "rules": rules}),
-                                    capture_output=True, text=True, check=True).stdout)
-    steps = html_report.funnel_steps(rows, cfg["growth_screen"])
+    res = run_ts("""const judged = S.screenAll(input.rows, input.rules);
+process.stdout.write(JSON.stringify({steps: S.funnel(input.rows, input.rules).map(x => [x.label, x.n]), words: S.FUNNEL_WORDS,
+  near: judged.filter(r => r.tier === 'near miss').map(r => r.ticker)}));""", {"rows": data, "rules": rules})
+    steps = parts.funnel_steps(rows, cfg["growth_screen"])
     assert [list(x) for x in steps] == res["steps"]
     assert [label for label, _ in steps][-1] == "+ promoters"   # the promoter rule is on by default, government-owned off
-    assert html_report.funnel_text(steps) == res["text"]
-    assert res["text"].startswith(f"Of <b>{len(G.apply_filters(rows, cfg['growth_screen']))}</b> companies") and res["text"].endswith("– the shortlist.")
-    py_near = {r["ticker"]: html_report._short_of(r) for r in G.apply_filters(rows, cfg["growth_screen"]) if r["tier"] == "near miss"}
-    assert py_near and dict(res["near"]) == py_near
-
-
-def test_screen_section_reads_answer_first():
-    """The five rules folded under a summary, the panel open, the funnel sentence, the shortlist table, near misses on
-    one line, then the answer box."""
-    cfg = loader.load_config()
-    rows = sorted(py_rows(companies(60), {"growth_screen": cfg["growth_screen"]}), key=G.sort_key)
-    shown = G.apply_filters(rows, cfg["growth_screen"])
-    answer = html_report.answer_html(shown, [], "Index", below=True)
-    html = html_report.growth_screen_html(rows, cfg, panel=True, after=answer)
-    assert html.count("<li><b>") == 5 and '<details class="rules"><summary>The five rules <small>· Midcap 150 · P/E ≤ <b data-r="pe">15</b>' in html
-    assert all(f"<li><b>{k}.</b>" in html for k in ("Mid cap", "Cheap", "Growing", "Promoters", "Worth holding"))   # Dr. Gupta's five
-    assert 'promoters ≥ <b data-r="promoters">60%</b>' in html and "added by hand left out</span></h2>" in html
-    assert f'<p class="funnel">Of <b>{len(shown)}</b> companies' in html
-    assert '<p class="near"><b>Near misses:</b>' in html
-    assert '<details class="tweak" hidden open><summary>Change the rules</summary>' in html
-    assert html.index('class="funnel"') < html.index('class="screen-tables"') < html.index('id="answer"')
-    n = sum(1 for r in shown if r["tier"] == "shortlist")
-    assert (f"Today {n} stock" in answer) if n else ('class="nopass"' in html and "data-ans=\"today\"" not in answer)
-    near = sum(1 for r in shown if r["tier"] == "near miss")
-    assert f'{near} near miss{"" if near == 1 else "es"} of {len(shown)} <span>' in html
+    assert res["words"] == parts.FUNNEL_WORDS
+    py_near = {r["ticker"] for r in G.apply_filters(rows, cfg["growth_screen"]) if r["tier"] == "near miss"}
+    assert py_near and set(res["near"]) == py_near
 
 
 def test_default_switches_hold_back_from_the_shortlist():
-    """The panel's default switches (config default_filters: the promoter rule and the list only) apply on the server
-    too: no hand-added or low-promoter company on the shortlist; government-owned companies and cyclicals stay in; the
-    panel still gets every row with its own guards. A list with no promoter data starts with the promoter rule off."""
+    """The panel's default switches (config default_filters: the promoter rule and the list only) apply in Python too:
+    no hand-added or low-promoter company on the shortlist; government-owned companies and cyclicals stay in; the panel
+    still gets every row with its own guards. A list with no promoter data starts with the promoter rule off."""
     cfg = loader.load_config()
     s = cfg["growth_screen"]
     assert G.filters(s) == {"prule": True, "psu": False, "mid": True, "cyc": False}
@@ -319,6 +300,7 @@ def test_default_switches_hold_back_from_the_shortlist():
     assert held and all(r["tier"] == "" for r in held)
     data, rules = embedded(rows, {"growth_screen": s})
     assert len(data) == len(rows) and not any(g.startswith("promoters") for d in data for g in d["guards"])
+    assert {d["ticker"] for d in data if d["shown"]} == {r["ticker"] for r in shown}
     assert rules["prule"] and rules["mid"] and not rules["psu"] and not rules["cyc"] and rules["all"] is False
     no_data = [dict(r, promoters=None) for r in rows]   # the Nifty 50 files carry no promoter holding
     assert G.filters(s, no_data)["prule"] is False and len(G.apply_filters(no_data, s)) == len(shown)
@@ -327,51 +309,45 @@ def test_default_switches_hold_back_from_the_shortlist():
 
 def test_backtest_at_the_default_switches_matches_the_browser(tmp_path):
     """backtest.run applies the panel's default switches (with_filters): its picks and all-screened averages are what
-    the browser's backtestAll gives at the defaults, and bt-data still carries every stock for when a switch goes off."""
+    the app's backtestAll gives at the defaults, and the panel data still carries every stock for when a switch goes off."""
     from valuescreen import backtest
     con, cos, entries, starts, today, state = backtest_world(tmp_path)
     base = loader.load_config()
     base["growth_screen"]["state_owned"] = state
     s, f = base["growth_screen"], G.filters(base["growth_screen"])
     results = [backtest.with_filters(backtest.run_start(entries, cos, base, con, st, today, "^NSEI"), s, f) for st in starts]
-    html = html_report.backtest_html(results, base, "Nifty 50", panel=True, promoter_note=True)
-    assert "Promoter rule not applied before 2025: data not available." in html
+    d = out.clean(lists.backtest(results, base, "Nifty 50", panel=True, promoter_note=True))
+    out.check(d, schema.Backtest)
+    assert any("Promoter rule not applied before 2025: data not available." in n for n in d["notes"])
     so = sum(1 for b in results for r in b["picks"] if r["state_owned"])
-    assert (f'{so} of the {sum(len(b["picks"]) for b in results)} picks were government-owned' in html) if so else "bt-default" not in html
-    bt = json.loads(re.search(r'<script type="application/json" id="bt-data">(.*?)</script>', html, re.S).group(1))
-    rules = json.loads(re.search(r'id="screen-rules">(.*?)</script>', html_report.screen_panel([], s, lambda t: None), re.S).group(1))
-    prog = f"""const S = require({json.dumps(str(SCRIPT))});
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-process.stdout.write(JSON.stringify([S.backtestAll(input.bt, input.rules), S.backtestAll(input.bt, Object.assign({{}}, input.rules, {{cyc: false}}))]));"""
-    js, js_all = json.loads(subprocess.run([NODE, "-e", prog], input=json.dumps({"bt": bt, "rules": rules}),
-                                           capture_output=True, text=True, check=True).stdout)
+    assert (f'{so} of the {sum(len(b["picks"]) for b in results)} picks were government-owned' in " ".join(d["default_notes"])) \
+        if so else not d["default_notes"]
+    rules = out.clean(parts.panel_rules([], s))
+    js, js_all = backtest_ts(d["panel"], rules, [{}, {"cyc": False}])
     for b, j, j_all in zip(results, js, js_all):
-        assert [r["t"] for r in j["picks"]] == [r["ticker"] for r in b["picks"]]
+        assert [t for t, _ in j["picks"]] == [r["ticker"] for r in b["picks"]]
         assert j["screened"] == b["screened"] and abs(j["all"] - b["all_ret"]) < 1e-7
         assert j_all["screened"] == len(b["all_rows"])
     # every switch on: cyclicals and government-owned out of the picks, cyclicals out of all screened too
     on = {k: True for k in G.FILTERS}
     strict = [backtest.with_filters(backtest.run_start(entries, cos, base, con, st, today, "^NSEI"), s, on) for st in starts]
-    js_on = json.loads(subprocess.run([NODE, "-e", prog.replace("input.rules)", "Object.assign({}, input.rules, {psu: true, cyc: true}))", 1)],
-                                      input=json.dumps({"bt": bt, "rules": rules}), capture_output=True, text=True, check=True).stdout)[0]
+    js_on = backtest_ts(d["panel"], rules, [{"psu": True, "cyc": True}])[0]
     for b, j in zip(strict, js_on):
         assert not any(r["cyclical"] or r["state_owned"] for r in b["picks"])
-        assert [r["t"] for r in j["picks"]] == [r["ticker"] for r in b["picks"]]
+        assert [t for t, _ in j["picks"]] == [r["ticker"] for r in b["picks"]]
         assert j["screened"] == b["screened"] == sum(1 for r in b["all_rows"] if not r["cyclical"])
 
 
 def test_a_list_without_promoter_data_has_four_rules():
-    """The Nifty 50 files carry no promoter holding: the promoter rule is not listed, and the page says four rules."""
+    """The Nifty 50 files carry no promoter holding: the promoter rule is not counted, and the panel gets no promoter
+    controls."""
     cfg = loader.load_config()
     rows = [dict(r, promoters=None) for r in sorted(py_rows(companies(60), {"growth_screen": cfg["growth_screen"]}), key=G.sort_key)]
-    html = html_report.growth_screen_html(rows, cfg, panel=True, list_name="Nifty 50")
-    assert '<summary>The four rules <small>· Nifty 50 · P/E' in html and html.count("<li><b>") == 4
-    assert "<li><b>Promoters.</b>" not in html and "promoters ≥" not in html and '"rules_word":"four"' in html
-    assert "all four rules" in html_report.answer_html(rows, [], "Nifty 50", word="four") or not any(r["tier"] == "shortlist" for r in rows)
-    assert "five rules" not in re.sub(r"<script>.*?</script>", "", html, flags=re.S)
-    assert 'data-k="prule"' not in html and 'data-k="promoters"' not in html and '"no_promoters":true' in html   # no promoter controls
-    full = html_report.growth_screen_html(sorted(py_rows(companies(60), {"growth_screen": cfg["growth_screen"]}), key=G.sort_key), cfg, panel=True)
-    assert 'data-k="prule"' in full and 'data-k="promoters"' in full and '"no_promoters"' not in full
+    d = screen_data(rows, cfg, list_name="Nifty 50")
+    assert d["rules_word"] == "four" and d["panel_rules"]["rules_word"] == "four" and d["panel_rules"]["no_promoters"]
+    assert "+ promoters" not in [x["label"] for x in d["funnel"]]
+    full = screen_data(sorted(py_rows(companies(60), {"growth_screen": cfg["growth_screen"]}), key=G.sort_key), cfg)
+    assert full["rules_word"] == "five" and not full["panel_rules"]["no_promoters"]
 
 
 # ---- the quality check (Nifty 50): ROE and debt to equity from the yearly statements
@@ -390,6 +366,22 @@ def with_statements(items, seed=21):
                                          "net_profit": [e * rnd.uniform(-0.05, 0.35) for e in eq]}
         out.append((r, c, extra))
     return out
+
+
+def test_quality_figures_from_the_statements():
+    ba = {"years": ["Mar 2024", "Mar 2025", "Mar 2026"], "equity": [100.0, 120.0, 140.0], "borrowings": [50.0, 60.0, 70.0],
+          "net_profit": [10.0, 22.0, 26.0]}
+    q = G.quality_figures(ba)
+    assert q["quality_year"] == "Mar 2026" and q["roe"] == pytest.approx(26 / 130) and q["de"] == pytest.approx(0.5)
+    then = G.quality_figures(ba, known=lambda y: y != "Mar 2026")
+    assert then["quality_year"] == "Mar 2025" and then["roe"] == pytest.approx(22 / 110)
+    assert G.quality_figures(None)["roe"] is None and G.quality_figures(dict(ba, equity=[100.0, 120.0, -5.0]))["de"] is None
+    off = G.quality(loader.load_config()["growth_screen"])
+    assert not G.quality_on(off) and G.quality_guards({"roe": 0.01, "de": 9}, off) == []   # the Midcap 150: off
+    on = {"roe": 0.15, "roe_fin": 0.12, "de": 1.0, "fin": True}
+    assert G.quality_guards({"roe": 0.13, "de": 3.0, "financial": True}, on) == []          # a bank: its own bar, no debt limit
+    assert G.quality_guards({"roe": 0.13, "de": 1.5}, on) == ["ROE 13% (< 15%)", "debt/equity 1.5 (> 1.0)"]
+    assert G.quality_guards({"roe": 0.13, "de": 3.0, "financial": True}, dict(on, fin=False)) == ["ROE 13% (< 15%)", "debt/equity 3.0 (> 1.0)"]
 
 
 def test_quality_figures_from_the_statements():
@@ -432,9 +424,9 @@ def test_quality_check_in_the_browser_matches_python():
         assert js == py, st
         assert res["funnel"][-1][1] == sum(1 for v in py.values() if v == "shortlist")
         assert ("+ quality" in [label for label, _ in res["funnel"]]) == G.quality_on(G.quality(s2))
-    steps = html_report.funnel_steps(rows, s)
+    steps = parts.funnel_steps(rows, s)
     assert [list(x) for x in steps] == results[0]["funnel"] and steps[-1][0] == "+ quality"
-    assert "pass the quality check" in html_report.funnel_text(steps)
+    assert parts.FUNNEL_WORDS["+ quality"] == "pass the quality check"
 
 
 def test_backtest_quality_check_matches_the_browser(tmp_path):
@@ -455,18 +447,12 @@ def test_backtest_quality_check_matches_the_browser(tmp_path):
     results = [backtest.with_filters(backtest.run_start(entries, cos, cfg, con, st, today, "^NSEI"), s, G.filters(s)) for st in starts]
     assert all("without_quality" in b for b in results)
     assert sum(len(b["without_quality"]["picks"]) for b in results) > sum(len(b["picks"]) for b in results) > 0
-    html = html_report.backtest_html(results, cfg, "Nifty 50", panel=True)
-    assert "without the quality check" in html
-    bt = json.loads(re.search(r'<script type="application/json" id="bt-data">(.*?)</script>', html, re.S).group(1))
-    rules = json.loads(re.search(r'id="screen-rules">(.*?)</script>', html_report.screen_panel([], s, lambda t: None), re.S).group(1))
-    prog = f"""const S = require({json.dumps(str(SCRIPT))});
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-process.stdout.write(JSON.stringify(S.backtestAll(input.bt, input.rules)));"""
-    js = json.loads(subprocess.run([NODE, "-e", prog], input=json.dumps({"bt": bt, "rules": rules}), capture_output=True, text=True,
-                                   check=True).stdout)
+    d = out.clean(lists.backtest(results, cfg, "Nifty 50", panel=True))
+    assert all(b["without_quality_picks"] is not None for b in d["starts"])
+    js = backtest_ts(d["panel"], out.clean(parts.panel_rules([], s)), [{}])[0]
     for b, j in zip(results, js):
-        assert [r["t"] for r in j["picks"]] == [r["ticker"] for r in b["picks"]]
-        assert [r["t"] for r in j["without"]["picks"]] == [r["ticker"] for r in b["without_quality"]["picks"]]
+        assert [t for t, _ in j["picks"]] == [r["ticker"] for r in b["picks"]]
+        assert j["without"] == [r["ticker"] for r in b["without_quality"]["picks"]]
 
 
 def test_screener_balance_sheet_is_read_by_year():

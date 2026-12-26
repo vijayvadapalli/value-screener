@@ -1,0 +1,586 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "SBILIFE",
+ "display_ticker": "SBILIFE",
+ "name": "SBI Life Insurance Company Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance SBILIFE.NS"
+ },
+ "screener_url": "https://www.screener.in/company/SBILIFE/",
+ "flags": [
+  "insurer: earnings a weak guide"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹1,739.50",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹334.22",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹413.78",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+43.5%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹1,739.50** (24 Dec 2026) SBI Life Insurance Company Ltd. is worth **₹334.22** a share with no growth. The price needs earnings to grow **+43.5%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 413.775,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 334.224799,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 508.836634,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 754.675611,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 910.576158,
+   "kind": "sell"
+  }
+ ],
+ "price": 1739.5,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    231.80809,
+    287.267389,
+    353.844124,
+    433.211256,
+    527.204619,
+    637.83055,
+    767.273517
+   ],
+   [
+    268.142838,
+    334.224799,
+    413.775,
+    508.836634,
+    621.652742,
+    754.675611,
+    910.576158
+   ],
+   [
+    304.477586,
+    381.182208,
+    473.705876,
+    584.462011,
+    716.100865,
+    871.520672,
+    1053.8788
+   ]
+  ],
+  "gaps": [
+   [
+    -0.866738667,
+    -0.834856344,
+    -0.796582855,
+    -0.75095645,
+    -0.696921748,
+    -0.633325352,
+    -0.558911459
+   ],
+   [
+    -0.845850625,
+    -0.80786157,
+    -0.762129922,
+    -0.707481096,
+    -0.642625615,
+    -0.566153716,
+    -0.476529947
+   ],
+   [
+    -0.824962583,
+    -0.780866796,
+    -0.72767699,
+    -0.664005742,
+    -0.588329483,
+    -0.49898208,
+    -0.394148434
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      213.676384
+     ],
+     [
+      -9.23728814,
+      221.302595
+     ],
+     [
+      -8.47457627,
+      229.165532
+     ],
+     [
+      -7.71186441,
+      237.270957
+     ],
+     [
+      -6.94915254,
+      245.624727
+     ],
+     [
+      -6.18644068,
+      254.23279
+     ],
+     [
+      -5.42372881,
+      263.101196
+     ],
+     [
+      -4.66101695,
+      272.236086
+     ],
+     [
+      -3.89830508,
+      281.643702
+     ],
+     [
+      -3.13559322,
+      291.330385
+     ],
+     [
+      -2.37288136,
+      301.302572
+     ],
+     [
+      -1.61016949,
+      311.566803
+     ],
+     [
+      -0.847457627,
+      322.129718
+     ],
+     [
+      -0.0847457627,
+      332.998056
+     ],
+     [
+      0.677966102,
+      344.178662
+     ],
+     [
+      1.44067797,
+      355.678481
+     ],
+     [
+      2.20338983,
+      367.504565
+     ],
+     [
+      2.96610169,
+      379.664067
+     ],
+     [
+      3.72881356,
+      392.164247
+     ],
+     [
+      4.49152542,
+      405.012472
+     ],
+     [
+      5.25423729,
+      418.216215
+     ],
+     [
+      6.01694915,
+      431.783057
+     ],
+     [
+      6.77966102,
+      445.720687
+     ],
+     [
+      7.54237288,
+      460.036903
+     ],
+     [
+      8.30508475,
+      474.739614
+     ],
+     [
+      9.06779661,
+      489.83684
+     ],
+     [
+      9.83050847,
+      505.336711
+     ],
+     [
+      10.5932203,
+      521.24747
+     ],
+     [
+      11.3559322,
+      537.577474
+     ],
+     [
+      12.1186441,
+      554.335194
+     ],
+     [
+      12.8813559,
+      571.529213
+     ],
+     [
+      13.6440678,
+      589.168233
+     ],
+     [
+      14.4067797,
+      607.261071
+     ],
+     [
+      15.1694915,
+      625.816659
+     ],
+     [
+      15.9322034,
+      644.844049
+     ],
+     [
+      16.6949153,
+      664.352411
+     ],
+     [
+      17.4576271,
+      684.351035
+     ],
+     [
+      18.220339,
+      704.84933
+     ],
+     [
+      18.9830508,
+      725.856826
+     ],
+     [
+      19.7457627,
+      747.383175
+     ],
+     [
+      20.5084746,
+      769.438151
+     ],
+     [
+      21.2711864,
+      792.031652
+     ],
+     [
+      22.0338983,
+      815.1737
+     ],
+     [
+      22.7966102,
+      838.87444
+     ],
+     [
+      23.559322,
+      863.144145
+     ],
+     [
+      24.3220339,
+      887.993213
+     ],
+     [
+      25.0847458,
+      913.432169
+     ],
+     [
+      25.8474576,
+      939.471666
+     ],
+     [
+      26.6101695,
+      966.122486
+     ],
+     [
+      27.3728814,
+      993.39554
+     ],
+     [
+      28.1355932,
+      1021.30187
+     ],
+     [
+      28.8983051,
+      1049.85265
+     ],
+     [
+      29.6610169,
+      1079.05917
+     ],
+     [
+      30.4237288,
+      1108.93289
+     ],
+     [
+      31.1864407,
+      1139.48537
+     ],
+     [
+      31.9491525,
+      1170.7283
+     ],
+     [
+      32.7118644,
+      1202.67354
+     ],
+     [
+      33.4745763,
+      1235.33305
+     ],
+     [
+      34.2372881,
+      1268.71895
+     ],
+     [
+      35.0,
+      1302.84348
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 1739.5,
+    "label": "price ₹1,740",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   9.55,
+   11.5,
+   13.27,
+   14.22,
+   14.56,
+   15.05,
+   17.19,
+   18.91,
+   24.08,
+   24.63
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   14.5099602,
+   16.6507844,
+   15.375924,
+   10.5872358,
+   13.9769231
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹27.59",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹26.47",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹19.97",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹0.00",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹334.22 / ₹508.84 / ₹754.68",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+43.5%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "63.1",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ book (fair = 5-yr ROE × no-growth multiple)",
+   "value": "8.49 · fair 1.70",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$18.6bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: financial: average of 12-month EPS 26.47 and book value 205.00 × 5-year ROE 14.0% = 28.70.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), with no net-cash adjustment for a financial.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹27.59 (financial: average of 12-month EPS 26.47 and book value 205.00 × 5-year ROE 14.0% = 28.70) × 12.1 (no-growth multiple at 12%) + ₹0.00 net cash = **₹334.22**. To be worth ₹1,739.50, earnings must grow **+43.5%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.12,
+  "profit_growth": 0.13,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 1721.0,
+  "profit_now": 2656.0,
+  "price_growth": 0.07,
+  "price_change_1y": -0.14,
+  "pe_change": -0.15098375,
+  "pe_now": 65.7,
+  "roe": 0.14,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "B",
+  "comment": "Profits +13%/yr vs price +7%/yr – P/E down 15% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/SBILIFE/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash not yet added – set balance from StockAnalysis (cash & short-term investments − total debt incl. leases)"
+ ],
+ "sources": [
+  "Screener.in standalone page, fetched 12 Nov 2026: https://www.screener.in/company/SBILIFE/"
+ ],
+ "neighbours": {
+  "previous": "RELIANCE",
+  "next": "SBIN"
+ },
+ "chart": "lists/nifty50/SBILIFE.chart.json"
+}

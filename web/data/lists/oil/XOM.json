@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "oil",
+ "list_title": "Oil",
+ "as_of": "2026-12-26",
+ "ticker": "XOM",
+ "display_ticker": "XOM",
+ "name": "ExxonMobil Holdings Corporation",
+ "model": "cashflow",
+ "model_label": "Cash-flow (oil & gas)",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "TTM Sep 26",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance XOM"
+ },
+ "screener_url": null,
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$160.16",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "$92.75–$122.19",
+   "caption": "10x–13x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−73%",
+   "caption": "at 10x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $74.20",
+   "caption": "20% margin at the cautious multiple",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **$160.16** (24 Dec 2026) ExxonMobil Holdings Corporation is worth **$92.75–$122.19** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−73%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 74.1965012,
+   "kind": "buy"
+  },
+  {
+   "label": "10x cautious",
+   "value": 92.7456265,
+   "kind": "value"
+  },
+  {
+   "label": "13x fair",
+   "value": 122.194404,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 239.989513,
+   "kind": "sell"
+  }
+ ],
+ "price": 160.160004,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by multiple (no metal re-pricing)",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "at today's prices"
+  ],
+  "values": [
+   [
+    92.7456265
+   ],
+   [
+    112.378145
+   ],
+   [
+    141.826922
+   ],
+   [
+    190.908217
+   ],
+   [
+    239.989513
+   ]
+  ],
+  "gaps": [
+   [
+    -0.420918929
+   ],
+   [
+    -0.298338274
+   ],
+   [
+    -0.114467291
+   ],
+   [
+    0.191984347
+   ],
+   [
+    0.498435984
+   ]
+  ]
+ },
+ "curve": null,
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "$9.82",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "$9.82",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−$5.42",
+   "bold": false
+  },
+  {
+   "label": "Value at 10x / 13x / 25x",
+   "value": "$92.75 / $122.19 / $239.99",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "16.9x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 10x",
+   "value": "−73%",
+   "bold": true
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**No re-pricing to spot**: earnings stay at the company's own realised prices.",
+  "**Value** = owner earnings × 10 (cautious) and × 13 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (63,290 − 23,248) × 1 ÷ 4,079.2m shares = **$9.82** a share. × 10 − $5.42 net debt = **$92.75** (cautious); × 13 = **$122.19** (fair). Price $160.16.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.0554623837,
+  "profit_growth": 0.0315158023,
+  "eps_then": 9.06824477,
+  "eps_now": 9.875652,
+  "profit_then": 36010000000.0,
+  "profit_now": 40622000000.0,
+  "price_growth": 0.186990677,
+  "price_change_1y": 0.343398776,
+  "pe_change": 0.470951588,
+  "pe_now": 16.194136,
+  "roe": 0.15528,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "D",
+  "comment": "Profits +3%/yr vs price +19%/yr – P/E up 47% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "DRAFT from Yahoo's statements (TTM Sep 26; normal basis FY22–FY25), not checked against the filings",
+  "Owner earnings = operating cash flow excluding working-capital moves − all capex (growth capex included, so conservative)",
+  "Valued on the 4-year average ('normal' oil and gas prices), not the latest twelve months – prices in 2026 include a spike",
+  "Balance sheet at 2026-09-30"
+ ],
+ "sources": [
+  "Yahoo Finance cash-flow statements and balance sheet via yfinance, fetched 2026-11-13 (unverified draft)"
+ ],
+ "neighbours": {
+  "previous": "WCP",
+  "next": null
+ },
+ "chart": "lists/oil/XOM.chart.json"
+}

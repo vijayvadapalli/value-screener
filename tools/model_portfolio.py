@@ -8,8 +8,8 @@ Run the screens first so their figures are current (each caches its own day):
     python tools/screen_us.py                         # S&P 500 / Nasdaq-100, fills the price database
     python tools/screen_miners.py                     # miners from the ETF holdings
 
-Writes output/model/Model_<profile>_<date>.html and copies each to reports/model-portfolio.html and
-reports/model-resources.html. Method: valuescreen/model_portfolio.py. Educational framework, not investment advice.
+Writes the page data to web/data/model/<profile>.json (the app in web/ shows it at
+/model/<profile>). Method: valuescreen/model_portfolio.py. Educational framework, not investment advice.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from valuescreen import engine, factsdb, loader  # noqa: E402
 from valuescreen import miner_screen as ms  # noqa: E402
 from valuescreen import model_portfolio as mp  # noqa: E402
 from valuescreen import us_screen as us  # noqa: E402
+from valuescreen.site import out as site_out, portfolios as site_portfolios  # noqa: E402
 
 LISTS = ("core", "oil", "tech")   # lists whose companies have full files in data/companies
 FRESH_DAYS = 5                    # database closes older than this are fetched again
@@ -122,19 +123,16 @@ def main():
         if c["reasons"]:
             c.update(momentum_score=0.0, entry="third", vol=0.4)
     print(f"{len(candidates)} candidates, {len(live) - len(mp.ETFS)} pass value and quality")
-    out = loader.output_folder("model")
     for name in args.profile or list(mp.PROFILES):
         result = mp.build(candidates, name)
         risk = mp.portfolio_risk(result["holdings"], {c["key"]: closes.get(c["yahoo"]) for c in result["holdings"]})
-        path = mp.report(result, risk, out / f"Model_{name}_{today:%d%b%Y}.html", today, notes)
-        published = loader.publish(path, mp.PROFILES[name]["file"], ".html")
+        site_out.pages(f"model portfolio {name}", site_portfolios.write_portfolio, result, risk, today, notes)
         print(f"\n{mp.PROFILES[name]['title']} – {len(result['holdings'])} positions")
         for c in result["holdings"]:
             print(f"  {c['ticker']:9} {mp.SLEEVE_NAMES[c['sleeve']][:18]:18} {c['weight']*100:5.1f}%  {c.get('entry', ''):5}  "
                   f"score {c['score']:.2f}  {c['value_text']}")
         if risk:
             print(f"  past year of today's mix: volatility {risk['vol']*100:.0f}%, worst fall {risk['max_fall']*100:.0f}%")
-        print(f"Report: {published}")
     return 0
 
 

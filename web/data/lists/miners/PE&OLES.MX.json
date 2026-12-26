@@ -1,0 +1,834 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "miners",
+ "list_title": "Miners",
+ "as_of": "2026-12-26",
+ "ticker": "PE&OLES.MX",
+ "display_ticker": "PE&OLES.MX",
+ "name": "Industrias Peñoles, S.A.B. de C.V.",
+ "model": "producer",
+ "model_label": "Producer / royalty – owner earnings",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "Q3-2026",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-10-26",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance PE&OLES.MX"
+ },
+ "screener_url": null,
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "MXN 702.02",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "MXN 370.92–MXN 447.79",
+   "caption": "12x–15x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−89%",
+   "caption": "at 12x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ MXN 296.73",
+   "caption": "20% margin at 12x",
+   "tone": "green"
+  },
+  {
+   "label": "silver priced in",
+   "value": "55",
+   "caption": "at 15x · 63 at 12x",
+   "tone": "grey"
+  }
+ ],
+ "headline": "At **MXN 702.02** (24 Dec 2026) Industrias Peñoles, S.A.B. de C.V. is worth **MXN 370.92–MXN 447.79** a share (12–15x owner earnings, re-priced to silver at 42, plus net cash). Margin of safety at 12x: **−89%** – **Watch / hold**. The price already assumes about **55–63** silver (at 15x / 12x).",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 296.732717,
+   "kind": "buy"
+  },
+  {
+   "label": "12x cautious",
+   "value": 370.915897,
+   "kind": "value"
+  },
+  {
+   "label": "15x fair",
+   "value": 447.793902,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 704.053918,
+   "kind": "sell"
+  }
+ ],
+ "price": 702.02002,
+ "price_ccy": "MXN",
+ "heat": {
+  "title": "Value by silver price and multiple",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "silver 32",
+   "silver 38",
+   "silver 42",
+   "silver 49",
+   "silver 55"
+  ],
+  "values": [
+   [
+    48.0886105,
+    211.03378,
+    319.663894,
+    482.609063,
+    645.554233
+   ],
+   [
+    45.0255572,
+    240.559761,
+    370.915897,
+    566.450101,
+    761.984304
+   ],
+   [
+    40.4309772,
+    284.848732,
+    447.793902,
+    692.211656,
+    936.629411
+   ],
+   [
+    32.7733439,
+    358.663684,
+    575.92391,
+    901.81425,
+    1227.70459
+   ],
+   [
+    25.1157105,
+    432.478635,
+    704.053918,
+    1111.41684,
+    1518.77977
+   ]
+  ],
+  "gaps": [
+   [
+    -0.931499659,
+    -0.699390652,
+    -0.544651314,
+    -0.312542307,
+    -0.0804332992
+   ],
+   [
+    -0.935862859,
+    -0.65733205,
+    -0.471644844,
+    -0.193114035,
+    0.0854167733
+   ],
+   [
+    -0.942407658,
+    -0.594244147,
+    -0.36213514,
+    -0.0139716287,
+    0.334191882
+   ],
+   [
+    -0.953315656,
+    -0.489097642,
+    -0.179618965,
+    0.284599049,
+    0.748817064
+   ],
+   [
+    -0.964223655,
+    -0.383951137,
+    0.00289720882,
+    0.583169727,
+    1.16344225
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share against the silver price",
+  "x_label": "Silver price (US$)",
+  "y_label": "Per share (MXN)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "12x cautious",
+    "points": [
+     [
+      23.3331999,
+      61.3238858
+     ],
+     [
+      24.0522507,
+      72.9846019
+     ],
+     [
+      24.7713016,
+      84.6453179
+     ],
+     [
+      25.4903524,
+      96.306034
+     ],
+     [
+      26.2094033,
+      107.96675
+     ],
+     [
+      26.9284541,
+      119.627466
+     ],
+     [
+      27.6475049,
+      131.288182
+     ],
+     [
+      28.3665558,
+      142.948898
+     ],
+     [
+      29.0856066,
+      154.609614
+     ],
+     [
+      29.8046575,
+      166.27033
+     ],
+     [
+      30.5237083,
+      177.931046
+     ],
+     [
+      31.2427592,
+      189.591762
+     ],
+     [
+      31.96181,
+      201.252478
+     ],
+     [
+      32.6808609,
+      212.913194
+     ],
+     [
+      33.3999117,
+      224.57391
+     ],
+     [
+      34.1189625,
+      236.234627
+     ],
+     [
+      34.8380134,
+      247.895343
+     ],
+     [
+      35.5570642,
+      259.556059
+     ],
+     [
+      36.2761151,
+      271.216775
+     ],
+     [
+      36.9951659,
+      282.877491
+     ],
+     [
+      37.7142168,
+      294.538207
+     ],
+     [
+      38.4332676,
+      306.198923
+     ],
+     [
+      39.1523184,
+      317.859639
+     ],
+     [
+      39.8713693,
+      329.520355
+     ],
+     [
+      40.5904201,
+      341.181071
+     ],
+     [
+      41.309471,
+      352.841787
+     ],
+     [
+      42.0285218,
+      364.502503
+     ],
+     [
+      42.7475727,
+      376.163219
+     ],
+     [
+      43.4666235,
+      387.823935
+     ],
+     [
+      44.1856744,
+      399.484651
+     ],
+     [
+      44.9047252,
+      411.145367
+     ],
+     [
+      45.623776,
+      422.806083
+     ],
+     [
+      46.3428269,
+      434.466799
+     ],
+     [
+      47.0618777,
+      446.127515
+     ],
+     [
+      47.7809286,
+      457.788231
+     ],
+     [
+      48.4999794,
+      469.448947
+     ],
+     [
+      49.2190303,
+      481.109663
+     ],
+     [
+      49.9380811,
+      492.77038
+     ],
+     [
+      50.6571319,
+      504.431096
+     ],
+     [
+      51.3761828,
+      516.091812
+     ],
+     [
+      52.0952336,
+      527.752528
+     ],
+     [
+      52.8142845,
+      539.413244
+     ],
+     [
+      53.5333353,
+      551.07396
+     ],
+     [
+      54.2523862,
+      562.734676
+     ],
+     [
+      54.971437,
+      574.395392
+     ],
+     [
+      55.6904879,
+      586.056108
+     ],
+     [
+      56.4095387,
+      597.716824
+     ],
+     [
+      57.1285895,
+      609.37754
+     ],
+     [
+      57.8476404,
+      621.038256
+     ],
+     [
+      58.5666912,
+      632.698972
+     ],
+     [
+      59.2857421,
+      644.359688
+     ],
+     [
+      60.0047929,
+      656.020404
+     ],
+     [
+      60.7238438,
+      667.68112
+     ],
+     [
+      61.4428946,
+      679.341836
+     ],
+     [
+      62.1619454,
+      691.002552
+     ],
+     [
+      62.8809963,
+      702.663268
+     ],
+     [
+      63.6000471,
+      714.323984
+     ],
+     [
+      64.319098,
+      725.9847
+     ],
+     [
+      65.0381488,
+      737.645417
+     ],
+     [
+      65.7571997,
+      749.306133
+     ]
+    ],
+    "tone": "blue",
+    "dashed": true
+   },
+   {
+    "label": "15x fair",
+    "points": [
+     [
+      23.3331999,
+      60.803888
+     ],
+     [
+      24.0522507,
+      75.379783
+     ],
+     [
+      24.7713016,
+      89.9556781
+     ],
+     [
+      25.4903524,
+      104.531573
+     ],
+     [
+      26.2094033,
+      119.107468
+     ],
+     [
+      26.9284541,
+      133.683363
+     ],
+     [
+      27.6475049,
+      148.259258
+     ],
+     [
+      28.3665558,
+      162.835153
+     ],
+     [
+      29.0856066,
+      177.411048
+     ],
+     [
+      29.8046575,
+      191.986943
+     ],
+     [
+      30.5237083,
+      206.562839
+     ],
+     [
+      31.2427592,
+      221.138734
+     ],
+     [
+      31.96181,
+      235.714629
+     ],
+     [
+      32.6808609,
+      250.290524
+     ],
+     [
+      33.3999117,
+      264.866419
+     ],
+     [
+      34.1189625,
+      279.442314
+     ],
+     [
+      34.8380134,
+      294.018209
+     ],
+     [
+      35.5570642,
+      308.594104
+     ],
+     [
+      36.2761151,
+      323.169999
+     ],
+     [
+      36.9951659,
+      337.745894
+     ],
+     [
+      37.7142168,
+      352.321789
+     ],
+     [
+      38.4332676,
+      366.897684
+     ],
+     [
+      39.1523184,
+      381.473579
+     ],
+     [
+      39.8713693,
+      396.049474
+     ],
+     [
+      40.5904201,
+      410.625369
+     ],
+     [
+      41.309471,
+      425.201264
+     ],
+     [
+      42.0285218,
+      439.777159
+     ],
+     [
+      42.7475727,
+      454.353055
+     ],
+     [
+      43.4666235,
+      468.92895
+     ],
+     [
+      44.1856744,
+      483.504845
+     ],
+     [
+      44.9047252,
+      498.08074
+     ],
+     [
+      45.623776,
+      512.656635
+     ],
+     [
+      46.3428269,
+      527.23253
+     ],
+     [
+      47.0618777,
+      541.808425
+     ],
+     [
+      47.7809286,
+      556.38432
+     ],
+     [
+      48.4999794,
+      570.960215
+     ],
+     [
+      49.2190303,
+      585.53611
+     ],
+     [
+      49.9380811,
+      600.112005
+     ],
+     [
+      50.6571319,
+      614.6879
+     ],
+     [
+      51.3761828,
+      629.263795
+     ],
+     [
+      52.0952336,
+      643.83969
+     ],
+     [
+      52.8142845,
+      658.415585
+     ],
+     [
+      53.5333353,
+      672.99148
+     ],
+     [
+      54.2523862,
+      687.567375
+     ],
+     [
+      54.971437,
+      702.143271
+     ],
+     [
+      55.6904879,
+      716.719166
+     ],
+     [
+      56.4095387,
+      731.295061
+     ],
+     [
+      57.1285895,
+      745.870956
+     ],
+     [
+      57.8476404,
+      760.446851
+     ],
+     [
+      58.5666912,
+      775.022746
+     ],
+     [
+      59.2857421,
+      789.598641
+     ],
+     [
+      60.0047929,
+      804.174536
+     ],
+     [
+      60.7238438,
+      818.750431
+     ],
+     [
+      61.4428946,
+      833.326326
+     ],
+     [
+      62.1619454,
+      847.902221
+     ],
+     [
+      62.8809963,
+      862.478116
+     ],
+     [
+      63.6000471,
+      877.054011
+     ],
+     [
+      64.319098,
+      891.629906
+     ],
+     [
+      65.0381488,
+      906.205801
+     ],
+     [
+      65.7571997,
+      920.781696
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": [
+   0,
+   1
+  ],
+  "hlines": [
+   {
+    "at": 702.02002,
+    "label": "price 702.02",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 42.4239998,
+    "label": "spot 42.42",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 54.9653569,
+    "y": 702.02002,
+    "label": "55",
+    "tone": "ink",
+    "square": false
+   },
+   {
+    "x": 62.8413308,
+    "y": 702.02002,
+    "label": "63",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dots: the silver price the share price assumes at 15x and 12x. Red squares: 12x value in the gold stress test."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "MXN 61.73",
+   "bold": false
+  },
+  {
+   "label": "Silver: 62.73 realised → 42.42 spot",
+   "value": "−27.44",
+   "bold": false
+  },
+  {
+   "label": "Gold: 4,262.18 realised → 3,646.70 spot",
+   "value": "−8.66",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "MXN 25.63",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "MXN 63.40",
+   "bold": false
+  },
+  {
+   "label": "Value at 12x / 15x / 25x",
+   "value": "MXN 370.92 / MXN 447.79 / MXN 704.05",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "24.9x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 12x",
+   "value": "−89%",
+   "bold": true
+  },
+  {
+   "label": "Silver price the share price assumes (15x / 12x)",
+   "value": "55 / 63",
+   "bold": false
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Stress: 12x value at gold $3,000",
+   "value": "MXN 261.75",
+   "bold": false
+  },
+  {
+   "label": "Stress: 12x value at gold $3,500",
+   "value": "MXN 346.15",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**Re-price to today's metals**: ounces / pounds sold × (spot − realised price) × (1 − royalty) × (1 − tax).",
+  "**Value** = owner earnings × 12 (cautious) and × 15 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (331) × 4 ÷ 397.5m shares in USDm, converted to MXN = **MXN 61.73** a share; re-priced to today's metals −36.10 → **MXN 25.63**. × 12 + MXN 63.40 net cash = **MXN 370.92** (cautious); × 15 = **MXN 447.79** (fair). Price MXN 702.02.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.272072578,
+  "profit_growth": 1.67104217,
+  "eps_then": 0.370060315,
+  "eps_now": 5.50977013,
+  "profit_then": 147090000.0,
+  "profit_now": 2190000000.0,
+  "price_growth": 0.460773696,
+  "price_change_1y": -0.267546549,
+  "pe_change": -0.809653463,
+  "pe_now": 7.2509,
+  "roe": 0.41327998,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "A",
+  "comment": "Profits +167%/yr vs price +46%/yr – P/E down 81% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Owner earnings = net income to Peñoles shareholders US$331.0m (D&A ~US$163m vs capex US$137.9m, so sustaining capex taken ≈ D&A)",
+  "Re-priced on ~75% of mine output (Peñoles owns ~75% of Fresnillo): 14.92 Moz silver and 155,283 oz gold produced; realised = Q3 averages $62.73 / $4,262 from the report",
+  "Royalty 7.5% (Mexican special mining right, applied to revenue as a proxy) and tax 30% ASSUMED",
+  "Cash and debt are consolidated (incl. Fresnillo's minority share), from Yahoo converted at the 3Q close MXN 17.84 – not reduced for minorities",
+  "Next report estimated from last year's February date",
+  "Holds ~75% of Fresnillo plc",
+  "Q3 refined output down (smelter maintenance)"
+ ],
+ "sources": [
+  "Peñoles 3Q26 report, 26 Oct 2026 (controlling net income US$331.0m; sales US$2,364.9m; EBITDA US$1,080.6m; cash US$3,608.4m)",
+  "https://www.penoles.com.mx/assets/files/reportes/BMV/informe/en/Informe_Director_3T26_Eng.pdf"
+ ],
+ "neighbours": {
+  "previous": "OGC",
+  "next": null
+ },
+ "chart": "lists/miners/PE&OLES.MX.chart.json"
+}

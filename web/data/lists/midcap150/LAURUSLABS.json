@@ -1,0 +1,584 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "LAURUSLABS",
+ "display_ticker": "LAURUSLABS",
+ "name": "Laurus Labs Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance LAURUSLABS.NS"
+ },
+ "screener_url": "https://www.screener.in/company/LAURUSLABS/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹2,916.00",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹252.59",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹324.11",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+64.1%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹2,916.00** (24 Dec 2026) Laurus Labs Ltd. is worth **₹252.59** a share with no growth. The price needs earnings to grow **+64.1%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 324.111484,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 252.592724,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 409.575632,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 630.594542,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 770.755266,
+   "kind": "sell"
+  }
+ ],
+ "price": 2916.0,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    160.516074,
+    210.376166,
+    270.231269,
+    341.585443,
+    426.089173,
+    525.546236,
+    641.920555
+   ],
+   [
+    193.182442,
+    252.592724,
+    324.111484,
+    409.575632,
+    511.001751,
+    630.594542,
+    770.755266
+   ],
+   [
+    225.84881,
+    294.809282,
+    377.991699,
+    477.565821,
+    595.914328,
+    735.642848,
+    899.589977
+   ]
+  ],
+  "gaps": [
+   [
+    -0.944953335,
+    -0.927854538,
+    -0.907328097,
+    -0.882858216,
+    -0.853878884,
+    -0.819771524,
+    -0.779862635
+   ],
+   [
+    -0.933750877,
+    -0.913376981,
+    -0.888850657,
+    -0.859541964,
+    -0.824759345,
+    -0.783746728,
+    -0.735680636
+   ],
+   [
+    -0.922548419,
+    -0.898899423,
+    -0.870373217,
+    -0.836225713,
+    -0.795639805,
+    -0.747721932,
+    -0.691498636
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      144.214958
+     ],
+     [
+      -9.23728814,
+      151.071221
+     ],
+     [
+      -8.47457627,
+      158.140311
+     ],
+     [
+      -7.71186441,
+      165.427407
+     ],
+     [
+      -6.94915254,
+      172.937775
+     ],
+     [
+      -6.18644068,
+      180.676762
+     ],
+     [
+      -5.42372881,
+      188.649807
+     ],
+     [
+      -4.66101695,
+      196.862433
+     ],
+     [
+      -3.89830508,
+      205.32025
+     ],
+     [
+      -3.13559322,
+      214.028959
+     ],
+     [
+      -2.37288136,
+      222.994348
+     ],
+     [
+      -1.61016949,
+      232.222295
+     ],
+     [
+      -0.847457627,
+      241.718771
+     ],
+     [
+      -0.0847457627,
+      251.489834
+     ],
+     [
+      0.677966102,
+      261.541639
+     ],
+     [
+      1.44067797,
+      271.880429
+     ],
+     [
+      2.20338983,
+      282.512543
+     ],
+     [
+      2.96610169,
+      293.444413
+     ],
+     [
+      3.72881356,
+      304.682567
+     ],
+     [
+      4.49152542,
+      316.233627
+     ],
+     [
+      5.25423729,
+      328.104311
+     ],
+     [
+      6.01694915,
+      340.301436
+     ],
+     [
+      6.77966102,
+      352.831913
+     ],
+     [
+      7.54237288,
+      365.702755
+     ],
+     [
+      8.30508475,
+      378.92107
+     ],
+     [
+      9.06779661,
+      392.49407
+     ],
+     [
+      9.83050847,
+      406.429063
+     ],
+     [
+      10.5932203,
+      420.733462
+     ],
+     [
+      11.3559322,
+      435.414778
+     ],
+     [
+      12.1186441,
+      450.480627
+     ],
+     [
+      12.8813559,
+      465.938727
+     ],
+     [
+      13.6440678,
+      481.7969
+     ],
+     [
+      14.4067797,
+      498.063072
+     ],
+     [
+      15.1694915,
+      514.745275
+     ],
+     [
+      15.9322034,
+      531.851648
+     ],
+     [
+      16.6949153,
+      549.390433
+     ],
+     [
+      17.4576271,
+      567.369982
+     ],
+     [
+      18.220339,
+      585.798756
+     ],
+     [
+      18.9830508,
+      604.685321
+     ],
+     [
+      19.7457627,
+      624.038355
+     ],
+     [
+      20.5084746,
+      643.866646
+     ],
+     [
+      21.2711864,
+      664.179092
+     ],
+     [
+      22.0338983,
+      684.984703
+     ],
+     [
+      22.7966102,
+      706.292601
+     ],
+     [
+      23.559322,
+      728.112021
+     ],
+     [
+      24.3220339,
+      750.45231
+     ],
+     [
+      25.0847458,
+      773.322932
+     ],
+     [
+      25.8474576,
+      796.733464
+     ],
+     [
+      26.6101695,
+      820.693599
+     ],
+     [
+      27.3728814,
+      845.213148
+     ],
+     [
+      28.1355932,
+      870.302035
+     ],
+     [
+      28.8983051,
+      895.970306
+     ],
+     [
+      29.6610169,
+      922.228124
+     ],
+     [
+      30.4237288,
+      949.08577
+     ],
+     [
+      31.1864407,
+      976.553647
+     ],
+     [
+      31.9491525,
+      1004.64228
+     ],
+     [
+      32.7118644,
+      1033.3623
+     ],
+     [
+      33.4745763,
+      1062.72449
+     ],
+     [
+      34.2372881,
+      1092.73972
+     ],
+     [
+      35.0,
+      1123.41902
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 2916.0,
+    "label": "price ₹2,916",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   3.6,
+   3.16,
+   1.76,
+   4.77,
+   18.33,
+   15.4,
+   14.67,
+   2.98,
+   6.64,
+   16.46
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.09495192,
+   1.25346784,
+   4.11111111,
+   1.68156425,
+   1.8247191
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹24.80",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹24.80",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹11.23",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹47.89",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹252.59 / ₹409.58 / ₹630.59",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+64.1%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "119.5",
+   "bold": false
+  },
+  {
+   "label": "Cash conversion (5 years)",
+   "value": "158%",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$16.8bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 24.80.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹24.80 (12-month EPS 24.80) × 12.1 (no-growth multiple at 12%) − ₹47.89 net debt = **₹252.59**. To be worth ₹2,916.00, earnings must grow **+64.1%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": 1.33423493,
+  "eps_then": 2.98,
+  "eps_now": 24.8,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": 1.23096752,
+  "price_change_1y": 1.68805298,
+  "pe_change": -0.106944521,
+  "pe_now": 117.580645,
+  "roe": 0.15,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "B",
+  "comment": "Profits +133%/yr vs price +123%/yr – P/E down 11% in 2 years. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹33 cr − total debt ₹2,625 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/LAURUSLABS/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "KPRMILL",
+  "next": "LENSKART"
+ },
+ "chart": "lists/midcap150/LAURUSLABS.chart.json"
+}

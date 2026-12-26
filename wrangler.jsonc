@@ -1,7 +1,14 @@
 {
+  // The site: the Svelte app in web/, built to static files from the page data in web/data/ (written by the Python
+  // runs). `wrangler deploy` – and Cloudflare's build on every push – runs build.command first, then uploads web/build/.
   "name": "value-screener",
   "compatibility_date": "2026-12-25",
+  "build": {
+    "command": "cd web && npm ci && npm run build"
+  },
   "assets": {
-    "directory": "./reports"
+    "directory": "./web/build",
+    // /core.html → /core, so links to the old report pages keep working
+    "html_handling": "auto-trailing-slash"
   }
 }

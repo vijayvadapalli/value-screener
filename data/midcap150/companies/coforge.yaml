@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 2288.0
+  value: 2180.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance COFORGE.NS
 shares_m: 443.502
 v2:

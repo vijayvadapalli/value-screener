@@ -13,9 +13,9 @@ balance:
   cash: 64496.8
   debt: 2710045.8
 price:
-  value: 319.4
+  value: 316.2
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance NTPC.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/NTPC/consolidated/'

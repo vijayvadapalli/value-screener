@@ -1,0 +1,573 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "midcap150",
+ "list_title": "Midcap 150",
+ "as_of": "2026-12-26",
+ "ticker": "GMRAIRPORT",
+ "display_ticker": "GMRAIRPORT",
+ "name": "GMR Airports Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance GMRAIRPORT.NS"
+ },
+ "screener_url": "https://www.screener.in/company/GMRAIRPORT/consolidated/",
+ "flags": [],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹92.33",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "−₹27.38",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "–",
+   "caption": "at no growth · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+92.2%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹92.33** (24 Dec 2026) GMR Airports Ltd. is worth **−₹27.38** a share with no growth. The price needs earnings to grow **+92.2%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": -25.9669901,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": -27.3800623,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": -24.2783839,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": -19.911478,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": -17.1421734,
+   "kind": "sell"
+  }
+ ],
+ "price": 92.33,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    -29.1993187,
+    -28.2141798,
+    -27.0315588,
+    -25.6217385,
+    -23.9521083,
+    -21.9870293,
+    -19.6876979
+   ],
+   [
+    -28.5538945,
+    -27.3800623,
+    -25.9669901,
+    -24.2783839,
+    -22.2744001,
+    -19.911478,
+    -17.1421734
+   ],
+   [
+    -27.9084703,
+    -26.5459449,
+    -24.9024213,
+    -22.9350294,
+    -20.5966919,
+    -17.8359268,
+    -14.5966489
+   ]
+  ],
+  "gaps": [
+   [
+    -1.31624953,
+    -1.30557977,
+    -1.29277113,
+    -1.27750177,
+    -1.25941848,
+    -1.23813527,
+    -1.21323186
+   ],
+   [
+    -1.30925912,
+    -1.29654568,
+    -1.28124109,
+    -1.26295228,
+    -1.2412477,
+    -1.21565556,
+    -1.18566201
+   ],
+   [
+    -1.30226871,
+    -1.28751159,
+    -1.26971105,
+    -1.24840279,
+    -1.22307692,
+    -1.19317586,
+    -1.15809216
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      -29.5213972
+     ],
+     [
+      -9.23728814,
+      -29.3859308
+     ],
+     [
+      -8.47457627,
+      -29.2462592
+     ],
+     [
+      -7.71186441,
+      -29.1022803
+     ],
+     [
+      -6.94915254,
+      -28.95389
+     ],
+     [
+      -6.18644068,
+      -28.8009826
+     ],
+     [
+      -5.42372881,
+      -28.6434506
+     ],
+     [
+      -4.66101695,
+      -28.481185
+     ],
+     [
+      -3.89830508,
+      -28.3140749
+     ],
+     [
+      -3.13559322,
+      -28.1420077
+     ],
+     [
+      -2.37288136,
+      -27.964869
+     ],
+     [
+      -1.61016949,
+      -27.7825426
+     ],
+     [
+      -0.847457627,
+      -27.5949106
+     ],
+     [
+      -0.0847457627,
+      -27.4018533
+     ],
+     [
+      0.677966102,
+      -27.2032491
+     ],
+     [
+      1.44067797,
+      -26.9989746
+     ],
+     [
+      2.20338983,
+      -26.7889046
+     ],
+     [
+      2.96610169,
+      -26.572912
+     ],
+     [
+      3.72881356,
+      -26.3508679
+     ],
+     [
+      4.49152542,
+      -26.1226413
+     ],
+     [
+      5.25423729,
+      -25.8880995
+     ],
+     [
+      6.01694915,
+      -25.647108
+     ],
+     [
+      6.77966102,
+      -25.39953
+     ],
+     [
+      7.54237288,
+      -25.1452271
+     ],
+     [
+      8.30508475,
+      -24.8840587
+     ],
+     [
+      9.06779661,
+      -24.6158825
+     ],
+     [
+      9.83050847,
+      -24.340554
+     ],
+     [
+      10.5932203,
+      -24.0579268
+     ],
+     [
+      11.3559322,
+      -23.7678524
+     ],
+     [
+      12.1186441,
+      -23.4701804
+     ],
+     [
+      12.8813559,
+      -23.1647583
+     ],
+     [
+      13.6440678,
+      -22.8514315
+     ],
+     [
+      14.4067797,
+      -22.5300434
+     ],
+     [
+      15.1694915,
+      -22.2004353
+     ],
+     [
+      15.9322034,
+      -21.8624465
+     ],
+     [
+      16.6949153,
+      -21.5159141
+     ],
+     [
+      17.4576271,
+      -21.160673
+     ],
+     [
+      18.220339,
+      -20.7965561
+     ],
+     [
+      18.9830508,
+      -20.4233941
+     ],
+     [
+      19.7457627,
+      -20.0410156
+     ],
+     [
+      20.5084746,
+      -19.649247
+     ],
+     [
+      21.2711864,
+      -19.2479123
+     ],
+     [
+      22.0338983,
+      -18.8368337
+     ],
+     [
+      22.7966102,
+      -18.4158309
+     ],
+     [
+      23.559322,
+      -17.9847214
+     ],
+     [
+      24.3220339,
+      -17.5433205
+     ],
+     [
+      25.0847458,
+      -17.0914413
+     ],
+     [
+      25.8474576,
+      -16.6288945
+     ],
+     [
+      26.6101695,
+      -16.1554886
+     ],
+     [
+      27.3728814,
+      -15.6710298
+     ],
+     [
+      28.1355932,
+      -15.1753219
+     ],
+     [
+      28.8983051,
+      -14.6681666
+     ],
+     [
+      29.6610169,
+      -14.1493629
+     ],
+     [
+      30.4237288,
+      -13.6187078
+     ],
+     [
+      31.1864407,
+      -13.0759957
+     ],
+     [
+      31.9491525,
+      -12.5210188
+     ],
+     [
+      32.7118644,
+      -11.9535667
+     ],
+     [
+      33.4745763,
+      -11.3734267
+     ],
+     [
+      34.2372881,
+      -10.7803838
+     ],
+     [
+      35.0,
+      -10.1742203
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 92.33,
+    "label": "price ₹92.33",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2017",
+   "Mar 2018",
+   "Mar 2019",
+   "Mar 2020",
+   "Mar 2021",
+   "Mar 2022",
+   "Mar 2023",
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   -0.94,
+   -2.26,
+   -5.93,
+   -4.02,
+   -4.63,
+   -1.7,
+   -0.3,
+   -0.93,
+   -0.37,
+   0.17
+  ],
+  "cash_conversion": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   10.3474576
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹0.49",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹0.49",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "−₹0.63",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−₹33.32",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "−₹27.38 / −₹24.28 / −₹19.91",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+92.2%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "256.4",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$10.4bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 0.49.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), plus net cash.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹0.49 (12-month EPS 0.49) × 12.1 (no-growth multiple at 12%) − ₹33.32 net debt = **−₹27.38**. To be worth ₹92.33, earnings must grow **+92.2%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": -0.93,
+  "eps_now": 0.49,
+  "profit_then": null,
+  "profit_now": null,
+  "price_growth": 0.0506643881,
+  "price_change_1y": -0.10428793,
+  "pe_change": null,
+  "pe_now": 188.428571,
+  "roe": null,
+  "base_label": "FY24",
+  "latest_label": "TTM Sep 26",
+  "years": 2.49965777,
+  "grade": "n/m",
+  "comment": "Not comparable: a loss or no profit at one end. Price +5%/yr. Expensive on the value report.",
+  "source": "v2",
+  "source_label": "Screener.in yearly and quarterly EPS in the company file, and the stored daily prices",
+  "page": null,
+  "report_ccy": "INR",
+  "unit": "m"
+ },
+ "notes": [
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price",
+  "Net cash derived from Yahoo's balance sheet (30 Sep 2026): cash & short-term investments ₹11,998 cr − total debt ₹47,408 cr (Yahoo's figure; usually includes leases) – check against the annual report"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 16 Nov 2026: https://www.screener.in/company/GMRAIRPORT/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "GLENMARK",
+  "next": "GODFRYPHLP"
+ },
+ "chart": "lists/midcap150/GMRAIRPORT.chart.json"
+}

@@ -1,0 +1,709 @@
+{
+ "schema": 1,
+ "kind": "list",
+ "list": "miners",
+ "title": "Miners",
+ "as_of": "2026-12-26",
+ "spot": {
+  "gold": 3646.69995,
+  "silver": 42.4239998,
+  "copper": 5.45499992,
+  "uranium": 92.0
+ },
+ "previous_run": "2026-12-25",
+ "counts": {
+  "green": 3,
+  "blue": 4,
+  "red": 0,
+  "grey": 0
+ },
+ "grades": {
+  "A": 6,
+  "B": 0,
+  "C": 0,
+  "D": 0,
+  "n/m": 1
+ },
+ "tabbed": false,
+ "company_pages": true,
+ "companies": [
+  {
+   "ticker": "2899.HK",
+   "display_ticker": "2899.HK",
+   "name": "Zijin Mining Group Company Limited",
+   "sector": "copper",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 24.9400005,
+   "price_ccy": "HKD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "HK$36.09–HK$45.84",
+   "value_basis": "12–15x",
+   "value_low": 36.0881382,
+   "margin_of_safety": 0.308914182,
+   "previous_margin_of_safety": 0.308914182,
+   "buy_level": 28.8705106,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **HK$24.94** (24 Dec 2026) Zijin Mining Group Company Limited is worth **HK$36.09–HK$45.84** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **+31%** – **Buy**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.41455435,
+   "profit_growth": 0.552258974,
+   "price_growth": 0.277547342,
+   "roe": 0.36134,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "6693.HK",
+   "display_ticker": "6693.HK",
+   "name": "Chifeng Jilong Gold Mining Group Limited",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 29.9799995,
+   "price_ccy": "HKD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "HK$26.60–HK$31.47",
+   "value_basis": "12–15x",
+   "value_low": 26.6038585,
+   "margin_of_safety": -0.126904188,
+   "previous_margin_of_safety": -0.126904188,
+   "buy_level": 21.2830868,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **HK$29.98** (24 Dec 2026) Chifeng Jilong Gold Mining Group Limited is worth **HK$26.60–HK$31.47** a share (12–15x owner earnings, plus net cash). Margin of safety at 12x: **−13%** – **Watch / hold**.",
+   "signal_caps": [],
+   "assumes": "–",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "n/m",
+   "pe_change": null,
+   "profit_growth": 0.594360496,
+   "price_growth": null,
+   "roe": 0.23296,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "BTG",
+   "display_ticker": "BTG",
+   "name": "B2Gold Corp.",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 4.9000001,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$3.07–$3.89",
+   "value_basis": "12–15x",
+   "value_low": 3.07374389,
+   "margin_of_safety": -0.594147159,
+   "previous_margin_of_safety": -0.594147159,
+   "buy_level": 2.45899511,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$4.90** (24 Dec 2026) B2Gold Corp. is worth **$3.07–$3.89** a share (12–15x owner earnings, re-priced to gold at 3,647, plus net cash). Margin of safety at 12x: **−59%** – **Watch / hold**. The price already assumes about **3,827–4,055** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,827",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.98667727,
+   "profit_growth": 4.643772,
+   "price_growth": 0.173022076,
+   "roe": 0.31350002,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "ERO.TO",
+   "display_ticker": "ERO.TO",
+   "name": "Ero Copper Corp.",
+   "sector": "copper",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 28.7700005,
+   "price_ccy": "CAD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "C$50.83–C$64.73",
+   "value_basis": "12–15x",
+   "value_low": 50.834048,
+   "margin_of_safety": 0.434040735,
+   "previous_margin_of_safety": 0.434040735,
+   "buy_level": 40.6672384,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **C$28.77** (24 Dec 2026) Ero Copper Corp. is worth **C$50.83–C$64.73** a share (12–15x owner earnings, re-priced to copper at 5, plus net cash). Margin of safety at 12x: **+43%** – **Buy**. The price already assumes about **4–4** copper (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "copper 4",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.669547143,
+   "profit_growth": 0.679037227,
+   "price_growth": 0.122315229,
+   "roe": 0.35568002,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "KGC",
+   "display_ticker": "KGC",
+   "name": "Kinross Gold Corporation",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 18.7600002,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$22.75–$28.04",
+   "value_basis": "12–15x",
+   "value_low": 22.7522304,
+   "margin_of_safety": 0.175465444,
+   "previous_margin_of_safety": 0.175465444,
+   "buy_level": 18.2017844,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **$18.76** (24 Dec 2026) Kinross Gold Corporation is worth **$22.75–$28.04** a share (12–15x owner earnings, re-priced to gold at 3,647, plus net cash). Margin of safety at 12x: **+18%** – **Watch / hold**. The price already assumes about **3,004–3,301** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 3,004",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.605280848,
+   "profit_growth": 1.11672877,
+   "price_growth": 0.509374301,
+   "roe": 0.35312,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "OGC",
+   "display_ticker": "OGC",
+   "name": "OceanaGold Corporation",
+   "sector": "gold",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 24.3999996,
+   "price_ccy": "USD",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "$40.86–$50.26",
+   "value_basis": "12–15x",
+   "value_low": 40.8582984,
+   "margin_of_safety": 0.402814103,
+   "previous_margin_of_safety": 0.402814103,
+   "buy_level": 32.6866387,
+   "add_level": null,
+   "signal": "green",
+   "action": "Buy",
+   "action_short": "Buy",
+   "headline": "At **$24.40** (24 Dec 2026) OceanaGold Corporation is worth **$40.86–$50.26** a share (12–15x owner earnings, re-priced to gold at 3,647, plus net cash). Margin of safety at 12x: **+40%** – **Buy**. The price already assumes about **2,682–2,879** gold (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "gold 2,682",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.658461317,
+   "profit_growth": 1.49930703,
+   "price_growth": 0.690781407,
+   "roe": 0.40865,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  },
+  {
+   "ticker": "PE&OLES.MX",
+   "display_ticker": "PE&OLES.MX",
+   "name": "Industrias Peñoles, S.A.B. de C.V.",
+   "sector": "silver",
+   "model": "producer",
+   "model_label": "Producer / royalty – owner earnings",
+   "price": 702.02002,
+   "price_ccy": "MXN",
+   "price_date": "24 Dec 2026",
+   "price_late": false,
+   "value": "MXN 370.92–MXN 447.79",
+   "value_basis": "12–15x",
+   "value_low": 370.915897,
+   "margin_of_safety": -0.892666304,
+   "previous_margin_of_safety": -0.892666304,
+   "buy_level": 296.732717,
+   "add_level": null,
+   "signal": "blue",
+   "action": "Watch / hold",
+   "action_short": "Watch",
+   "headline": "At **MXN 702.02** (24 Dec 2026) Industrias Peñoles, S.A.B. de C.V. is worth **MXN 370.92–MXN 447.79** a share (12–15x owner earnings, re-priced to silver at 42, plus net cash). Margin of safety at 12x: **−89%** – **Watch / hold**. The price already assumes about **55–63** silver (at 15x / 12x).",
+   "signal_caps": [],
+   "assumes": "silver 55",
+   "assumes_sort": null,
+   "tier": null,
+   "grade": "A",
+   "pe_change": -0.809653463,
+   "profit_growth": 1.67104217,
+   "price_growth": 0.460773696,
+   "roe": 0.41327998,
+   "flags": [],
+   "npa": "",
+   "growth": null
+  }
+ ],
+ "screen": null,
+ "resource_screen": {
+  "metal_drop": 0.2,
+  "min_volume_growth": 0.05,
+  "min_return": 0.1,
+  "years": 5,
+  "max_cost_ratio": 0.6,
+  "rows": [
+   {
+    "ticker": "ERO.TO",
+    "name": "Ero Copper Corp.",
+    "model": "producer",
+    "price": 28.7700005,
+    "price_ccy": "CAD",
+    "fair": 64.725225,
+    "stress_value": 52.9484404,
+    "pnav": null,
+    "volume_growth": 0.235005211,
+    "sales_growth": 0.455538216,
+    "metal": "copper",
+    "metal_growth": 0.178568482,
+    "expected_return": 0.176052583,
+    "signal": "green",
+    "action": "Buy",
+    "tier": "shortlist",
+    "missed": [],
+    "guards": [],
+    "flags": []
+   },
+   {
+    "ticker": "OGC",
+    "name": "OceanaGold Corporation",
+    "model": "producer",
+    "price": 24.3999996,
+    "price_ccy": "USD",
+    "fair": 50.2595918,
+    "stress_value": 30.7050698,
+    "pnav": null,
+    "volume_growth": 0.167279662,
+    "sales_growth": 0.408392329,
+    "metal": "gold",
+    "metal_growth": 0.206559468,
+    "expected_return": 0.155489032,
+    "signal": "green",
+    "action": "Buy",
+    "tier": "shortlist",
+    "missed": [],
+    "guards": [],
+    "flags": []
+   },
+   {
+    "ticker": "2899.HK",
+    "name": "Zijin Mining Group Company Limited",
+    "model": "producer",
+    "price": 24.9400005,
+    "price_ccy": "HKD",
+    "fair": 45.8448735,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": null,
+    "sales_growth": 0.0968974788,
+    "metal": null,
+    "metal_growth": null,
+    "expected_return": 0.129480829,
+    "signal": "green",
+    "action": "Buy",
+    "tier": "near miss",
+    "missed": [
+     "growth"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "KGC",
+    "name": "Kinross Gold Corporation",
+    "model": "producer",
+    "price": 18.7600002,
+    "price_ccy": "USD",
+    "fair": 28.037232,
+    "stress_value": 17.5034819,
+    "pnav": null,
+    "volume_growth": 0.0648638586,
+    "sales_growth": 0.284821571,
+    "metal": "gold",
+    "metal_growth": 0.206559468,
+    "expected_return": 0.0836785053,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "stress",
+     "return"
+    ],
+    "guards": [],
+    "flags": []
+   },
+   {
+    "ticker": "6693.HK",
+    "name": "Chifeng Jilong Gold Mining Group Limited",
+    "model": "producer",
+    "price": 29.9799995,
+    "price_ccy": "HKD",
+    "fair": 31.471811,
+    "stress_value": null,
+    "pnav": null,
+    "volume_growth": null,
+    "sales_growth": 0.275018325,
+    "metal": null,
+    "metal_growth": null,
+    "expected_return": 0.00975967389,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": [
+     "metal stress not tested (no sensitivity in the model)"
+    ]
+   },
+   {
+    "ticker": "BTG",
+    "name": "B2Gold Corp.",
+    "model": "producer",
+    "price": 4.9000001,
+    "price_ccy": "USD",
+    "fair": 3.89171676,
+    "stress_value": -0.190018214,
+    "pnav": null,
+    "volume_growth": 0.0634832099,
+    "sales_growth": 0.283155736,
+    "metal": "gold",
+    "metal_growth": 0.206559468,
+    "expected_return": -0.0450315421,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "stress",
+     "return"
+    ],
+    "guards": [
+     "AISC 71% of spot"
+    ],
+    "flags": []
+   },
+   {
+    "ticker": "PE&OLES.MX",
+    "name": "Industrias Peñoles, S.A.B. de C.V.",
+    "model": "producer",
+    "price": 702.02002,
+    "price_ccy": "MXN",
+    "fair": 447.793902,
+    "stress_value": 121.903562,
+    "pnav": null,
+    "volume_growth": 0.0455353991,
+    "sales_growth": 0.272072578,
+    "metal": "silver",
+    "metal_growth": 0.216670979,
+    "expected_return": -0.0860009685,
+    "signal": "blue",
+    "action": "Watch / hold",
+    "tier": "",
+    "missed": [
+     "value",
+     "stress",
+     "growth",
+     "return"
+    ],
+    "guards": [],
+    "flags": []
+   }
+  ]
+ },
+ "backtest": null,
+ "buy_zone": null,
+ "markets": [],
+ "etf_lookthroughs": [],
+ "scenario_grids": [
+  {
+   "title": "Metal-price scenarios – value per share",
+   "cols": [
+    "-25%\nAu 2,735 · Ag 31.8\nU 69",
+    "-10%\nAu 3,282 · Ag 38.2\nU 83",
+    "Spot\nAu 3,647 · Ag 42.4\nU 92",
+    "+15%\nAu 4,194 · Ag 48.8\nU 106",
+    "+30%\nAu 4,741 · Ag 55.2\nU 120"
+   ],
+   "rows": [
+    {
+     "ticker": "ERO.TO",
+     "label": "1. ERO.TO",
+     "price": 28.7700005,
+     "cells": [
+      {
+       "low": 39.0572634,
+       "high": 50.0042442,
+       "gap": 0.547819016
+      },
+      {
+       "low": 46.1233342,
+       "high": 58.8368327,
+       "gap": 0.824125221
+      },
+      {
+       "low": 50.834048,
+       "high": 64.725225,
+       "gap": 1.00832936
+      },
+      {
+       "low": 57.9001188,
+       "high": 73.5578135,
+       "gap": 1.28463556
+      },
+      {
+       "low": 64.9661896,
+       "high": 82.390402,
+       "gap": 1.56094177
+      }
+     ]
+    },
+    {
+     "ticker": "OGC",
+     "label": "2. OGC",
+     "price": 24.3999996,
+     "cells": [
+      {
+       "low": 21.3037764,
+       "high": 25.8164393,
+       "gap": -0.0344217948
+      },
+      {
+       "low": 33.0364896,
+       "high": 40.4823308,
+       "gap": 0.506533229
+      },
+      {
+       "low": 40.8582984,
+       "high": 50.2595918,
+       "gap": 0.867169911
+      },
+      {
+       "low": 52.5910116,
+       "high": 64.9254833,
+       "gap": 1.40812493
+      },
+      {
+       "low": 64.3237249,
+       "high": 79.5913748,
+       "gap": 1.94907996
+      }
+     ]
+    },
+    {
+     "ticker": "2899.HK",
+     "label": "3. 2899.HK",
+     "price": 24.9400005,
+     "cells": [
+      {
+       "low": 36.0881382,
+       "high": 45.8448735,
+       "gap": 0.642602445
+      },
+      {
+       "low": 36.0881382,
+       "high": 45.8448735,
+       "gap": 0.642602445
+      },
+      {
+       "low": 36.0881382,
+       "high": 45.8448735,
+       "gap": 0.642602445
+      },
+      {
+       "low": 36.0881382,
+       "high": 45.8448735,
+       "gap": 0.642602445
+      },
+      {
+       "low": 36.0881382,
+       "high": 45.8448735,
+       "gap": 0.642602445
+      }
+     ]
+    },
+    {
+     "ticker": "KGC",
+     "label": "4. KGC",
+     "price": 18.7600002,
+     "cells": [
+      {
+       "low": 12.2184803,
+       "high": 14.8700443,
+       "gap": -0.278024406
+      },
+      {
+       "low": 18.5387304,
+       "high": 22.7703569,
+       "gap": 0.100988455
+      },
+      {
+       "low": 22.7522304,
+       "high": 28.037232,
+       "gap": 0.353663695
+      },
+      {
+       "low": 29.0724805,
+       "high": 35.9375446,
+       "gap": 0.732676555
+      },
+      {
+       "low": 35.3927306,
+       "high": 43.8378572,
+       "gap": 1.11168942
+      }
+     ]
+    },
+    {
+     "ticker": "6693.HK",
+     "label": "5. 6693.HK",
+     "price": 29.9799995,
+     "cells": [
+      {
+       "low": 26.6038585,
+       "high": 31.471811,
+       "gap": -0.0314264445
+      },
+      {
+       "low": 26.6038585,
+       "high": 31.471811,
+       "gap": -0.0314264445
+      },
+      {
+       "low": 26.6038585,
+       "high": 31.471811,
+       "gap": -0.0314264445
+      },
+      {
+       "low": 26.6038585,
+       "high": 31.471811,
+       "gap": -0.0314264445
+      },
+      {
+       "low": 26.6038585,
+       "high": 31.471811,
+       "gap": -0.0314264445
+      }
+     ]
+    },
+    {
+     "ticker": "BTG",
+     "label": "6. BTG",
+     "price": 4.9000001,
+     "cells": [
+      {
+       "low": 0,
+       "high": 0,
+       "gap": -1.0
+      },
+      {
+       "low": 1.4410499,
+       "high": 1.85084927,
+       "gap": -0.664091927
+      },
+      {
+       "low": 3.07374389,
+       "high": 3.89171676,
+       "gap": -0.289238723
+      },
+      {
+       "low": 5.52278488,
+       "high": 6.95301799,
+       "gap": 0.273041085
+      },
+      {
+       "low": 7.97182586,
+       "high": 10.0143192,
+       "gap": 0.835320892
+      }
+     ]
+    },
+    {
+     "ticker": "PE&OLES.MX",
+     "label": "7. PE&OLES.MX",
+     "price": 702.02002,
+     "cells": [
+      {
+       "low": 45.0255572,
+       "high": 40.4309772,
+       "gap": -0.939135258
+      },
+      {
+       "low": 240.559761,
+       "high": 284.848732,
+       "gap": -0.625788098
+      },
+      {
+       "low": 370.915897,
+       "high": 447.793902,
+       "gap": -0.416889992
+      },
+      {
+       "low": 566.450101,
+       "high": 692.211656,
+       "gap": -0.103542832
+      },
+      {
+       "low": 761.984304,
+       "high": 936.629411,
+       "gap": 0.209804328
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rules_note": "**Rules.** Tier A: start at or below the 15x value, add at or below 12x. Tiers B and C: buy only with a 20% margin at 12x and AISC ≤ 60% of spot, or ≤ 0.8× NAV (0.85× physical). Red = ≥ 25x, ≥ 1.5× NAV or no valid value. Before buying: price vs 200-day average (below = buy in thirds), RSI/MACD; sell puts at 12x. [Flags]: STALE = results > ~100 days old and newer ones out (or due); price age. (Previous run.)",
+ "growth_note": "**Columns.** Value per share with no growth, 10% and 20% a year for 5 years (15x exit, discounted at 10% US / 12% India). Growth needed = the growth that makes the value equal the price; previous run in (brackets). Green ≤ 5% a year (≤ 10% for tier A), blue 5–25%, red ≥ 25%. Cyclicals, cash conversion below 70% and lenders with bad-loan warning signs are capped at blue. Quality = 5-year cash conversion, or price-to-book against the fair multiple (5-yr ROE × no-growth multiple) for financials; P/ABV = on book less bad loans not provided for. Shade = market value.",
+ "log": [
+  "no company file for: WPM, CCJ, U-U.TO, NXE, PDN.AX, NEM, AEM, DNN, PAAS, CDE, HL, AG, UUUU, B, AGI, EQX, 1164.HK, EXK, FNV, IAG, KAP.IL, BMN.AX, BHP.AX, BOE.AX, TECK-B.TO, BOL.ST, ANTO.L, AAL.L, ISO.TO, AU, HBM.TO, YCA.L, OR, FM.TO, LUG.TO, GLEN.L, FCX, SSRM, SCCO, KGH.WA, 5713.T, FRES.L, GFI, AYA, UEC, SFR.AX, DYL.AX, BVN, NST.AX, HYMC, PPTA, DSV.TO, BVN, SA, 2099.HK, BKY.AX, SVM, TFPM, SASK.V, CS.TO, URG, SKE, IVN.TO, 010130.KS, RGLD, 1208.HK, NDA.DE, FSM, 5711.T, GMIN.TO, VZLA, 0358.HK, DPM.TO, MGA.TO, EVN.AX, HMY, EGO, TFPM.TO, GLO.TO, TGB, PRU.AX, EU.V, HOC.L, USAS, RMS.AX, AGE.AX, ARTG.V, 1818.HK, 2259.HK, AEU.AX, NGEX.TO, KNT.TO, 3939.HK, TXR.TO, GMD.AX, MAU.TO, VAU.AX, ASM, 1258.HK, ABRA.TO, CMM.AX, CGAU, AUGO, GGP.AX, ALS.TO, ARIS, LAM.TO, DEV.AX, LOT.AX, ATYM.L, EL8.AX, NUCL, WDO.TO, PAF.L, WGX.AX, RRL.AX, PEN.AX, ARN.TO, EMR.AX, GGD.TO, NEWP, CXU.AX, SYH.V, HYMC, AAUC, IAUX, AMMN.JK, PDI.AX, SSMR, USA.TO, FUU.V, AEC.V, MUX, KCN.AX, TMQ, WAF.AX, NG, OGG, TLG.TO, FFM.AX, OBM.AX, LUNR.TO, ARG.TO, IE, CVV.V, SXGC.TO, ALK.AX, SCZ.TO, 1515.T, BRMS.JK, HSLV.TO, WRN, EMAS.JK, SGD.TO, CNL.TO, FF.TO, SLS.TO, DVP.AX, STUD.V, RSG.AX, FNUC, BGL.AX, GORO, COSA.V, BNZ.AX, MI6.AX, RIO.TO, DRD, PUR.V, HMMC.TO, ITRG, JAGU, 0340.HK, ORE.TO, MANU.V, TRALT.IS, CYL.AX, OMG.V, SLVR.TO, NEO.L, DC, MSA.TO, NCX.V, FDY.TO, ELE, PNR.AX, NDM.TO, LGD.TO, GROY, USL.AX, APM.TO, BTR.AX, SBM.AX, MTA, FRS.AX, SVL.AX, FTUR.V, TCG.AX, NFGC, ASL.AX, BYN.V, PML.V, TRMET.IS, AMI.AX, GAU, VMET.TO, ASE.V, TALA.TO, MKO.V, TAU.V, CTGO, GSKR.V, SSMR, VGZ, BRC.TO, GSVR.V, SVRS.V, TUD.V, SMI.AX, AUXX.V, MNO.TO, HSTR.TO, SOSI1.HE, VOLCABC1.LM, TRX, BC8.AX, NMG.AX, PZG, VOXR, AUC.AX, IDR, AGMR.TO, BMC.AX, CMCL, ARCI.JK, SIND, NEXG.V, FDR.V, LUCA.V, SM.V, DTR.AX, JAG.TO, AZY.AX, USAU, GLDG, MEK.AX, WRLG.V, 8299.HK, AAG.V, CKG.V, CUU.V, FPC.V, MKR.AX, THM, BNKR.TO, IPT.V, PSAB.JK, VGC.TO, ARD.AX, WAM.V, FMR.TO, MSV.TO, PEN, TUO.V, WVM.V – skipped (add data/miners/companies/<ticker>.yaml)",
+  "spot gold = 3,646.70 (GC=F, 2026-12-24)",
+  "spot silver = 42.42 (SI=F, 2026-12-24)",
+  "spot copper = 5.45 (HG=F, 2026-12-24)",
+  "spot uranium = 92.0 (manual, config.yaml)",
+  "previous figures in brackets are from the run of 2026-12-25",
+  "resource screen: 2 shortlisted, 1 near misses of 7"
+ ]
+}

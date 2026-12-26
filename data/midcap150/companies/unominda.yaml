@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 1341.2
+  value: 1335.0
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance UNOMINDA.NS
 shares_m: 582.693
 v2:

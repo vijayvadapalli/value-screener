@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 4133.1001
+  value: 4050.3999
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance SUNDARMFIN.NS
 shares_m: 111.009
 v2:

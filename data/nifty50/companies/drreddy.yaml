@@ -13,9 +13,9 @@ balance:
   cash: 87814.0
   debt: 77341.0
 price:
-  value: 1345.0
+  value: 1329.5
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance DRREDDY.NS
 sources:
 - 'Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/DRREDDY/consolidated/'

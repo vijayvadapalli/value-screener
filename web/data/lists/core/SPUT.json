@@ -1,0 +1,541 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "core",
+ "list_title": "Core",
+ "as_of": "2026-12-26",
+ "ticker": "SPUT",
+ "display_ticker": "SPUT",
+ "name": "Sprott Physical Uranium Trust",
+ "model": "physical",
+ "model_label": "Physical holder – NAV",
+ "tier": null,
+ "signal": "blue",
+ "action": "Would be buy – refresh data",
+ "meta": {
+  "period": "NAV 3 Nov 2026",
+  "period_end": "2026-11-03",
+  "period_reported": "2026-11-03",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance U-U.TO"
+ },
+ "screener_url": null,
+ "flags": [
+  "STALE"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$17.30",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value (NAV)",
+   "value": "$21.84",
+   "caption": "per share · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+21%",
+   "caption": "0.79× NAV · your cushion",
+   "tone": "green"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $18.56",
+   "caption": "0.85× NAV",
+   "tone": "green"
+  },
+  {
+   "label": "Metal priced in",
+   "value": "72.9",
+   "caption": "NAV = price at this metal price",
+   "tone": "grey"
+  }
+ ],
+ "headline": "At **$17.30** (24 Dec 2026) Sprott Physical Uranium Trust trades at **0.79× NAV** (NAV $21.84 a share). Margin of safety **+21%** – **Would be buy – refresh data**. The price matches NAV at about **72.9**.",
+ "band": [
+  {
+   "label": "Buy level",
+   "value": 18.5641453,
+   "kind": "buy"
+  },
+  {
+   "label": "NAV",
+   "value": 21.8401709,
+   "kind": "value"
+  },
+  {
+   "label": "Sell level",
+   "value": 24.024188,
+   "kind": "sell"
+  }
+ ],
+ "price": 17.3,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value if the market pays a share of NAV, by metal price",
+  "rows": [
+   "0.5× NAV",
+   "0.7× NAV",
+   "0.8× NAV",
+   "1.0× NAV",
+   "1.2× NAV"
+  ],
+  "cols": [
+   "uranium 69",
+   "uranium 83",
+   "uranium 92",
+   "uranium 106",
+   "uranium 120"
+  ],
+  "values": [
+   [
+    8.1900641,
+    9.82807692,
+    10.9200855,
+    12.5580983,
+    14.1961111
+   ],
+   [
+    11.4660897,
+    13.7593077,
+    15.2881197,
+    17.5813376,
+    19.8745556
+   ],
+   [
+    13.1041026,
+    15.7249231,
+    17.4721368,
+    20.0929573,
+    22.7137778
+   ],
+   [
+    16.3801282,
+    19.6561538,
+    21.8401709,
+    25.1161966,
+    28.3922222
+   ],
+   [
+    19.6561538,
+    23.5873846,
+    26.2082051,
+    30.1394359,
+    34.0706667
+   ]
+  ],
+  "gaps": [
+   [
+    -0.52658589,
+    -0.431903068,
+    -0.368781187,
+    -0.274098365,
+    -0.179415543
+   ],
+   [
+    -0.337220246,
+    -0.204664295,
+    -0.116293661,
+    0.0162622894,
+    0.14881824
+   ],
+   [
+    -0.242537424,
+    -0.0910449088,
+    0.00995010128,
+    0.161442616,
+    0.312935132
+   ],
+   [
+    -0.0531717801,
+    0.136193864,
+    0.262437627,
+    0.451803271,
+    0.641168915
+   ],
+   [
+    0.136193864,
+    0.363432637,
+    0.514925152,
+    0.742163925,
+    0.969402697
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "NAV per share against the uranium price",
+  "x_label": "Uranium price (US$)",
+  "y_label": "Per share ($)",
+  "x_suffix": "",
+  "series": [
+   {
+    "label": "NAV per share",
+    "points": [
+     [
+      55.2,
+      13.1041026
+     ],
+     [
+      57.077551,
+      13.5498203
+     ],
+     [
+      58.955102,
+      13.9955381
+     ],
+     [
+      60.8326531,
+      14.4412559
+     ],
+     [
+      62.7102041,
+      14.8869737
+     ],
+     [
+      64.5877551,
+      15.3326914
+     ],
+     [
+      66.4653061,
+      15.7784092
+     ],
+     [
+      68.3428571,
+      16.224127
+     ],
+     [
+      70.2204082,
+      16.6698448
+     ],
+     [
+      72.0979592,
+      17.1155625
+     ],
+     [
+      73.9755102,
+      17.5612803
+     ],
+     [
+      75.8530612,
+      18.0069981
+     ],
+     [
+      77.7306122,
+      18.4527159
+     ],
+     [
+      79.6081633,
+      18.8984336
+     ],
+     [
+      81.4857143,
+      19.3441514
+     ],
+     [
+      83.3632653,
+      19.7898692
+     ],
+     [
+      85.2408163,
+      20.235587
+     ],
+     [
+      87.1183673,
+      20.6813047
+     ],
+     [
+      88.9959184,
+      21.1270225
+     ],
+     [
+      90.8734694,
+      21.5727403
+     ],
+     [
+      92.7510204,
+      22.018458
+     ],
+     [
+      94.6285714,
+      22.4641758
+     ],
+     [
+      96.5061224,
+      22.9098936
+     ],
+     [
+      98.3836735,
+      23.3556114
+     ],
+     [
+      100.261224,
+      23.8013291
+     ],
+     [
+      102.138776,
+      24.2470469
+     ],
+     [
+      104.016327,
+      24.6927647
+     ],
+     [
+      105.893878,
+      25.1384825
+     ],
+     [
+      107.771429,
+      25.5842002
+     ],
+     [
+      109.64898,
+      26.029918
+     ],
+     [
+      111.526531,
+      26.4756358
+     ],
+     [
+      113.404082,
+      26.9213536
+     ],
+     [
+      115.281633,
+      27.3670713
+     ],
+     [
+      117.159184,
+      27.8127891
+     ],
+     [
+      119.036735,
+      28.2585069
+     ],
+     [
+      120.914286,
+      28.7042247
+     ],
+     [
+      122.791837,
+      29.1499424
+     ],
+     [
+      124.669388,
+      29.5956602
+     ],
+     [
+      126.546939,
+      30.041378
+     ],
+     [
+      128.42449,
+      30.4870958
+     ],
+     [
+      130.302041,
+      30.9328135
+     ],
+     [
+      132.179592,
+      31.3785313
+     ],
+     [
+      134.057143,
+      31.8242491
+     ],
+     [
+      135.934694,
+      32.2699669
+     ],
+     [
+      137.812245,
+      32.7156846
+     ],
+     [
+      139.689796,
+      33.1614024
+     ],
+     [
+      141.567347,
+      33.6071202
+     ],
+     [
+      143.444898,
+      34.052838
+     ],
+     [
+      145.322449,
+      34.4985557
+     ],
+     [
+      147.2,
+      34.9442735
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 17.3,
+    "label": "price $17.30",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [
+   {
+    "at": 92.0,
+    "label": "spot 92.00",
+    "tone": "muted",
+    "dotted": true
+   }
+  ],
+  "marks": [
+   {
+    "x": 72.0979592,
+    "y": 17.3,
+    "label": "72.1",
+    "tone": "ink",
+    "square": false
+   }
+  ],
+  "zones": [],
+  "bars": [],
+  "note": "Dot: the metal price at which NAV equals today's share price."
+ },
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "NAV per share",
+   "value": "$21.84",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ NAV",
+   "value": "0.79",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety",
+   "value": "+21%",
+   "bold": true
+  },
+  {
+   "label": "Metal price at which NAV = price",
+   "value": "72.9",
+   "bold": false
+  },
+  {
+   "label": "Buy level",
+   "value": "$18.56",
+   "bold": false
+  },
+  {
+   "label": "Sell level",
+   "value": "$24.02",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "STALE (would be BUY)",
+   "bold": false
+  }
+ ],
+ "price_cases": [
+  {
+   "metal": "uranium",
+   "unit": "lb",
+   "kind": "nav",
+   "headers": [
+    "NAV / share",
+    "Price ÷ NAV"
+   ],
+   "rows": [
+    {
+     "price": 70,
+     "spot": false,
+     "values": [
+      16.6175214
+     ],
+     "price_to_nav": 1.04106982
+    },
+    {
+     "price": 90,
+     "spot": false,
+     "values": [
+      21.3653846
+     ],
+     "price_to_nav": 0.809720972
+    },
+    {
+     "price": 92.0,
+     "spot": true,
+     "values": [
+      21.8401709
+     ],
+     "price_to_nav": 0.792118342
+    },
+    {
+     "price": 120,
+     "spot": false,
+     "values": [
+      28.4871795
+     ],
+     "price_to_nav": 0.607290729
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "forward": null,
+ "steps": [
+  "**The company holds the metal**: NAV = holdings × today's spot + other net assets, per share.",
+  "**Rule**: BUY ≤ 0.85× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.1×, SELL above."
+ ],
+ "example": "**Worked example:** price $17.30 ÷ NAV $21.84 = **0.79× NAV**; buy at or below $18.56.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": null,
+  "profit_growth": null,
+  "eps_then": 0.782471941,
+  "eps_now": 1.73079763,
+  "profit_then": 185732000.0,
+  "profit_now": 538400000.0,
+  "price_growth": 0.139218847,
+  "price_change_1y": -0.115541937,
+  "pe_change": null,
+  "pe_now": 14.537814,
+  "roe": null,
+  "base_label": "FY22",
+  "latest_label": "FY25",
+  "years": 3.00068446,
+  "grade": "n/m",
+  "comment": "Not comparable: holds the metal; profits are revaluations, so it is valued on NAV. Price +14%/yr. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "STALE: results are 53 days old (limit 45)"
+ ],
+ "sources": [
+  "Sprott Physical Uranium Trust NAV via yellowcakeanalytics.com, 3 Nov 2026",
+  "URNM look-through analysis, 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "SLB",
+  "next": "WPM"
+ },
+ "chart": "lists/core/SPUT.chart.json"
+}

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 296.6
+  value: 297.35
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance PATANJALI.NS
 shares_m: 1087.307
 v2:

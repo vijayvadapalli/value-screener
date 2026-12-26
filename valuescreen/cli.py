@@ -10,11 +10,9 @@
   python -m valuescreen run --folder nifty50 --all  # the same folder without a list
   python -m valuescreen validate                    # every company folder
 
-Each run writes to output/ (or output/<folder>), which git ignores:
-  <List>_Value_vs_Price_<date>.html    the report – value and profit vs price, markets, charts, linked, sortable
-  ranked.csv, signals_log.csv (one line per company per run), runs.json (previous figures shown in brackets),
-  heatmaps and the profit-vs-price cache.
-and copies the report to reports/<list>.html (core.html, ...) – the only reports git tracks and GitHub Pages publishes.
+Each run writes the page data to web/data/lists/<list>.json and web/data/lists/<list>/ (the app in web/ shows it), and
+its working files to output/ (or output/<folder>), which git ignores: ranked.csv, signals_log.csv (one line per company
+per run), runs.json (previous figures shown in brackets) and the profit-vs-price cache.
 Profit-vs-price figures are fetched from Yahoo or Screener.in and cached per day; --no-profit skips them.
 """
 from __future__ import annotations
@@ -24,9 +22,11 @@ import datetime as dt
 import sys
 from pathlib import Path
 
-from . import growth_data, growth_screen, history, html_report, loader, longterm, markets, price_chart, pricedb, prices, report
+from . import growth_data, growth_screen, history, loader, longterm, markets, price_chart, pricedb, prices, report
 from . import buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
+from .site import lists as site_lists, out as site_out
+from .site.parts import ReportExtras
 from .wording import list_title
 from .engine import etf_lookthrough, ranked, run
 
@@ -46,12 +46,13 @@ def _parser():
     r.add_argument("--technicals", action="store_true", help="price vs 200-day average, RSI and MACD (needs yfinance)")
     r.add_argument("--spot", help="override spot, e.g. gold=4100,silver=52,uranium=95")
     r.add_argument("--asof", help="date for stale checks (default: config as_of, or today with --live)")
-    r.add_argument("--out", help="folder for the dated reports and working files (default: output/ or output/<folder>); "
-                                 "nothing is copied to reports/")
+    r.add_argument("--out", help="folder for the working files (default: output/ or output/<folder>); "
+                                 "no page data is written to web/data/")
     r.add_argument("--config", help="path to config.yaml")
     r.add_argument("--no-profit", action="store_true", help="skip the profit-vs-price figures (no Yahoo / Screener.in calls)")
-    r.add_argument("--pages", metavar="NAME", help="multi-page report: a summary page plus <out>/NAME/<ticker>.html per company "
-                                                   "and <out>/assets/ (as a list with `layout: pages`); used by portfolio-manager")
+    r.add_argument("--pages", metavar="NAME", help="with --out: one file per company, <out>/NAME/<ticker>.json (its page and "
+                                                   "price chart), and <out>/assets/vs-company.js, which draws them; "
+                                                   "used by portfolio-manager")
     sub.add_parser("validate", help="check every company file")
     e = sub.add_parser("etf-holdings", help="an ETF's holdings from the fund company's daily file, as JSON on stdout "
                                             "(used by portfolio-manager's market maps)")
@@ -186,7 +187,7 @@ def _backtest(list_name, companies, cfg, settings, log):
 def _us_growth_rows(results, companies, cfg, live, log):
     """The growth screen with the US rules for a list of US companies (the tech list): the list's own valuation, with
     the EPS history from the SEC figures the US screen keeps (output/us/us_facts.sqlite)."""
-    from . import factsdb, us_pages, us_screen  # noqa: PLC0415
+    from . import factsdb, us_screen  # noqa: PLC0415
     db = loader.output_folder("us") / "us_facts.sqlite"
     if not db.exists():
         log.append("growth screen skipped: no SEC figures yet – run python tools/screen_us.py once")
@@ -198,7 +199,7 @@ def _us_growth_rows(results, companies, cfg, live, log):
                                         log=lambda *_: None)
     by_t = {r["ticker"]: r for r in us_rows}
     if live and by_t:   # insider ownership from Yahoo, one call per company
-        held = us_pages.insiders([companies[t].get("yahoo") or t for t in by_t])
+        held = us_screen.insiders([companies[t].get("yahoo") or t for t in by_t])
         for t, r in by_t.items():
             r["insiders"] = held.get(companies[t].get("yahoo") or t)
     rows = sorted((growth_screen.evaluate_tech(results[t], by_t.get(t), cfg) for t in wanted), key=growth_screen.sort_key)
@@ -244,7 +245,7 @@ def _print_summary(cfg, vals, grow, lookthroughs, log, files):
             print(f"\n{name}: valued holdings {lt['coverage_weight']:.1f}% of fund · look-through value "
                   f"{lt['ratio_lo']*100:.0f}–{lt['ratio_hi']*100:.0f}% of price → {lt['value_lo']:.2f}–{lt['value_hi']:.2f} "
                   f"vs {etf['price']['value']:.2f}")
-    print("\nReports: " + " · ".join(str(f) for f in files))
+    print("\nFiles: " + " · ".join(str(f) for f in files))
 
 
 def _etf_holdings_json(etfs):
@@ -320,10 +321,8 @@ def main(argv=None):
         extras = {x["ticker"]: x["extra"] for x in loader.load_list_entries(a.list) if x.get("extra")}
         screen_rows = growth_screen.rows(results, companies, cfg, extras)
         lst = loader.list_settings(a.list)
-        if lst.get("screen_panel"):   # the settings panel; on a multi-page list its links go straight to the company pages
+        if lst.get("screen_panel"):   # the settings panel
             screen_style = {"panel": True, "list_name": list_title(a.list), "title": lst.get("screen_title")}
-            if lst.get("layout") == "pages":
-                screen_style["href"] = lambda t, d=a.list: f"{d}/{t}.html"
     elif screen == "us-growth":
         screen_rows, screen_style = _us_growth_rows(results, companies, cfg, a.live, log)
         if screen_rows and loader.list_settings(a.list).get("screen_panel"):
@@ -357,24 +356,21 @@ def main(argv=None):
         private_page = buy_zone.write_private(bz_rows, decisions, cfg, title, name,   # never published
                                               out=Path(a.out) / "private" if a.out else None)
     if results:
-        extras = html_report.ReportExtras(previous=previous or {}, tech=tech, lookthroughs=lookthroughs,
-                                          heatmaps=report.make_heatmaps(vals, grow, cfg, out), log_lines=log,
-                                          price_charts=pcharts, market_rows=market_rows, screen_rows=screen_rows,
-                                          screen_style=screen_style, resource_rows=resource_rows,
-                                          hide_spot=bool(settings.get("hide_spot")),
-                                          backtest=_backtest(a.list, companies, cfg, settings, log),
-                                          index_name={"nifty50": "Nifty 50", "midcap150": "Nifty Midcap 150", "tech": "Nasdaq-100"}.get(a.list or "", "Index"),
-                                          chart_dpi=settings.get("chart_dpi"),
-                                          pages=a.pages or (name if settings.get("layout") == "pages" else None),
-                                          buy_zone=bz_rows, decisions=decisions)
-        files.append(html_report.build(results, companies, cfg, profit_rows, out / html_report.file_name(name, cfg["as_of"]), title,
-                                       extras))
-    if not a.out:   # the latest report, under a fixed name, for git and GitHub Pages
-        for f in list(files):
-            files.append(loader.publish(f, name, ".html"))
-        if settings.get("layout") == "pages" and results:   # the company pages and the files they share
-            files.append(loader.publish_dir(out / name, name))
-            files.append(loader.publish_dir(out / "assets", "assets"))
+        extras = ReportExtras(previous=previous or {}, tech=tech, lookthroughs=lookthroughs,
+                              scenario_grids=report.scenario_grids(vals, grow, cfg), log_lines=log,
+                              price_charts=pcharts, market_rows=market_rows, screen_rows=screen_rows,
+                              screen_style=screen_style, resource_rows=resource_rows,
+                              hide_spot=bool(settings.get("hide_spot")),
+                              backtest=_backtest(a.list, companies, cfg, settings, log),
+                              index_name={"nifty50": "Nifty 50", "midcap150": "Nifty Midcap 150", "tech": "Nasdaq-100"}.get(a.list or "", "Index"),
+                              buy_zone=bz_rows, decisions=decisions)
+        if not a.out and name:   # the app's data (web/data/lists/), from the same figures
+            data = site_out.pages(f"list {name}", site_lists.write_list, name, results, companies, cfg, profit_rows, extras, title)
+            log.append(f"site data: {len(data)} files in web/data/lists/")
+        if a.out and a.pages:   # for another project's pages (portfolio-manager): company and chart in one file each
+            data = site_out.pages("company files", site_lists.write_embedded, results, companies, cfg, profit_rows, extras,
+                                   name, out, a.pages)
+            log.append(f"company files: {max(len(data) - 1, 0)} in {out / a.pages}/, drawn by {out}/assets/vs-company.js")
     files.append(out / "ranked.csv")
     if private_page:
         files.append(private_page)

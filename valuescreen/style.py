@@ -1,13 +1,11 @@
-"""One look for the reports and charts: the Inter typeface (SIL Open Font License, valuescreen/fonts) and a small palette.
+"""The palette the page data names: signal colours, tints, the price and value-line colours (the app's own palette is
+web/src/app.css; the private pages' is assets/report.css).
 
 Signals: green = buy / start a position, blue = watch / hold, red = expensive or no valid value.
 Rows are tinted in the signal's colour; the tint is darkest for tier A (or the largest market values) and lightest for C.
 """
 from __future__ import annotations
 
-from pathlib import Path
-
-FONTS = Path(__file__).parent / "fonts"
 
 INK = "#14171C"
 INK2 = "#4B5361"
@@ -29,26 +27,6 @@ TIER_STRENGTH = {"A": 0, "B": 1, "C": 2}
 SHADE_STRENGTH = {"darkest": 0, "medium": 1, "light": 2, "lightest": 3}
 BAND = {"buy": "#DDF1E7", "watch": "#E3EBFA", "hold": "#EEF0F3", "sell": "#F8E0DD"}
 VALUE_LIGHT, VALUE_DARK = "#2FA36B", "#0B5D3F"   # our value lines on the price chart: fair / buy, cautious / NAV
-
-_registered = {}
-
-
-def font_family() -> str:
-    """Registers Inter with matplotlib once; falls back to DejaVu Sans if the font files are missing."""
-    if "mpl" in _registered:
-        return _registered["mpl"]
-    import matplotlib  # noqa: PLC0415
-    matplotlib.use("Agg")
-    from matplotlib import font_manager as fm  # noqa: PLC0415
-    family = "DejaVu Sans"
-    files = [FONTS / f"Inter-{w}.ttf" for w in ("Regular", "Medium", "SemiBold", "Bold")]
-    if all(f.exists() for f in files):
-        for f in files:
-            fm.fontManager.addfont(str(f))
-        family = "Inter"
-    _registered["mpl"] = family
-    return family
-
 
 def tint(signal: str, strength: int | None) -> str:
     return TINT.get(signal, TINT["blue"])[3 if strength is None else max(0, min(3, strength))]

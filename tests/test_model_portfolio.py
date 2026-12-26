@@ -103,9 +103,10 @@ def test_merge_prefers_full_files():
     assert [x["source"] for x in out] == ["core list"]   # b dropped by symbol; c, sharing b's CIK, by CIK
 
 
-def test_report_writes(tmp_path):
+def test_page_data_is_written(tmp_path):
+    from valuescreen.site import portfolios  # noqa: PLC0415
     r = mp.build(universe(), "resources")
-    path = mp.report(r, {"vol": 0.1, "max_fall": -0.08, "return_1y": 0.05, "covered": 1.0}, tmp_path / "m.html",
-                     dt.date(2026, 11, 13), ["a note"])
-    text = path.read_text()
-    assert "resources, value first" in text and "Start a third" in text and "60% value" in text
+    page = portfolios.portfolio_page(r, {"vol": 0.1, "max_fall": -0.08, "return_1y": 0.05, "covered": 1.0},
+                                     dt.date(2026, 11, 13), ["a note"])
+    assert "resources, value first" in page["title"] and page["weights"]["value"] == 0.6 and page["notes"] == ["a note"]
+    assert any(h["entry"] == "third" for h in page["holdings"]) and page["risk"]["volatility"] == 0.1

@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 486.3
+  value: 484.1
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance UPL.NS
 shares_m: 851.279
 v2:

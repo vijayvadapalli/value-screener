@@ -9,9 +9,9 @@ period:
   end: '2026-09-30'
   per_year: 4
 price:
-  value: 184.08
+  value: 183.5
   currency: INR
-  date: '2026-12-23'
+  date: '2026-12-24'
   source: yfinance RVNL.NS
 shares_m: 2088.969
 v2:

@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "tech",
+ "list_title": "Tech",
+ "as_of": "2026-12-26",
+ "ticker": "CVX",
+ "display_ticker": "CVX",
+ "name": "Chevron",
+ "model": "cashflow",
+ "model_label": "Cash-flow (oil & gas)",
+ "tier": null,
+ "signal": "blue",
+ "action": "Watch / hold",
+ "meta": {
+  "period": "Q3-2026",
+  "period_end": "2026-09-30",
+  "period_reported": "2026-10-30",
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance CVX"
+ },
+ "screener_url": null,
+ "flags": [
+  "cyclical"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "$209.73",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value",
+   "value": "$102.34–$136.24",
+   "caption": "10x–13x owner earnings · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "−105%",
+   "caption": "at 10x · (value − price) ÷ value",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ $81.88",
+   "caption": "20% margin at the cautious multiple",
+   "tone": "green"
+  }
+ ],
+ "headline": "At **$209.73** (24 Dec 2026) Chevron is worth **$102.34–$136.24** a share (10–13x owner earnings, plus net cash). Margin of safety at 10x: **−105%** – **Watch / hold**.",
+ "band": [
+  {
+   "label": "Buy · 20% below 12x",
+   "value": 81.8758999,
+   "kind": "buy"
+  },
+  {
+   "label": "10x cautious",
+   "value": 102.344875,
+   "kind": "value"
+  },
+  {
+   "label": "13x fair",
+   "value": 136.235934,
+   "kind": "value"
+  },
+  {
+   "label": "25x sell zone",
+   "value": 271.800168,
+   "kind": "sell"
+  }
+ ],
+ "price": 209.729996,
+ "price_ccy": "USD",
+ "heat": {
+  "title": "Value by multiple (no metal re-pricing)",
+  "rows": [
+   "10x",
+   "12x",
+   "15x",
+   "20x",
+   "25x"
+  ],
+  "cols": [
+   "at today's prices"
+  ],
+  "values": [
+   [
+    102.344875
+   ],
+   [
+    124.938914
+   ],
+   [
+    158.829973
+   ],
+   [
+    215.31507
+   ],
+   [
+    271.800168
+   ]
+  ],
+  "gaps": [
+   [
+    -0.512016035
+   ],
+   [
+    -0.404286862
+   ],
+   [
+    -0.242693102
+   ],
+   [
+    0.0266298316
+   ],
+   [
+    0.295952765
+   ]
+  ]
+ },
+ "curve": null,
+ "extra": null,
+ "eps_history": null,
+ "figures": [
+  {
+   "label": "Owner earnings / share – reported period × year",
+   "value": "$11.30",
+   "bold": false
+  },
+  {
+   "label": "Owner earnings / share at today's prices",
+   "value": "$11.30",
+   "bold": true
+  },
+  {
+   "label": "Net cash per share",
+   "value": "−$10.63",
+   "bold": false
+  },
+  {
+   "label": "Value at 10x / 13x / 25x",
+   "value": "$102.34 / $136.24 / $271.80",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ owner earnings (ex net cash)",
+   "value": "19.5x",
+   "bold": false
+  },
+  {
+   "label": "Margin of safety at 10x",
+   "value": "−105%",
+   "bold": true
+  },
+  {
+   "label": "AISC ÷ spot",
+   "value": "–",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "HOLD",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Owner earnings** = adjusted net income + D&A − sustaining capex, × periods a year.",
+  "**No re-pricing to spot**: earnings stay at the company's own realised prices.",
+  "**Value** = owner earnings × 10 (cautious) and × 13 (fair), plus net cash per share.",
+  "**Rule**: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
+ ],
+ "example": "**Worked example:** (9,940 − 4,444) × 4 ÷ 1,946.0m shares = **$11.30** a share. × 10 − $10.63 net debt = **$102.34** (cautious); × 13 = **$136.24** (fair). Price $209.73.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 0.0510242667,
+  "profit_growth": 0.0657265947,
+  "eps_then": 11.5415788,
+  "eps_now": 13.748587,
+  "profit_then": 21369000000.0,
+  "profit_now": 26976000000.0,
+  "price_growth": 0.131995246,
+  "price_change_1y": 0.393554789,
+  "pe_change": 0.180362266,
+  "pe_now": 15.099351,
+  "roe": 0.13853,
+  "base_label": "FY23",
+  "latest_label": "TTM Sep 26",
+  "years": 2.74880219,
+  "grade": "C",
+  "comment": "Profits +7%/yr vs price +13%/yr – P/E up 18% in 3 years. Watch / hold on the value report.",
+  "source": "yahoo",
+  "source_label": "Yahoo Finance statements",
+  "page": null,
+  "report_ccy": "USD",
+  "unit": "m"
+ },
+ "notes": [
+  "Valued on 'normal oil' (Q3-2025, Brent ~$69) because Q3-2026 includes a war-driven spike",
+  "10x/13x multiples for a depleting, cyclical oil major"
+ ],
+ "sources": [
+  "Chevron Q3-2026 earnings, 30 Oct 2026; Q3-2025 for normal-oil basis",
+  "Value vs Price – main report (Q3 results), 4 Nov 2026"
+ ],
+ "neighbours": {
+  "previous": "AVGO",
+  "next": "GOOGL"
+ },
+ "chart": "lists/tech/CVX.chart.json"
+}

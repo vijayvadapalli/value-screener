@@ -1,0 +1,570 @@
+{
+ "schema": 1,
+ "kind": "company",
+ "list": "nifty50",
+ "list_title": "Nifty 50",
+ "as_of": "2026-12-26",
+ "ticker": "JIOFIN",
+ "display_ticker": "JIOFIN",
+ "name": "Jio Financial Services Ltd.",
+ "model": "growth",
+ "model_label": "Growth – reverse DCF",
+ "tier": null,
+ "signal": "red",
+ "action": "Expensive – don't add",
+ "meta": {
+  "period": "TTM to Sep 2026",
+  "period_end": "2026-09-30",
+  "period_reported": null,
+  "price_date": "24 Dec 2026",
+  "price_source": "yfinance JIOFIN.NS"
+ },
+ "screener_url": "https://www.screener.in/company/JIOFIN/consolidated/",
+ "flags": [
+  "one-off quarter removed"
+ ],
+ "cards": [
+  {
+   "label": "Price",
+   "value": "₹203.10",
+   "caption": "24 Dec 2026 · what you pay",
+   "tone": "price"
+  },
+  {
+   "label": "Value, no growth",
+   "value": "₹22.35",
+   "caption": "12.1x EPS + net cash · what you get",
+   "tone": "blue"
+  },
+  {
+   "label": "Margin of safety",
+   "value": "< −200%",
+   "caption": "at no growth · your cushion",
+   "tone": "red"
+  },
+  {
+   "label": "Buy level",
+   "value": "≤ ₹27.68",
+   "caption": "price at 5% growth a year",
+   "tone": "green"
+  },
+  {
+   "label": "Growth needed",
+   "value": "+61.3%",
+   "caption": "a year for 5 years",
+   "tone": "red"
+  }
+ ],
+ "headline": "At **₹203.10** (24 Dec 2026) Jio Financial Services Ltd. is worth **₹22.35** a share with no growth. The price needs earnings to grow **+61.3%** a year for 5 years – **Expensive – don't add**.",
+ "band": [
+  {
+   "label": "Buy · 5%/yr",
+   "value": 27.675,
+   "kind": "buy"
+  },
+  {
+   "label": "No growth",
+   "value": 22.3543503,
+   "kind": "value"
+  },
+  {
+   "label": "10%/yr",
+   "value": 34.033119,
+   "kind": "value"
+  },
+  {
+   "label": "20%/yr",
+   "value": 50.4758565,
+   "kind": "value"
+  },
+  {
+   "label": "Sell · 25%/yr",
+   "value": 60.9031362,
+   "kind": "sell"
+  }
+ ],
+ "price": 203.1,
+ "price_ccy": "INR",
+ "heat": {
+  "title": "Value by growth a year and exit multiple",
+  "rows": [
+   "exit 12x",
+   "exit 15x",
+   "exit 18x"
+  ],
+  "cols": [
+   "-5%",
+   "0%",
+   "+5%",
+   "+10%",
+   "+15%",
+   "+20%",
+   "+25%"
+  ],
+  "values": [
+   [
+    15.5042931,
+    19.2136427,
+    23.6665727,
+    28.974978,
+    35.2616466,
+    42.6607709,
+    51.3184571
+   ],
+   [
+    17.9345128,
+    22.3543503,
+    27.675,
+    34.033119,
+    41.5787315,
+    50.4758565,
+    60.9031362
+   ],
+   [
+    20.3647325,
+    25.495058,
+    31.6834273,
+    39.0912601,
+    47.8958164,
+    58.2909422,
+    70.4878153
+   ]
+  ],
+  "gaps": [
+   [
+    -0.923661777,
+    -0.905398116,
+    -0.8834733,
+    -0.857336396,
+    -0.826382833,
+    -0.789951891,
+    -0.74732419
+   ],
+   [
+    -0.911696146,
+    -0.889934267,
+    -0.863737075,
+    -0.832431713,
+    -0.79527951,
+    -0.751472888,
+    -0.700132269
+   ],
+   [
+    -0.899730514,
+    -0.874470419,
+    -0.844000851,
+    -0.80752703,
+    -0.764176187,
+    -0.712993884,
+    -0.652940348
+   ]
+  ]
+ },
+ "curve": {
+  "kind": "xy",
+  "title": "Value per share by growth · 12% return, 15x exit",
+  "x_label": "Earnings growth a year for 5 years (%)",
+  "y_label": "Per share (₹)",
+  "x_suffix": "%",
+  "series": [
+   {
+    "label": "Value per share",
+    "points": [
+     [
+      -10.0,
+      14.2915689
+     ],
+     [
+      -9.23728814,
+      14.8016417
+     ],
+     [
+      -8.47457627,
+      15.3275478
+     ],
+     [
+      -7.71186441,
+      15.8696725
+     ],
+     [
+      -6.94915254,
+      16.4284075
+     ],
+     [
+      -6.18644068,
+      17.0041507
+     ],
+     [
+      -5.42372881,
+      17.5973067
+     ],
+     [
+      -4.66101695,
+      18.2082863
+     ],
+     [
+      -3.89830508,
+      18.837507
+     ],
+     [
+      -3.13559322,
+      19.4853928
+     ],
+     [
+      -2.37288136,
+      20.1523743
+     ],
+     [
+      -1.61016949,
+      20.838889
+     ],
+     [
+      -0.847457627,
+      21.5453808
+     ],
+     [
+      -0.0847457627,
+      22.2723006
+     ],
+     [
+      0.677966102,
+      23.0201063
+     ],
+     [
+      1.44067797,
+      23.7892622
+     ],
+     [
+      2.20338983,
+      24.5802401
+     ],
+     [
+      2.96610169,
+      25.3935183
+     ],
+     [
+      3.72881356,
+      26.2295826
+     ],
+     [
+      4.49152542,
+      27.0889256
+     ],
+     [
+      5.25423729,
+      27.972047
+     ],
+     [
+      6.01694915,
+      28.8794541
+     ],
+     [
+      6.77966102,
+      29.8116609
+     ],
+     [
+      7.54237288,
+      30.7691893
+     ],
+     [
+      8.30508475,
+      31.752568
+     ],
+     [
+      9.06779661,
+      32.7623335
+     ],
+     [
+      9.83050847,
+      33.7990296
+     ],
+     [
+      10.5932203,
+      34.8632076
+     ],
+     [
+      11.3559322,
+      35.9554265
+     ],
+     [
+      12.1186441,
+      37.0762528
+     ],
+     [
+      12.8813559,
+      38.2262606
+     ],
+     [
+      13.6440678,
+      39.4060319
+     ],
+     [
+      14.4067797,
+      40.6161564
+     ],
+     [
+      15.1694915,
+      41.8572317
+     ],
+     [
+      15.9322034,
+      43.129863
+     ],
+     [
+      16.6949153,
+      44.4346637
+     ],
+     [
+      17.4576271,
+      45.7722552
+     ],
+     [
+      18.220339,
+      47.1432668
+     ],
+     [
+      18.9830508,
+      48.5483358
+     ],
+     [
+      19.7457627,
+      49.9881079
+     ],
+     [
+      20.5084746,
+      51.4632368
+     ],
+     [
+      21.2711864,
+      52.9743846
+     ],
+     [
+      22.0338983,
+      54.5222213
+     ],
+     [
+      22.7966102,
+      56.1074258
+     ],
+     [
+      23.559322,
+      57.7306851
+     ],
+     [
+      24.3220339,
+      59.3926945
+     ],
+     [
+      25.0847458,
+      61.0941581
+     ],
+     [
+      25.8474576,
+      62.8357884
+     ],
+     [
+      26.6101695,
+      64.6183066
+     ],
+     [
+      27.3728814,
+      66.4424423
+     ],
+     [
+      28.1355932,
+      68.3089341
+     ],
+     [
+      28.8983051,
+      70.2185293
+     ],
+     [
+      29.6610169,
+      72.1719839
+     ],
+     [
+      30.4237288,
+      74.1700628
+     ],
+     [
+      31.1864407,
+      76.2135399
+     ],
+     [
+      31.9491525,
+      78.303198
+     ],
+     [
+      32.7118644,
+      80.4398289
+     ],
+     [
+      33.4745763,
+      82.6242334
+     ],
+     [
+      34.2372881,
+      84.8572217
+     ],
+     [
+      35.0,
+      87.1396129
+     ]
+    ],
+    "tone": "blue",
+    "dashed": false
+   }
+  ],
+  "fill": null,
+  "hlines": [
+   {
+    "at": 203.1,
+    "label": "price ₹203.10",
+    "tone": "price",
+    "dotted": false
+   }
+  ],
+  "vlines": [],
+  "marks": [],
+  "zones": [
+   {
+    "start": -10.0,
+    "end": 5.0,
+    "tone": "buy"
+   },
+   {
+    "start": 25.0,
+    "end": 35.0,
+    "tone": "sell"
+   }
+  ],
+  "bars": [],
+  "note": ""
+ },
+ "extra": null,
+ "eps_history": {
+  "years": [
+   "Mar 2024",
+   "Mar 2025",
+   "Mar 2026"
+  ],
+  "eps": [
+   2.53,
+   2.54,
+   2.46
+  ],
+  "cash_conversion": [
+   -0.422429907,
+   -6.25480471,
+   -9.89045484
+  ]
+ },
+ "figures": [
+  {
+   "label": "Earnings per share used",
+   "value": "₹1.84",
+   "bold": false
+  },
+  {
+   "label": "12-month EPS (one-offs removed)",
+   "value": "₹1.84",
+   "bold": false
+  },
+  {
+   "label": "5-year average EPS",
+   "value": "₹2.51",
+   "bold": false
+  },
+  {
+   "label": "One-off quarter replaced",
+   "value": "1.26 → 0.47",
+   "bold": false
+  },
+  {
+   "label": "Net cash per share",
+   "value": "₹0.00",
+   "bold": false
+  },
+  {
+   "label": "Discount rate · no-growth multiple",
+   "value": "12% · 12.1x",
+   "bold": false
+  },
+  {
+   "label": "Value: no growth / 10% / 20% a year",
+   "value": "₹22.35 / ₹34.03 / ₹50.48",
+   "bold": false
+  },
+  {
+   "label": "Growth the price needs",
+   "value": "+61.3%",
+   "bold": true
+  },
+  {
+   "label": "P/E (ex net cash)",
+   "value": "110.1",
+   "bold": false
+  },
+  {
+   "label": "Price ÷ book (fair = 5-yr ROE × no-growth multiple)",
+   "value": "1.04",
+   "bold": false
+  },
+  {
+   "label": "Market value",
+   "value": "US$14.8bn",
+   "bold": false
+  },
+  {
+   "label": "Zone",
+   "value": "SELL",
+   "bold": false
+  }
+ ],
+ "price_cases": [],
+ "forward": null,
+ "steps": [
+  "**Earnings per share**: 12-month EPS 1.84.",
+  "**Value** = 5 years of earnings growing at g, then sold at 15x, discounted at 12% (no-growth multiple 12.1x), with no net-cash adjustment for a financial.",
+  "**Growth needed** = the yearly growth that makes the value equal the price.",
+  "**Rule**: green if it needs ≤ 5% a year, blue 5–25%, red ≥ 25%. Cyclicals and cash conversion below 70% are capped at blue."
+ ],
+ "example": "**Worked example:** EPS ₹1.84 (12-month EPS 1.84) × 12.1 (no-growth multiple at 12%) + ₹0.00 net cash = **₹22.35**. To be worth ₹203.10, earnings must grow **+61.3%** a year for 5 years.",
+ "before_buying": null,
+ "profit_vs_price": {
+  "sales_growth": 3.28,
+  "profit_growth": 2.93,
+  "eps_then": null,
+  "eps_now": null,
+  "profit_then": 31.0,
+  "profit_now": 1712.0,
+  "price_growth": -0.05,
+  "price_change_1y": -0.32,
+  "pe_change": -0.985874847,
+  "pe_now": 81.3,
+  "roe": 0.01,
+  "base_label": "FY23",
+  "latest_label": "TTM",
+  "years": 3.0,
+  "grade": "A",
+  "comment": "Profits +293%/yr vs price -5%/yr – P/E down 99% in 3 years. Expensive on the value report.",
+  "source": "screener",
+  "source_label": "Screener.in",
+  "page": "https://www.screener.in/company/JIOFIN/consolidated/",
+  "report_ccy": "INR",
+  "unit": "cr"
+ },
+ "notes": [
+  "Net cash not yet added – set balance from StockAnalysis (cash & short-term investments − total debt incl. leases)",
+  "Nifty v2: EPS (attributable, as Screener reports it), net profit and cash from operations from Screener.in",
+  "Shares derived from Screener's market value ÷ price"
+ ],
+ "sources": [
+  "Screener.in consolidated page, fetched 18 Nov 2026: https://www.screener.in/company/JIOFIN/consolidated/"
+ ],
+ "neighbours": {
+  "previous": "ITC",
+  "next": "JSWSTEEL"
+ },
+ "chart": "lists/nifty50/JIOFIN.chart.json"
+}

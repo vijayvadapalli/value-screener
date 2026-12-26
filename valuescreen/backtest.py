@@ -160,7 +160,7 @@ def _result(start, today, screened, picks, near, skipped, short_history, idx, di
 
 
 def with_filters(b: dict, s: dict, f: dict) -> dict:
-    """One start date's result with the settings panel's default switches (growth_screen.filters), as screen.js
+    """One start date's result with the settings panel's default switches (growth_screen.filters), as screen.ts
     backtestAll does: cyclicals out of the picks and of all screened, government-owned and low promoter holding out of
     the picks (a holding not known then is not held against a stock). `all_rows` keeps everyone – the page's panel
     re-picks from them when a switch is turned off."""

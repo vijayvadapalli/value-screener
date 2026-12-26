@@ -2,7 +2,7 @@
 judged like a NAV on its cautious value (see leases.py for the valuation)."""
 from __future__ import annotations
 
-from .. import plot
+from .. import curve_spec as cs
 from .. import style as S
 from ..fmt import money
 from .base import Kind
@@ -89,47 +89,34 @@ class LeasesKind(Kind):
         return [("Buy · 0.8× cautious", r["buy_level"], "buy"), ("Cautious", r["v_low"], "value"), ("Base", r["v_base"], "value"),
                 ("Fair", r["v_high"], "value"), ("Sell · 1.5× cautious", r["call_level"], "sell")]
 
-    def curve(self, ax, r, c, cfg):
-        """What you earn a year at each purchase price, base and cautious."""
+    def curve_data(self, r, c, cfg):
         base = [(p, a) for p, a, _ in r["irr_curve"] if a is not None]
         cautious = [(p, b) for p, _, b in r["irr_curve"] if b is not None]
-        ax.plot([p for p, _ in base], [a * 100 for _, a in base], color=S.SIGNAL["blue"], lw=1.6, label="Base")
-        ax.plot([p for p, _ in cautious], [b * 100 for _, b in cautious], color=S.SIGNAL["blue"], lw=1.3, ls=(0, (4, 2)),
-                label="Cautious")
-        plot.price_line(ax, r["price"], r["price_ccy"], vertical=True)
-        ax.axhline(10, color=S.MUTED, lw=0.8, ls=":")
-        ax.set_xlabel(f"Price paid per share ({S.CURRENCY_SYMBOL.get(r['price_ccy'], '')})")
-        ax.set_ylabel("Return a year (%)")
-        ax.legend(loc="upper right")
-        plot.title(ax, "What you earn a year at each purchase price")
-        return True
+        return cs.xy("What you earn a year at each purchase price",
+                     f"Price paid per share ({S.CURRENCY_SYMBOL.get(r['price_ccy'], '')})", "Return a year (%)",
+                     series=[cs.line("Base", [p for p, _ in base], [a * 100 for _, a in base]),
+                             cs.line("Cautious", [p for p, _ in cautious], [b * 100 for _, b in cautious], dashed=True)],
+                     vlines=[cs.price_rule(r["price"], r["price_ccy"])], hlines=[cs.rule(10, "10%", dotted=True)])
+
+    def extra_data(self, r):
+        parts = r.get("parts", {}).get("Base")
+        if not parts:
+            return None
+        labels, values = list(parts), [v / r["shares_m"] for v in parts.values()]
+        n_projects = len(labels) - 5   # the last five parts are bitcoin, bitcoin stake, cash, other operations, other debt
+        out, running = [], 0.0
+        for i, (label, v) in enumerate(zip(labels, values)):
+            tone = "red" if v < 0 else "blue" if i < n_projects else "#4FA884"
+            out.append(cs.bar(label, running, v, tone, f"{v:+.1f}".replace("-", "−")))
+            running += v
+        out.append(cs.bar("Value", 0.0, running, "ink", f"{running:.1f}"))
+        return cs.bars("Where the base-case value comes from", cs.per_share(r["price_ccy"]), out,
+                       hlines=[cs.price_rule(r["price"], r["price_ccy"])])
 
     def heat_grid(self, r, c, cfg):
         returns, resids, grid = r["sens_return_resid"]
         return ("Return wanted × site value when the leases end (base case)", [f"return {x*100:.0f}%" for x in returns],
                 [f"{y}x NOI" for y in resids], grid)
-
-    def extra_chart(self, r, path):
-        """Where the base-case value per share comes from."""
-        parts = r.get("parts", {}).get("Base")
-        if not parts:
-            return None
-        fig, ax = plot.new_figure(plot.PANEL_SIZE)
-        labels, values = list(parts), [v / r["shares_m"] for v in parts.values()]
-        n_projects = len(labels) - 5   # the last five parts are bitcoin, bitcoin stake, cash, other operations, other debt
-        running = 0.0
-        for i, v in enumerate(values):
-            colour = S.SIGNAL["red"] if v < 0 else S.SIGNAL["blue"] if i < n_projects else "#4FA884"
-            ax.bar(i, v, bottom=running, color=colour, width=0.62)
-            ax.text(i, running + max(v, 0) + 0.4, f"{v:+.1f}".replace("-", "−"), ha="center", fontsize=6.5)
-            running += v
-        ax.bar(len(labels), running, color=S.INK, width=0.62)
-        ax.text(len(labels), running + 0.4, f"{running:.1f}", ha="center", fontsize=7, fontweight="semibold")
-        plot.price_line(ax, r["price"], r["price_ccy"])
-        ax.set_xticks(range(len(labels) + 1), [x.replace(" ", "\n", 1) for x in labels] + ["Value"], fontsize=6.2)
-        plot.per_share_axis(ax, r["price_ccy"])
-        plot.title(ax, "Where the base-case value comes from")
-        return plot.save(fig, path)
 
     def value_lines(self, r):
         return [(r.get("buy_level"), "Buy", "buy", S.VALUE_LIGHT, True),
