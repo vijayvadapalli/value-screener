@@ -1,8 +1,10 @@
 """SEC EDGAR access: the official figures every US company files (free, no account).
 
-The SEC requires each automated request to say who is asking, so set this once in your shell profile:
-    export SEC_USER_AGENT="Your Name your.email@example.com"
-The address is read from the environment only – it is never written into the project.
+The SEC requires each automated request to say who is asking: a name and an email address. Store it once in the macOS
+Keychain (the command asks for the value – type e.g. Your Name your.email@example.com):
+    security add-generic-password -U -a "$USER" -s value-screener-sec-user-agent -w
+or set SEC_USER_AGENT in the environment, which wins over the Keychain. The launchd jobs read the Keychain, so nothing
+needs to go in their plists. The address is never written into the project.
 
     company_tickers()          {ticker: cik} for every SEC filer
     download_bulk(path)        the nightly companyfacts.zip (all filers, ~1–1.5 GB), refreshed when older than a week
@@ -13,6 +15,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
 import time
 import urllib.request
 import zipfile
@@ -27,11 +31,23 @@ class SecError(RuntimeError):
     pass
 
 
+KEYCHAIN_ITEM = "value-screener-sec-user-agent"
+
+
+def _from_keychain() -> str:
+    """The contact stored in the macOS Keychain, or "" (no Keychain, or nothing stored)."""
+    if not shutil.which("security"):
+        return ""
+    p = subprocess.run(["security", "find-generic-password", "-a", os.environ.get("USER", ""), "-s", KEYCHAIN_ITEM, "-w"],
+                       capture_output=True, text=True)
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
 def user_agent() -> str:
-    ua = os.environ.get("SEC_USER_AGENT", "").strip()
+    ua = os.environ.get("SEC_USER_AGENT", "").strip() or _from_keychain()
     if "@" not in ua:
-        raise SecError('Set SEC_USER_AGENT to "Your Name your.email@example.com" first – the SEC requires a contact '
-                       "in every request. Add it to ~/.zshrc and open a new terminal.")
+        raise SecError('No SEC contact – the SEC requires a name and email in every request. Store it once: security '
+                       f'add-generic-password -U -a "$USER" -s {KEYCHAIN_ITEM} -w  (or set SEC_USER_AGENT)')
     return ua
 
 

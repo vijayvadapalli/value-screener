@@ -48,6 +48,6 @@ the tests, then rewrites the brief. Fix any failed step (it is listed at the end
 
 ## 6. Tell the user
 A short summary: signals that changed, results read, news that matters, green names and names near buy levels,
-research rules near or triggered, and anything that needs their decision. Point to the site (public; it updates once
-the run is committed and pushed) and to `output/private/research.html` and `output/private/weekly-brief.md` (private).
+research rules near or triggered, and anything that needs their decision. Point to the site (public; `weekly.py` publishes it
+when the tests pass) and to `output/private/research.html` and `output/private/weekly-brief.md` (private).
 If code or docs changed, update README.md and docs/ARCHITECTURE.md, and suggest a one-line commit message.

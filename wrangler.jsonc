@@ -1,11 +1,8 @@
 {
   // The site: the Svelte app in web/, built to static files from the page data in web/data/ (written by the Python
-  // runs). `wrangler deploy` – and Cloudflare's build on every push – runs build.command first, then uploads web/build/.
+  // runs). tools/publish_site.sh builds it and uploads web/build/ from the Mac after each run – see that script.
   "name": "value-screener",
   "compatibility_date": "2026-12-25",
-  "build": {
-    "command": "cd web && npm ci && npm run build"
-  },
   "assets": {
     "directory": "./web/build",
     // /core.html → /core, so links to the old report pages keep working

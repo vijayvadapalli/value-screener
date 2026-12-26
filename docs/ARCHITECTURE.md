@@ -54,7 +54,7 @@ flowchart LR
     MRG["Research merge<br/>their levels vs our value"]:::priv
   end
 
-  subgraph OUT["Page data (web/data/, JSON, in git)"]
+  subgraph OUT["Page data (web/data/, JSON, rebuilt by every run)"]
     FULL["Each list: summary + a page per company<br/>value · profit vs price · markets"]:::done
     SCR["Screens<br/>miners · US · Nifty"]:::done
     MPR["Model portfolios"]:::done
@@ -63,7 +63,7 @@ flowchart LR
   end
 
   subgraph PUB["Published"]
-    REP["Svelte app (web/) → static site<br/>Cloudflare builds it on every push"]:::pub
+    REP["Svelte app (web/) → static site<br/>uploaded to Cloudflare after every run"]:::pub
   end
 
   REL --> CF
@@ -155,7 +155,8 @@ flowchart LR
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
 | `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept). Run by launchd: daily (core, watchlist) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00 |
-| `commit_run.sh` | commit only a run's output (page data, company files, long-term series, ETF holdings) as its own commit; code left out and listed. Pushing it publishes: Cloudflare builds the site (`wrangler.jsonc`) |
+| `publish_site.sh` | build the app from `web/data/` and upload it to Cloudflare (`wrangler.jsonc`); refuses when a report has no data or the build fails. The daily job runs it after a good run, `weekly.py` as its last step when the tests pass; the token and account ID come from the Keychain |
+| `commit_run.sh` | commit only a run's changed inputs (company files, long-term series, ETF holdings) as its own commit; code left out and listed. Not needed to publish |
 
 ## 4. Banks and other lenders
 
@@ -190,7 +191,7 @@ flowchart LR
   W["Weekly report"]:::priv --> R["data/private/research/*.yaml"]:::priv
   R --> P["output/private/research.html<br/>levels · targets · stance · trade ideas · notes · their view vs ours"]:::priv
   R -- "support / resistance prices only,<br/>no source name, no notes" --> C["Public charts<br/>'watched levels'"]:::pub
-  C --> G["web/data/ → the site (Cloudflare)"]:::pub
+  C --> G["web/data/ → the site (uploaded from the Mac)"]:::pub
 ```
 
 - `data/private/` and `output/private/` are in `.gitignore`, and the site is built only from `web/data/`.
@@ -231,7 +232,7 @@ flowchart TD
 | Screen pages answer first: who passes, near misses on one line, five rules and the funnel in plain words, backtest below the results, sliders and method folded; disclaimer and copyright on every page | built |
 | Nifty 50 / Midcap 150 in three tabs (Dr. Gupta's screen · value vs price · growth priced in); the panel open with every switch on by default, the backtest and its chart at the same defaults; rules folded under a live summary line | built |
 | Core buy-zone and review lists (green + near support + RSI < 30) with a private decision log | built |
-| Publishing: the app on Cloudflare, built on every push; the old `….html` addresses redirect | built |
+| Publishing: the app on Cloudflare, uploaded from the Mac after each run; the old `….html` addresses redirect | built |
 | **Stage 1** – price history for core, tech, oil and promoted miners (49 symbols, 10 years daily) | built |
 | **Stage 2** – charts in the public reports: candles, SMA 20/50/200, RSI, volume, auto trend lines and levels, value / buy / add / sell lines, E / D / S markers (watched levels follow with stage 3) | built |
 | **Stage 3** – private research: weekly capture, private report (rules near / triggered, agree / conflict with our valuation, charts with their levels), plain watched levels on public charts; every chart in the report redrawn – their levels and trend lines on the timeframe they were drawn on, ratio charts (gold ÷ silver, SILJ ÷ GDX, uranium ÷ gold …) and past stretches (silver 1971–80) | built |
@@ -239,7 +240,8 @@ flowchart TD
 | Site data for the Svelte app: every public page as JSON in `web/data/`, checked against a typed schema (`valuescreen/site/`), TypeScript types generated for the app | built |
 | Svelte app in `web/` (SvelteKit, static): every public report ported – lists with a page per company, the Indian lists' tabbed screen, US screen and company pages, miners screen, model portfolios – with the price chart (Lightweight Charts v5) and each model's charts drawn from data (`curve_spec.py`); checked side by side against the Python pages | built |
 | Switch-over: Cloudflare builds and serves the app, `reports/` is gone, the Python page code is deleted (matplotlib now only draws the docs); portfolio-manager's holding pages draw the screener's company page from `vs-company.js` | built |
-| Publish every run from the Mac without a commit (wrangler deploy at the end of the daily and weekly jobs; page data out of git) | next |
+| Publish every run from the Mac without a commit (`publish_site.sh` at the end of the daily and weekly jobs; page data out of git) | built |
+| Daily prices out of the company files (so a file changes only with new results), and one run at a time (a lock shared by the jobs) | next |
 | Private pages (research, decision log, portfolio) as a local-only build of the app from `web/data-private/` | planned |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
@@ -255,8 +257,8 @@ flowchart TD
   reference and never used in a value.
 - **Quick screens filter, full files decide.** A quick-screen green means "make a full company file", never "buy".
 - **The same rules every time.** Thresholds live in `config.yaml`, not in judgement on the day.
-- **Rebuildable data stays out of git.** Databases and caches can be downloaded again; only inputs and the published
-  page data are committed.
+- **Rebuildable data stays out of git.** Databases, caches and the page data can be rebuilt; only code and inputs
+  (company files, lists, config, long-term series) are committed.
 - **Private stays private.** Paid research and personal holdings never reach the public repo or the site.
 - **Educational framework, not investment advice.**
 

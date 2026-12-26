@@ -111,7 +111,7 @@ use it.
 
 The whole routine is one command – `python tools/weekly.py` (`--quick` skips Nifty 50 and the two big screens):
 prices, price history, every report with live metal prices, the screens, the model portfolios, the private research
-report and the tests, then a short brief (signal changes, results due, names near our buy levels, research rules near
+report and the tests, then it publishes the site (`tools/publish_site.sh`, if the tests passed) and writes a short brief (signal changes, results due, names near our buy levels, research rules near
 or triggered) in `output/private/weekly-brief.md`. In Claude Code, `/weekly` (`.claude/skills/weekly/SKILL.md`) also
 reads new results into the company files, checks the news and captures the weekly research report before running it.
 Just the four main lists – prices, price history, then the core, watchlist, oil and tech reports – is
@@ -121,12 +121,14 @@ Share prices update after each market closes – for US listings that is about 9
 previous day's close.
 
 **On a schedule (macOS launchd, local to this Mac):** `~/Library/LaunchAgents/com.valuescreener.daily.plist` runs
-`tools/update.sh core watchlist` Monday–Friday at 22:30, and `com.valuescreener.weekly.plist` runs `tools/weekly.py`
-on Saturdays at 08:00. Both then run `tools/prune_reports.py`, and log to `output/logs/`. A run missed while the Mac
-slept runs when it wakes; each job runs under `caffeinate -i` so the Mac does not idle-sleep halfway through (closing
-the lid still sleeps it). launchd does not read `~/.zshrc`: the US screen's `SEC_USER_AGENT` goes in each plist's
-`EnvironmentVariables`. Run one now with `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`; stop one with
-`launchctl bootout gui/$(id -u)/com.valuescreener.daily`. The scheduled weekly run is the script only – reading
+`tools/update.sh core watchlist` Monday–Friday at 22:30 and then, if it succeeded, `tools/publish_site.sh`; and
+`com.valuescreener.weekly.plist` runs `tools/weekly.py` (which publishes as its last step) on Saturdays at 08:00. So the
+site updates after every scheduled run, with no commit. Both then run `tools/prune_reports.py`, and log to
+`output/logs/`. A run missed while the Mac slept runs when it wakes; each job runs under `caffeinate -i` so the Mac
+does not idle-sleep halfway through (closing the lid still sleeps it). launchd does not read `~/.zshrc`, so the jobs
+take their secrets from the Keychain: the US screen's SEC contact and the Cloudflare token (see
+[Publishing](#publishing-the-site)). Run one now with `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`; stop
+one with `launchctl bootout gui/$(id -u)/com.valuescreener.daily`. The scheduled weekly run is the script only – reading
 results, the news check and the research capture still need `/weekly`.
 
 **Old reports:** runs before the switch to the app left dated HTML copies in `output/`
@@ -174,7 +176,7 @@ The tests read a frozen copy of the 4 Nov 2026 data in `tests/fixtures/nov2026/`
 `data/` never breaks them.
 
 Every run writes the list's page data to `web/data/lists/` – `<list>.json` (the summary, screens, markets) and a
-file per company in `web/data/lists/<list>/` – which git tracks and the site is built from. The list page has a
+file per company in `web/data/lists/<list>/` – which the site is built from (not in git: every run rewrites it). The list page has a
 summary table (click a column to sort; filter by signal or grade; search by name) where every ticker links to its
 company page: the headline, the "how to read" cards, the valuation band, charts, key figures, the calculation, the
 profit-vs-price comparison, notes and linked sources, with links back to the list and to the previous and next
@@ -209,7 +211,7 @@ companies in `data/companies/` and `output/`:
 | | Metals / tech (default) | NIFTY 50 |
 |---|---|---|
 | Company files | `data/companies/` | `data/nifty50/companies/` |
-| Page data (tracked by git, published) | `web/data/lists/<list>.json` etc. | `web/data/lists/nifty50.json` etc. |
+| Page data (published, not in git) | `web/data/lists/<list>.json` etc. | `web/data/lists/nifty50.json` etc. |
 | Working files (`ranked.csv`, `signals_log.csv`, `runs.json`, caches) | `output/` | `output/nifty50/` |
 | Screen table and cached Yahoo data | | `output/nifty50/screen_nifty50.csv`, `output/nifty50/screen_cache/` |
 | Backups from `update_results.py` | `output/backups/` | `output/nifty50/backups/` |
@@ -455,7 +457,8 @@ until the reported quarter replaces them; any figure the release does not give i
 *The S&P 500 / Nasdaq-100 screen: growth needed to justify the price, by sector and company, from SEC figures.*
 
 ```bash
-export SEC_USER_AGENT="Your Name your.email@example.com"   # once, in ~/.zshrc – the SEC requires a contact in every request
+security add-generic-password -U -a "$USER" -s value-screener-sec-user-agent -w   # once – the SEC requires a contact
+                                                            # (type "Your Name your.email@example.com"; SEC_USER_AGENT overrides it)
 pip install beautifulsoup4 lxml yfinance                    # if not installed yet
 python tools/screen_us.py                                   # first run 10–20 minutes, later runs a minute or two
 # the page: /us-screen in the app
@@ -870,26 +873,39 @@ Open Font License). Install these only if you use the feature:
 
 ## Publishing the site
 
-The site is the Svelte app in `web/`, built to static pages from the page data in `web/data/`. Cloudflare builds and
-publishes it on every push to GitHub (`wrangler.jsonc`: `cd web && npm ci && npm run build`, then the pages in
-`web/build/`; Node from `.node-version`). So publishing a run is committing its output and pushing:
+The site is the Svelte app in `web/`, built to static pages from the page data in `web/data/` and uploaded to
+Cloudflare from this Mac – no commit, no push:
+
+```bash
+tools/publish_site.sh             # build web/ and upload it (the daily and weekly jobs run this themselves)
+tools/publish_site.sh --dry-run   # build and check only
+```
+
+It refuses to publish when any report in `web/src/lib/reports.ts` has no data, or when the build fails (a broken link
+fails it), so a bad run leaves the previous site live. The Cloudflare API token and account ID live in the macOS
+Keychain; store them once (each command asks for the value, so it stays out of your shell history):
+
+```bash
+security add-generic-password -U -a "$USER" -s value-screener-cloudflare-token -w     # a token that can edit Workers
+security add-generic-password -U -a "$USER" -s value-screener-cloudflare-account -w   # the account ID
+```
+
+Each upload replaces the previous version of the site. The published pages – including the core list – can be seen
+by anyone with the address. Nothing private can reach the site: the build reads `web/data/` only, and private pages'
+data goes to `web/data-private/`. `web/static/_redirects` sends the old model-portfolio addresses to the new ones;
+every other old `….html` address is redirected by Cloudflare itself (`html_handling` in `wrangler.jsonc`).
+
+**Git holds code and inputs only.** `web/data/` is not in git – every run rewrites it. The company files still change
+with each run (the latest price is written into them), so commit those now and then, apart from code changes:
 
 ```bash
 tools/commit_run.sh --dry-run   # what would go in, and what is left out
-tools/commit_run.sh --push      # commit the run's files as "Run 25 Dec 2026: prices and reports", then push
+tools/commit_run.sh --push      # commit the run's files as "Run 25 Dec 2026: prices and figures", then push
 ```
 
-**Keep runs and code apart.** A run changes hundreds of files – the price in every company file and in the page data –
-so `commit_run.sh` commits only run output: `web/data/`, the company files (`data/companies`, `data/<list>/companies`),
-`data/longterm` and `data/etfs`. Code, tests, docs, list files and config are listed as left out; commit them yourself,
-before or after, with a message that says what changed (`git add valuescreen/ tests/ && git commit -m "…"`). It
-refuses to run while anything is already staged, so nothing rides along by accident.
-
-Each push replaces the previous version of the site; older versions stay only in the git history. The repository is
-public, so the published pages – including the core list – can be seen by anyone. Nothing private can reach the site:
-it is built from `web/data/` only, and private pages' data goes to `web/data-private/`, which git ignores.
-`web/static/_redirects` sends the old model-portfolio addresses to the new ones; every other old `….html` address is
-redirected by Cloudflare itself (`html_handling`).
+`commit_run.sh` commits only run output – the company files (`data/companies`, `data/<list>/companies`),
+`data/longterm` and `data/etfs` – and lists code, tests, docs, list files and config as left out; commit those
+yourself with a message that says what changed. It refuses to run while anything is already staged.
 
 **The page data:** every run writes its pages as JSON to `web/data/` – `lists/<list>.json` with
 `lists/<list>/<ticker>.json` per company, `us-screen.json` with `us-screen/<ticker>.json`, `miners-screen.json` and

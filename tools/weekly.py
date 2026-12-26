@@ -3,6 +3,7 @@
     python tools/weekly.py                 # prices, history, every report, screens, model portfolios, research, tests
     python tools/weekly.py --quick         # skip the slow parts (Nifty 50, Midcap 150, US screen, miners screen)
     python tools/weekly.py --brief-only    # just the brief, from what is already there
+    python tools/weekly.py --no-publish    # everything but the upload to the site
 
 Steps (each one is an existing command, run in order; a failure is reported and the rest carry on):
   1. share prices into the company files (main, miners, Nifty 50)       tools/update_prices.py
@@ -12,7 +13,9 @@ Steps (each one is an existing command, run in order; a failure is reported and 
   5. model portfolios                                                   tools/model_portfolio.py
   6. private research report from the latest capture                    tools/research.py
   7. tests                                                              pytest
-Then the brief → output/private/weekly-brief.md (private: it includes the research rules).
+  8. publish the site, if the tests passed                              tools/publish_site.sh
+Then the brief → output/private/weekly-brief.md (private: it includes the research rules). A step that fails leaves
+its pages as they were, so the site still publishes with the rest.
 
 What still needs judgement – reading new results into company files, the news check, capturing the weekly report –
 is done in Claude Code with the /weekly skill (.claude/skills/weekly/SKILL.md), which runs this script.
@@ -39,9 +42,9 @@ NEAR_BUY = 0.05        # price within 5% above our buy level
 SOON_DAYS = 10         # results due within this many days
 
 
-def run(label, args, log):
+def run(label, args, log, program=PY):
     t0 = time.time()
-    p = subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([program, *args], cwd=ROOT, capture_output=True, text=True)
     ok = p.returncode == 0
     tail = [x for x in (p.stdout + p.stderr).splitlines() if x.strip() and "warn" not in x.lower()][-3:]
     log.append({"step": label, "ok": ok, "seconds": round(time.time() - t0), "tail": tail})
@@ -151,12 +154,18 @@ def main():
     ap = argparse.ArgumentParser(description="The weekly routine and brief")
     ap.add_argument("--quick", action="store_true", help="skip Nifty 50, Midcap 150, the US screen and the miners screen")
     ap.add_argument("--brief-only", action="store_true", help="only write the brief")
+    ap.add_argument("--no-publish", action="store_true", help="do not upload the site at the end")
     args = ap.parse_args()
     today = dt.date.today()
     log = []
     if not args.brief_only:
         for label, cmd in steps(args.quick):
             run(label, cmd, log)
+        if not args.no_publish:
+            if log[-1]["ok"]:   # the tests passed
+                run("publish the site", ["tools/publish_site.sh"], log, program="/bin/sh")
+            else:
+                print("· site not published: the tests failed")
     text = brief(today)
     failed = [x for x in log if not x["ok"]]
     if failed:

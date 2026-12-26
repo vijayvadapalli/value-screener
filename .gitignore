@@ -13,6 +13,9 @@ data/private/
 # Company files for stocks held or traded in portfolio-manager, never committed (they show what was traded)
 data/portfolio/
 
+# The page data every run writes – rebuilt by each run and uploaded by tools/publish_site.sh, so not in git
+web/data/
+
 # Site data for private pages (research, decisions, holdings) – local only, never committed or deployed
 web/data-private/
 

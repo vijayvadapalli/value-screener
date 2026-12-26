@@ -14,7 +14,8 @@ npm run types      # regenerate src/lib/types.ts after changing valuescreen/site
 npm run build:embed  # rebuild ../valuescreen/embed/vs-company.js after changing a company-page component
 ```
 
-Cloudflare builds this app on every push to GitHub and serves `build/` (`../wrangler.jsonc`). `static/_redirects`
+`../tools/publish_site.sh` builds this app and uploads `build/` to Cloudflare (`../wrangler.jsonc`) – the daily and
+weekly jobs run it after each run. `static/_redirects`
 sends the old model-portfolio addresses to the new ones; Cloudflare redirects every other old `….html` address itself.
 
 ## How a page is put together
@@ -45,7 +46,7 @@ Files that start with `+` are SvelteKit's; everything else is ours:
 
 | Path | What |
 |---|---|
-| `data/` | the JSON from Python – one file per page, written by every run (committed) |
+| `data/` | the JSON from Python – one file per page, written by every run (not in git) |
 | `src/lib/types.ts` | the shape of every JSON file, **generated** from `valuescreen/site/schema.py` – do not edit |
 | `src/lib/server/data.ts` | `readPage`, `listPages`, `hasPage` – the only code that reads `data/` |
 | `src/lib/format.ts` | numbers and dates, written exactly as Python's text writes them (`pct`, `money`, `billions`, `day` …) |

@@ -58,11 +58,11 @@ COLUMNS = [
         ("Company files for others", ["vs-company.js draws them", "(portfolio-manager)"], BUILT),
     ]),
     ("PUBLISHED", GREEN, [
-        ("web/data/", ["the page data,", "typed schema – in git"], BUILT),
+        ("web/data/", ["the page data, typed", "schema – rebuilt each run"], BUILT),
         ("Svelte app", ["web/ – static pages, charts", "drawn in the browser"], BUILT),
-        ("Cloudflare", ["builds the app on", "every push"], BUILT),
+        ("Cloudflare", ["publish_site.sh uploads it", "after every run, no commit"], BUILT),
         ("/weekly routine", ["prices, results, news,", "screens, reports, brief"], BUILT),
-        ("Publish from the Mac", ["each run, no commit", "needed"], NEXT),
+        ("Prices out of YAML", ["company files change only", "with new results"], NEXT),
     ]),
 ]
 

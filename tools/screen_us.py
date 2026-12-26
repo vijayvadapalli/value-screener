@@ -1,6 +1,6 @@
 """Quick screen of the S&P 500 and Nasdaq-100 from official SEC figures, with a database of figures and prices.
 
-    export SEC_USER_AGENT="Your Name your.email@example.com"   # once, in ~/.zshrc – the SEC requires a contact
+    security add-generic-password -U -a "$USER" -s value-screener-sec-user-agent -w   # once: the SEC requires a contact
     python tools/screen_us.py              # first run: ~1–1.5 GB SEC download + 6 years of prices (10–20 minutes)
     python tools/screen_us.py              # later runs: SEC figures refreshed weekly, prices daily (a minute or two)
     python tools/screen_us.py --refresh    # download the SEC file again now
