@@ -4,8 +4,11 @@ import datetime as dt
 import pytest
 import yaml
 
+import json
+
 from valuescreen import loader
 from valuescreen import research as R
+from valuescreen.site import private
 
 WEEK = {
     "date": dt.date(2026, 11, 8), "title": "t",
@@ -61,8 +64,17 @@ def test_changes_between_weeks():
 def test_evaluate_and_report(tmp_path):
     rows = R.evaluate(WEEK, {"AAA": 49.0}, {"AAA": {"signal": "red", "action": "Expensive", "buy_level": 49.0, "model": "producer"}})
     assert rows[0]["rules"][0]["status"] == "near" and rows[1]["price"] is None
-    path = R.build_html(WEEK, rows, {}, {}, {}, tmp_path / "private" / "r.html", [WEEK])
-    assert "PRIVATE" in path.read_text()
+    later = dict(WEEK, date=dt.date(2026, 11, 15))
+    written = private.research(later, rows, {"AAA": ["new support 46.00"]}, {}, {"AAA": "/core/AAA"}, [WEEK, later],
+                               root=tmp_path)
+    page = json.loads(written[-1].read_text())
+    assert written[-1] == tmp_path / "research" / "2026-11-15.json" and page["weeks"] == ["2026-11-08", "2026-11-15"]
+    assert page["counts"] == {"triggered": 0, "near": 1, "agree": 1, "conflict": 1}
+    assert page["rules"][0]["status"] == "near" and page["rules"][0]["asset"] == "AAA"   # the closest first
+    aaa = page["assets"][0]
+    assert aaa["ours"]["link"] == "/core/AAA" and "buy 49.00" in aaa["ours"]["summary"]
+    assert aaa["changes"] == ["new support 46.00"] and [w["date"] for w in aaa["history"]] == ["2026-11-08", "2026-11-15"]
+    assert aaa["chart"] is None and page["assets"][1]["ours"] is None
 
 
 def test_load_weeks(tmp_path):
@@ -89,7 +101,7 @@ def test_levels_by_timeframe():
     s, r = R.nearest(110, item)                       # this week's view: the daily levels
     assert s["lo"] == 100 and r["lo"] == 120
     assert R.nearest(110, {"timeframes": {"M": {"support": [60]}}})[0]["lo"] == 60   # long-term only: falls back
-    assert "daily: 100.00 · monthly: 60.00–70.00" in R._lv_list(item, "support")
+    assert [(x["tf"], x["lo"]) for x in private._levels(item, "support")] == [("D", 100), ("M", 60)]   # daily first
 
 
 def test_cup_and_handle_lines():

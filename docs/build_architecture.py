@@ -54,7 +54,7 @@ COLUMNS = [
         ("Screen pages", ["miners, US; Nifty 50 and", "Midcap 150 in three tabs"], BUILT),
         ("Model portfolio pages", ["sleeves, entry, risk,", "market value"], BUILT),
         ("Chart data", ["prices, levels and value", "lines per company"], BUILT),
-        ("Private research", ["research.html +", "weekly brief"], PRIVATE),
+        ("Private research", ["web/data-private/ +", "weekly brief"], PRIVATE),
         ("Company files for others", ["vs-company.js draws them", "(portfolio-manager)"], BUILT),
     ]),
     ("PUBLISHED", GREEN, [
@@ -63,7 +63,7 @@ COLUMNS = [
         ("Cloudflare", ["publish_site.sh uploads it", "after every run, no commit"], BUILT),
         ("/weekly routine", ["prices, results, news,", "screens, reports, brief"], BUILT),
         ("One run at a time", ["a lock shared by the", "daily and weekly jobs"], BUILT),
-        ("Private pages", ["research, decisions, portfolio:", "the app, built locally only"], NEXT),
+        ("Private site", ["research, decisions:", "the app, built locally only"], PRIVATE),
     ]),
 ]
 

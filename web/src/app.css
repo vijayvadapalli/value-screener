@@ -120,6 +120,17 @@ small,
 	font-weight: 600;
 }
 
+/* the banner on top of a private page (the private build only) */
+.private {
+	background: color-mix(in srgb, var(--red) 12%, transparent);
+	color: var(--red);
+	font-weight: 600;
+	font-size: 12.5px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	margin: 0 0 12px;
+}
+
 /* explanations under a table or chart */
 .notes {
 	font-size: 12.5px;

@@ -6,7 +6,7 @@ import math
 import pytest
 
 from valuescreen import chart_levels as L
-from valuescreen import page, pricedb
+from valuescreen import pricedb
 from valuescreen import price_chart as PC
 
 
@@ -108,16 +108,6 @@ def test_payload_converts_pence_and_keeps_value_lines(con):
     assert not usd["same_currency"] and usd["values"] == []         # never draw a value in the wrong currency
     assert "52-week" in PC.caption(p)
     assert PC.payload(con, "NONE", r, c) is None
-
-
-def test_chart_block(con):
-    r = {"model": "physical", "nav": 6.0, "buy_level": 5.1, "call_level": 6.6, "price_ccy": "GBP", "signal": "green", "action": "Buy"}
-    p = PC.payload(con, "YCA.L", r, {"period": {}})
-    html = page.chart_block("YCA", p)
-    assert 'data-pc="pcd-YCA"' in html and 'data-rg="10Y"' in html
-    data = html.split('<script type="application/json" id="pcd-YCA">')[1].split("</script>")[0]
-    assert json.loads(data.replace("<\\/", "</"))["symbol"] == "YCA.L"
-    assert page.chart_block("YCA", None) == ""
 
 
 def test_cameco_uranium_table_parses_month_end_spot():

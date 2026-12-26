@@ -1,4 +1,5 @@
-<!-- The home page: what the site is, then every report as a card with its last run and signal split. -->
+<!-- The home page: what the site is, then every report as a card with its last run and signal split (and, in the
+  private build, the private pages). -->
 <script lang="ts">
 	import { SECTIONS } from '#lib/reports.ts';
 	import { day } from '#lib/format.ts';
@@ -53,6 +54,26 @@
 		{/if}
 	</span>
 {/snippet}
+
+{#if data.privatePages}
+	<h2>Private – this Mac only</h2>
+	<p class="private">Built from web/data-private/ by tools/private_site.sh. Never committed, never published.</p>
+	<div class="grid">
+		{#each data.privatePages.research.slice(0, 1) as week (week)}
+			<a class="card" href="/private/research/{week}">
+				<strong>Research</strong>
+				<span class="about">Your weekly capture next to our valuation: rules near or triggered, their levels on the charts.</span>
+				<span class="facts">week of {day(week)}{#if data.privatePages.research.length > 1} · {data.privatePages.research.length} weeks{/if}</span>
+			</a>
+		{/each}
+		{#each data.privatePages.decisions as list (list)}
+			<a class="card" href="/private/decisions/{list}">
+				<strong>Decisions – {list}</strong>
+				<span class="about">The buy zone and review lists with your whole decision log.</span>
+			</a>
+		{/each}
+	</div>
+{/if}
 
 <p class="how">
 	<strong>Reading a report:</strong> green means the price is below our buy level, blue is watch / hold, red is expensive

@@ -25,7 +25,7 @@ from pathlib import Path
 from . import growth_data, growth_screen, history, loader, longterm, markets, price_chart, pricedb, prices, report
 from . import buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
-from .site import lists as site_lists, out as site_out
+from .site import lists as site_lists, out as site_out, private as site_private
 from .site.parts import ReportExtras
 from .wording import list_title
 from .engine import etf_lookthrough, ranked, run
@@ -344,7 +344,7 @@ def main(argv=None):
     title = list_title(name)
     settings = loader.list_settings(a.list) if a.list else {}
     files = []
-    bz_rows, decisions, private_page = None, [], None
+    bz_rows, decisions = None, []
     if settings.get("buy_zone") and results:   # buy-zone and review lists with the decision log (buy_zone.py)
         bz_rows = buy_zone.rows(results, pcharts, cfg)
         decisions = buy_zone.load_decisions(name)
@@ -353,8 +353,9 @@ def main(argv=None):
                    f"{len(decisions)} decisions in the log, {sum(d['public'] for d in decisions)} public")
         if not pcharts:
             log.append("buy zone: no price charts, so no support or RSI – run python tools/update_history.py")
-        private_page = buy_zone.write_private(bz_rows, decisions, cfg, title, name,   # never published
-                                              out=Path(a.out) / "private" if a.out else None)
+        if not a.out:   # the whole log, for the private build only (web/data-private/); never published
+            site_out.pages(f"decisions {name}", site_private.decisions, name, title, bz_rows, decisions, cfg)
+            log.append(f"private data: web/data-private/decisions/{name}.json (tools/private_site.sh shows it)")
     if results:
         extras = ReportExtras(previous=previous or {}, tech=tech, lookthroughs=lookthroughs,
                               scenario_grids=report.scenario_grids(vals, grow, cfg), log_lines=log,
@@ -372,8 +373,6 @@ def main(argv=None):
                                    name, out, a.pages)
             log.append(f"company files: {max(len(data) - 1, 0)} in {out / a.pages}/, drawn by {out}/assets/vs-company.js")
     files.append(out / "ranked.csv")
-    if private_page:
-        files.append(private_page)
     history.save(runs, cfg["as_of"], results)
     _print_summary(cfg, vals, grow, lookthroughs, log, files)
     return 0

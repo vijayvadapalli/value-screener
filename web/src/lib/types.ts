@@ -618,7 +618,7 @@ export interface CompanyPage {
   chart: string | null;  // path of its price-chart file, relative to web/data/
 }
 
-/** The interactive price chart's data (price_chart.payload): bars, levels, trends and our value lines. Typed loosely for now: the chart component is ported as it is (assets/charts.js). */
+/** The interactive price chart's data (price_chart.payload): bars, levels, trends and our value lines. Typed loosely for now: the chart component was ported as it was (the old assets/charts.js). */
 export interface PriceChart {
   schema: number;
   kind: "chart";
@@ -811,4 +811,100 @@ export interface EmbeddedCompany {
   kind: "embedded-company";
   page: CompanyPage;  // its `chart` path is None: the chart is the field below
   chart: PriceChart | null;
+}
+
+/** A list's buy zone with its whole decision log (buy_zone.py), not only the entries marked public. */
+export interface DecisionsPage {
+  schema: number;
+  kind: "decisions";
+  list: string;
+  title: string;  // the list's title
+  as_of: string;
+  file: string;  // the log it reads: data/private/decisions/<list>.yaml
+  buy_zone: BuyZone;  // decisions: every entry, newest first
+}
+
+/** A support or resistance level from a capture: one price (lo = hi) or a zone. */
+export interface ResearchLevel {
+  lo: number;
+  hi: number;
+  tf: string;  // the chart it was drawn on: D daily, W weekly, M monthly
+}
+
+/** An IF / THEN rule from the capture, and how close the price is to triggering it. */
+export interface ResearchRule {
+  asset: string;
+  when: string;  // below | above
+  lo: number;  // the trigger level (a zone when lo < hi)
+  hi: number;
+  then: string;
+  price: number | null;
+  gap: number | null;  // how far the price still has to move (- fall, + rise); null = no price
+  status: "triggered" | "near" | "waiting" | "no price";
+}
+
+/** Our own valuation of the asset, when it is one of our companies. */
+export interface ResearchOurs {
+  signal: Signal | null;
+  action: string;
+  summary: string;  // margin of safety, the growth the price needs, buy / add / value / sell
+  link: string | null;  // its company page in the site, e.g. /core/AEM
+}
+
+/** The asset in one capture: its levels and stance that week. */
+export interface ResearchWeek {
+  date: string;
+  support: ResearchLevel[];
+  resistance: ResearchLevel[];
+  stance: string;
+}
+
+export interface ResearchAsset {
+  key: string;  // the capture's name for it: a ticker, GOLD, a ratio
+  name: string;
+  kind: string;
+  symbol: string | null;  // its Yahoo symbol
+  price: number | null;  // the latest close (a ratio for ratio charts)
+  stance: string;  // their view
+  support: ResearchLevel[];
+  resistance: ResearchLevel[];
+  targets: ResearchLevel[];  // tf is "" – targets have no chart
+  nearest_support: ResearchLevel | null;
+  support_gap: number | null;  // from the price to it (0 = inside the zone)
+  nearest_resistance: ResearchLevel | null;
+  resistance_gap: number | null;
+  rules: ResearchRule[];
+  notes: string[];
+  ours: ResearchOurs | null;
+  compare: string[];  // "agree: …" / "conflict: …"
+  changes: string[];  // since the previous capture
+  history: ResearchWeek[];  // every capture with the asset, oldest first; empty with one capture
+  chart: string | null;  // its price-chart file, relative to web/data-private/
+}
+
+export interface ResearchCounts {
+  triggered: number;
+  near: number;
+  agree: number;
+  conflict: number;
+}
+
+export interface MacroNote {
+  name: string;
+  text: string;
+}
+
+/** One week's research capture next to our own valuation (research.py): web/data-private/research/<date>.json. */
+export interface ResearchPage {
+  schema: number;
+  kind: "research";
+  date: string;  // the capture's date
+  title: string;
+  weeks: string[];  // every capture's date, oldest first (a week has a page once it is run)
+  near: number;  // within this of a level or trigger counts as near (0.03)
+  counts: ResearchCounts;
+  rules: ResearchRule[];  // every rule, the closest to triggering first
+  assets: ResearchAsset[];
+  themes: string[];
+  macro: MacroNote[];
 }

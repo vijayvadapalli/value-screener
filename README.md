@@ -608,7 +608,7 @@ time `python -m valuescreen run` runs – update the history first.
   level found; *Volume*. Averages: 20-day light grey, 50-day green, 200-day dark red (the longer, the thicker); markers for results (E), dividends (D) and splits (S). A caption gives the price
   against its 50- and 200-day averages, RSI, the 52-week range and the nearest support and resistance.
 - Charts use TradingView's open-source [Lightweight Charts](https://github.com/tradingview/lightweight-charts)
-  (Apache 2.0): the app's own copy from npm, and `valuescreen/vendor/` for the private pages. A company without price
+  (Apache 2.0), the app's own copy from npm. A company without price
   history simply has no chart; the run log says which.
 
 ### Markets in a list (price only)
@@ -651,21 +651,33 @@ python tools/decide.py FNV buy "first third at support" --price 181.40 --public
 ```
 
 Decisions: buy, add, hold, wait, skip, trim, sell, review. Only entries with `--public` (`public: true` in the file)
-appear on the published page; each run also writes the whole log with both lists to
-`output/private/core-decisions.html`. A company's latest decision shows under its name in the lists.
+appear on the published page; each run also writes the whole log with both lists for the private site's
+`/private/decisions/core` page (see [Private pages](#private-pages-on-this-mac-only)). A company's latest decision shows
+under its name in the lists.
 
 ## Private research (your weekly report – never committed)
 
 ```bash
 # 1. capture the week's report into data/private/research/<date>.yaml (Claude can do this from the PDF)
 # 2. build the private report
-python tools/research.py                 # → output/private/research.html (latest capture; --date for an older one)
-open output/private/research.html
+python tools/research.py                 # → web/data-private/research/<date>.json (latest capture; --date for an older one)
+tools/private_site.sh                    # see it: the private site on http://127.0.0.1:4174
 ```
 
 - **Capture:** one YAML file per report – for each stock, ETF, metal or index: support and resistance (a price or a
   `[low, high]` zone), targets, stance and notes, plus the IF / THEN rules, themes and macro notes.
   `data/private/` and `output/` are git-ignored, and the site is built only from `web/data/`.
+
+### Private pages (on this Mac only)
+
+The research report and the decision logs are pages of the app, but only in a private build of it:
+`tools/private_site.sh` builds the whole site plus the pages in `web/data-private/` (written by `tools/research.py`
+and by each run of a list with a buy zone) into `output/private/site/`, and serves it at http://127.0.0.1:4174 – this
+Mac only; Ctrl-C stops it. `--build` builds without serving. The home page then has a *Private* section: the research
+report (`/private/research/<week>`, each week you have run) and each list's decisions (`/private/decisions/core`).
+Nothing of it can be published: `web/data-private/` and `output/` are git-ignored, the published build never reads
+`web/data-private/`, the private build never writes to `web/build/`, and `tools/publish_site.sh` refuses to upload a
+build with a private page in it.
 - **Report:** how close each IF / THEN rule is to triggering (triggered / near within 3% / waiting); every asset's
   price against its nearest support and resistance next to our signal, with **agree** (their support within 5% of our
   buy level or value) and **conflict** (they are keen while our valuation says expensive, or the reverse); a section
@@ -975,30 +987,30 @@ valuescreen/site/          the page data for the app: schema.py (every page's sh
                            portfolios.py, parts.py (shared pieces), out.py (checks and writes web/data/)
 valuescreen/curve_spec.py  each model's own chart as data (value curve, NAV curve, lease bridge)
 valuescreen/profit_vs_price.py  the profit-vs-price method and grades
-valuescreen/page.py        the page shell of the private pages (research, decision logs) until they join the app;
-                           valuescreen/assets/ holds their CSS and the price-chart script
 valuescreen/embed/         vs-company.js, the company page as one script for portfolio-manager (built from web/)
 valuescreen/growth_data.py profit-vs-price figures from Yahoo / Screener.in (screener.py reads Screener pages)
 valuescreen/report.py      ranked CSV, signal log, the cross-company scenario grids
 valuescreen/technicals.py  200-day average, RSI, MACD;  history.py  previous-run figures
 valuescreen/miner_screen.py, etf_holdings.py   the miners quick screen and the ETF holdings it starts from
 valuescreen/pricedb.py   daily price history (output/prices.sqlite) for charts and technical analysis
-valuescreen/chart_levels.py, price_chart.py   moving averages, RSI, support / resistance, trend lines; the chart data for the HTML report
-valuescreen/vendor/         Lightweight Charts (TradingView, Apache 2.0) for the interactive charts
+valuescreen/chart_levels.py, price_chart.py   moving averages, RSI, support / resistance, trend lines; the price charts' data
 valuescreen/site/           the pages as JSON for the Svelte app (web/data/): schema.py (every shape, typed), lists.py,
-                           screens.py, portfolios.py; out.py checks each file against the schema and writes it.
+                           screens.py, portfolios.py, private.py (the private pages → web/data-private/); out.py
+                           checks each file against the schema and writes it.
                            tools/site_types.py turns the schema into web/src/lib/types.ts
 valuescreen/curve_spec.py   a model's own charts as data (lines, marks, zones, bars) – each kind's curve_data / extra_data
 web/                        the Svelte app: src/routes/ (pages), src/lib/ (formatting, sorting, shared components,
-                           types.ts generated from the schema), src/lib/server/data.ts reads web/data/
+                           types.ts generated from the schema), src/lib/server/data.ts reads web/data/ (and, in the
+                           private build only, web/data-private/ for src/routes/private/)
 valuescreen/longterm.py   long-term monthly gold, silver (World Bank), uranium (IMF) and uranium spot (Cameco) for the long-term charts
 valuescreen/markets.py    price-only list entries (commodities, DXY, ETFs): price facts and charts for the Markets section
-valuescreen/research.py   private weekly research: levels, rules, agree / conflict with our valuation, the private report
+valuescreen/research.py   private weekly research: levels, rules, agree / conflict with our valuation, chart patterns
 valuescreen/model_portfolio.py   the model portfolios: candidates from every screen, scoring, sleeves, sizing, report
 valuescreen/us_screen.py, us_universe.py, us_fundamentals.py, sec.py, factsdb.py   the S&P 500 / Nasdaq-100 screen:
                            index lists, SEC download, figures from filings, the SQLite database
 tools/                     update_prices, update_results (AI), fetch_screener, profit_vs_price, make_etf_list, screen_miners, screen_us, model_portfolio, update_history, research, weekly,
-                           screen_universe, make_nse_list, fill_net_cash, decide
+                           screen_universe, make_nse_list, fill_net_cash, decide; publish_site.sh, private_site.sh,
+                           scheduled.sh and one_at_a_time.sh (the launchd jobs and their lock)
 ```
 
 ## Disclaimer

@@ -1,12 +1,13 @@
 """Builds the PRIVATE research report from the weekly captures in data/private/research/ (git-ignored).
 
-    python tools/research.py              # the latest capture → output/private/research.html
+    python tools/research.py              # the latest capture → web/data-private/research/<date>.json
     python tools/research.py --date 2026-11-08
+    tools/private_site.sh                 # then see it: the private build of the app, on this Mac only
 
 Each capture is one YAML file per report (see data/private/research/*.yaml): support / resistance levels, targets,
 IF / THEN rules, stance and notes per asset. The report puts them next to today's price (output/prices.sqlite – any
 symbol not there yet is downloaded first) and our own valuation, with charts showing both sets of levels.
-Nothing here is published: output/ is git-ignored, and the site is built only from web/data/.
+Nothing here is published: web/data-private/ is git-ignored, and the published site is built only from web/data/.
 """
 from __future__ import annotations
 
@@ -16,13 +17,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = "http://localhost:5173"   # the app in web/ (npm run dev); the private pages join it in Stage 5
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import update_history  # noqa: E402
 
 from valuescreen import engine, loader, longterm, price_chart, pricedb  # noqa: E402
 from valuescreen import research as R  # noqa: E402
+from valuescreen.site import private  # noqa: E402
 
 
 def our_companies(cfg):
@@ -139,12 +140,12 @@ def main():
             results[key] = result
             list_name = report or lists.get(key)
             if list_name:
-                links[key] = f"{APP}/{list_name}/{key}"   # the company's page in the app
+                links[key] = f"/{list_name}/{key}"   # the company's page in the site (the private build has it too)
     rows = R.evaluate(week, prices, results)
-    path = R.build_html(week, rows, R.changes(week, previous), charts, links, R.OUT / "research.html", weeks)
+    written = private.research(week, rows, R.changes(week, previous), charts, links, weeks)
     near = [f"{r['asset'] if 'asset' in r else row['key']}" for row in rows for r in row["rules"] if r["status"] in ("near", "triggered")]
     print(f"{len(rows)} assets · rules near or triggered: {', '.join(sorted(set(near))) or 'none'}")
-    print(f"Private report: {path}")
+    print(f"Private report: {written[-1]} ({len(written) - 1} charts) – see it with tools/private_site.sh")
     return 0
 
 

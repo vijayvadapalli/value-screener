@@ -1,8 +1,10 @@
 """Buy-zone and review lists (valuescreen/buy_zone.py) and the private decision log."""
 import datetime as dt
 
+import json
+
 from valuescreen import buy_zone as B
-from valuescreen import page
+from valuescreen.site import lists, private
 
 CFG = {"buy_zone": {"near_support": 0.05, "max_rsi": 30}}
 
@@ -54,14 +56,10 @@ def test_decision_log_round_trip_and_only_public_entries_are_published(tmp_path)
     assert [(d["date"], d["decision"], d["public"]) for d in log] == [(dt.date(2026, 11, 17), "buy", True),
                                                                       (dt.date(2026, 11, 10), "wait", False)]
     rows = B.rows({"AAA": result("AAA", "green")}, {"AAA": chart(100, 25, supports=[97])}, CFG)
-    public = B.section_html(rows, log, CFG)
-    assert "at support: a third" in public and "RSI 34" not in public and "last decision 17 Nov: buy" in public
-    private = B.section_html(rows, log, CFG, private=True)
-    assert "RSI 34" in private and "at support: a third" in private
+    public = lists.buy_zone(rows, log, CFG)
+    assert [d["note"] for d in public["decisions"]] == ["at support: a third"]      # the list page: public entries only
+    page = json.loads(private.decisions("core", "Core", rows, log, dict(CFG, as_of=dt.date(2026, 11, 18)),
+                                        root=tmp_path / "data-private").read_text())
+    assert [d["note"] for d in page["buy_zone"]["decisions"]] == ["at support: a third", "RSI 34"]   # private: all
+    assert page["kind"] == "decisions" and page["file"] == "data/private/decisions/core.yaml"
     assert B.load_decisions("tech", tmp_path) == []
-
-
-def test_every_page_ends_with_the_disclaimer_and_copyright():
-    html = page.document("T", "", "<p>body</p>")
-    assert "not investment advice" in html and f"© {dt.date.today().year} {page.COPYRIGHT_HOLDER}" in html
-    assert html.index("<p>body</p>") < html.index('<footer class="legal">') < html.index("</main>")

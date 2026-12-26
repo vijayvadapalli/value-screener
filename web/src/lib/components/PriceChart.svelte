@@ -2,6 +2,7 @@
   The interactive price chart, loaded when it scrolls into view: bar size, range and overlay buttons, the bar under the
   pointer, a key, and the lines under it in words. The drawing is #lib/chart/price-chart.ts.
   <PriceChart src="us-screen/AAPL.chart.json" />   (a path under data/, as the page's `chart` field gives it)
+  <PriceChart src="/private/charts/research/…/GOLD.chart.json" />   (a full path: the private build's charts)
   <PriceChart file={chart} />                       (the chart file itself, as the built company-page file gets it)
 -->
 <script lang="ts">
@@ -42,7 +43,7 @@
 		try {
 			if (given) file = given;
 			else {
-				const res = await fetch(`/charts/${src}`);
+				const res = await fetch(src!.startsWith('/') ? src! : `/charts/${src}`);
 				if (!res.ok) throw new Error(String(res.status));
 				file = await res.json();
 			}

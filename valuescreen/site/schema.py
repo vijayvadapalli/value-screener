@@ -638,7 +638,7 @@ class CompanyPage(TypedDict):
 
 class PriceChart(TypedDict):
     """The interactive price chart's data (price_chart.payload): bars, levels, trends and our value lines. Typed loosely
-    for now: the chart component is ported as it is (assets/charts.js)."""
+    for now: the chart component was ported as it was (the old assets/charts.js)."""
     schema: int
     kind: Literal["chart"]
     caption: str                            # under the chart: vs the 50- and 200-day averages, RSI, 52-week range, levels
@@ -839,6 +839,104 @@ class EmbeddedCompany(TypedDict):
     chart: Optional[PriceChart]
 
 
+# ================================================================================================= private pages
+# Written to web/data-private/ and shown only by the private, local build (tools/private_site.sh); never published.
+class DecisionsPage(TypedDict):
+    """A list's buy zone with its whole decision log (buy_zone.py), not only the entries marked public."""
+    schema: int
+    kind: Literal["decisions"]
+    list: str
+    title: str                              # the list's title
+    as_of: str
+    file: str                               # the log it reads: data/private/decisions/<list>.yaml
+    buy_zone: BuyZone                       # decisions: every entry, newest first
+
+
+class ResearchLevel(TypedDict):
+    """A support or resistance level from a capture: one price (lo = hi) or a zone."""
+    lo: float
+    hi: float
+    tf: str                                 # the chart it was drawn on: D daily, W weekly, M monthly
+
+
+class ResearchRule(TypedDict):
+    """An IF / THEN rule from the capture, and how close the price is to triggering it."""
+    asset: str
+    when: str                               # below | above
+    lo: float                               # the trigger level (a zone when lo < hi)
+    hi: float
+    then: str
+    price: Optional[float]
+    gap: Optional[float]                    # how far the price still has to move (- fall, + rise); null = no price
+    status: Literal["triggered", "near", "waiting", "no price"]
+
+
+class ResearchOurs(TypedDict):
+    """Our own valuation of the asset, when it is one of our companies."""
+    signal: Optional[Signal]
+    action: str
+    summary: str                            # margin of safety, the growth the price needs, buy / add / value / sell
+    link: Optional[str]                     # its company page in the site, e.g. /core/AEM
+
+
+class ResearchWeek(TypedDict):
+    """The asset in one capture: its levels and stance that week."""
+    date: str
+    support: List[ResearchLevel]
+    resistance: List[ResearchLevel]
+    stance: str
+
+
+class ResearchAsset(TypedDict):
+    key: str                                # the capture's name for it: a ticker, GOLD, a ratio
+    name: str
+    kind: str
+    symbol: Optional[str]                   # its Yahoo symbol
+    price: Optional[float]                  # the latest close (a ratio for ratio charts)
+    stance: str                             # their view
+    support: List[ResearchLevel]
+    resistance: List[ResearchLevel]
+    targets: List[ResearchLevel]            # tf is "" – targets have no chart
+    nearest_support: Optional[ResearchLevel]
+    support_gap: Optional[float]            # from the price to it (0 = inside the zone)
+    nearest_resistance: Optional[ResearchLevel]
+    resistance_gap: Optional[float]
+    rules: List[ResearchRule]
+    notes: List[str]
+    ours: Optional[ResearchOurs]
+    compare: List[str]                      # "agree: …" / "conflict: …"
+    changes: List[str]                      # since the previous capture
+    history: List[ResearchWeek]             # every capture with the asset, oldest first; empty with one capture
+    chart: Optional[str]                    # its price-chart file, relative to web/data-private/
+
+
+class ResearchCounts(TypedDict):
+    triggered: int
+    near: int
+    agree: int
+    conflict: int
+
+
+class MacroNote(TypedDict):
+    name: str
+    text: str
+
+
+class ResearchPage(TypedDict):
+    """One week's research capture next to our own valuation (research.py): web/data-private/research/<date>.json."""
+    schema: int
+    kind: Literal["research"]
+    date: str                               # the capture's date
+    title: str
+    weeks: List[str]                        # every capture's date, oldest first (a week has a page once it is run)
+    near: float                             # within this of a level or trigger counts as near (0.03)
+    counts: ResearchCounts
+    rules: List[ResearchRule]               # every rule, the closest to triggering first
+    assets: List[ResearchAsset]
+    themes: List[str]
+    macro: List[MacroNote]
+
+
 # Every page type, for tools/site_types.py and the tests.
 PAGES = (ListPage, CompanyPage, PriceChart, UsScreenPage, UsCompanyPage, MinersScreenPage, ModelPortfolioPage,
-         EmbeddedCompany)
+         EmbeddedCompany, DecisionsPage, ResearchPage)

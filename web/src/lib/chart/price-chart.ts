@@ -3,7 +3,7 @@
 // markers. Daily, weekly or monthly bars over 6 months to everything. Built on TradingView's Lightweight Charts v5
 // (Apache 2.0). The shape of its data is in payload.ts.
 //
-// The report pages' version is valuescreen/assets/charts.js; this follows it feature for feature.
+// Ported feature for feature from the Python reports' old chart script (assets/charts.js, since deleted).
 
 import {
 	CandlestickSeries,

@@ -1,13 +1,14 @@
 <!--
   The buy zone (all three: valuation green, price near support, RSI low) and the review list (two of the three), with
-  the published decision log beside them (buy_zone.py).
+  the decision log beside them (buy_zone.py): on the published list page only the entries marked public, on the private
+  decisions page (`everything`) the whole log.
 -->
 <script lang="ts">
 	import SignalBadge from '#lib/components/SignalBadge.svelte';
 	import { day, num, pct } from '#lib/format.ts';
 	import type { BuyZone, BuyZoneRow } from '#lib/types.ts';
 
-	let { zone, list }: { zone: BuyZone; list: string } = $props();
+	let { zone, list, everything = false }: { zone: BuyZone; list: string; everything?: boolean } = $props();
 
 	const buy = $derived(zone.rows.filter((r) => r.met === 3));
 	const review = $derived(zone.rows.filter((r) => r.met === 2));
@@ -41,9 +42,9 @@
 						<ul class="log">{#each zone.decisions.slice(LIMIT) as d, i (i)}{@render entry(d)}{/each}</ul>
 					</details>
 				{/if}
-				<p class="notes">Entries chosen for publishing. The full log is kept privately.</p>
+				{#if !everything}<p class="notes">Entries chosen for publishing. The full log is kept privately.</p>{/if}
 			{:else}
-				<p class="notes">No decisions published yet.</p>
+				<p class="notes">{everything ? 'No decisions recorded yet.' : 'No decisions published yet.'}</p>
 			{/if}
 		</div>
 	</div>

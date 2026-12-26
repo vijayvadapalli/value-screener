@@ -146,7 +146,7 @@ def brief(today: dt.date) -> str:
                 for row in rows for rule in row["rules"] if rule["status"] in ("near", "triggered")]
         age = (today - week["date"]).days
         lines += [f"## Your research rules (capture of {week['date']:%d %b}{', ' + str(age) + ' days old – capture the new report' if age > 7 else ''})",
-                  *(hits or ["- none near or triggered"]), "", "Full detail: output/private/research.html", ""]
+                  *(hits or ["- none near or triggered"]), "", "Full detail: the private site – tools/private_site.sh, then Research", ""]
     return "\n".join(lines)
 
 

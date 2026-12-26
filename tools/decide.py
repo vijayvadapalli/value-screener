@@ -6,7 +6,7 @@
 
 The core report shows the buy-zone and review lists with the log beside them (valuescreen/buy_zone.py). Only entries
 added with --public (`public: true`) appear in the published report; the whole log is on the private page
-output/private/<list>-decisions.html after the next run. Edit the YAML by hand to change or remove an entry.
+/private/decisions/<list> after the next run (tools/private_site.sh, on this Mac only). Edit the YAML by hand to change or remove an entry.
 """
 from __future__ import annotations
 

@@ -13,7 +13,8 @@
 #
 # It refuses to publish when a report's data is missing (every report in web/src/lib/reports.ts must have its file), so
 # a half-written or empty web/data/ never replaces the live site. The build reads web/data/ only: nothing private
-# (web/data-private/, output/private/) can reach it.
+# (web/data-private/, output/private/) can reach it – the private pages exist only in tools/private_site.sh's build,
+# and it refuses to upload a build that has any (a private/ folder, or a page showing the private banner).
 set -e
 cd "$(dirname "$0")/.."
 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"   # launchd starts with a bare PATH; Node is installed here
@@ -43,15 +44,21 @@ cd web
 if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   npm ci --no-audit --no-fund
 fi
-npm run build --silent
+env -u VS_PRIVATE_DIR npm run build --silent   # the published build: never the private pages
 cd ..
+
+# 3. nothing private in what would be uploaded
+if [ -e web/build/private ] || grep -rqsE --include='*.html' 'class="private[ "]' web/build; then
+  echo "Not publishing – web/build/ has private pages in it. Rebuild without VS_PRIVATE_DIR." >&2
+  exit 1
+fi
 
 if [ $dry = 1 ]; then
   echo "Built web/build/ ($(find web/build -type f | wc -l | tr -d ' ') files) – not uploaded (--dry-run)."
   exit 0
 fi
 
-# 3. upload
+# 4. upload
 secret() { security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null || true; }
 CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-$(secret value-screener-cloudflare-token)}
 CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-$(secret value-screener-cloudflare-account)}

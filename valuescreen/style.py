@@ -1,5 +1,5 @@
 """The palette the page data names: signal colours, tints, the price and value-line colours (the app's own palette is
-web/src/app.css; the private pages' is assets/report.css).
+web/src/app.css).
 
 Signals: green = buy / start a position, blue = watch / hold, red = expensive or no valid value.
 Rows are tinted in the signal's colour; the tint is darkest for tier A (or the largest market values) and lightest for C.

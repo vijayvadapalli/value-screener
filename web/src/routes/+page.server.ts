@@ -1,6 +1,7 @@
-// The home page: every report with the date of its last run and how its companies split by signal.
+// The home page: every report with the date of its last run and how its companies split by signal – and, in the
+// private build only, the private pages.
 
-import { hasPage, readPage } from '#lib/server/data.ts';
+import { PRIVATE_DIR, hasPage, listPrivate, readPage } from '#lib/server/data.ts';
 import { SECTIONS } from '#lib/reports.ts';
 import type { SignalCounts } from '#lib/types.ts';
 import type { PageServerLoad } from './$types';
@@ -36,5 +37,9 @@ export const load: PageServerLoad = () => {
 	for (const report of SECTIONS.flatMap((s) => s.reports)) {
 		if (hasPage(report.data)) summaries[report.href] = summarise(readPage<AnyPage>(report.data));
 	}
-	return { summaries };
+	// the private build adds its pages (web/data-private/); the published one has none
+	const privatePages = PRIVATE_DIR
+		? { research: listPrivate('research').reverse(), decisions: listPrivate('decisions') }
+		: null;
+	return { summaries, privatePages };
 };

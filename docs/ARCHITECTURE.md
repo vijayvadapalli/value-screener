@@ -59,7 +59,7 @@ flowchart LR
     SCR["Screens<br/>miners · US · Nifty"]:::done
     MPR["Model portfolios"]:::done
     CH["Price-chart data<br/>per company"]:::done
-    PRIV["output/private/research.html<br/>+ weekly brief · core-decisions.html"]:::priv
+    PRIV["web/data-private/ → private site<br/>research · decisions (+ weekly brief)"]:::priv
   end
 
   subgraph PUB["Published"]
@@ -141,7 +141,6 @@ flowchart LR
 | `kinds/` | one class per valuation model – producer (and cash-flow), developer, physical, growth, leases, liquid – owning its zone, headline, calculation steps, worked example, key figures, cards, main chart as data (`curve_data`, `extra_data`, built with `curve_spec.py`), heatmap grid, band and price-chart lines; the pages ask the model instead of checking which one it is |
 | `fmt.py`, `style.py`, `wording.py` | text formatting; the palette; the shared words and notes |
 | `report.py` | ranked CSV, signal log, the cross-company scenario grids |
-| `page.py`, `assets/`, `vendor/` | the private pages only (research, decision logs) until they join the app: their page shell, CSS, the price-chart script and Lightweight Charts |
 
 ### Commands (`tools/` and `python -m valuescreen`)
 | Command | Does |
@@ -152,7 +151,8 @@ flowchart LR
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
 | `model_portfolio.py` | the two model portfolios |
 | `update_history.py` | load and update the price history |
-| `research.py` | build the private research report (`output/private/research.html`) |
+| `research.py` | build the private research report's data (`web/data-private/research/<date>.json` and its charts) |
+| `private_site.sh` | the private pages (research, decision logs) in a local build of the whole site – `output/private/site/`, served on 127.0.0.1:4174; never published |
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
 | `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
@@ -191,7 +191,7 @@ flowchart LR
   classDef priv fill:#FDECEC,stroke:#C53030,color:#111
   classDef pub fill:#EAF7EF,stroke:#2F855A,color:#111
   W["Weekly report"]:::priv --> R["data/private/research/*.yaml"]:::priv
-  R --> P["output/private/research.html<br/>levels · targets · stance · trade ideas · notes · their view vs ours"]:::priv
+  R --> P["private site: /private/research/&lt;week&gt;<br/>levels · targets · stance · trade ideas · notes · their view vs ours"]:::priv
   R -- "support / resistance prices only,<br/>no source name, no notes" --> C["Public charts<br/>'watched levels'"]:::pub
   C --> G["web/data/ → the site (uploaded from the Mac)"]:::pub
 ```
@@ -201,10 +201,13 @@ flowchart LR
   Targets, stops, stance, trade ideas, thesis and the source stay private. A level can be forced either way with
   `public: true / false` in the weekly file.
 - The decision log (`data/private/decisions/`) is private; only entries marked `public: true` appear on the core
-  page. The full log goes to `output/private/<list>-decisions.html`.
+  page. The full log is on the private site's `/private/decisions/<list>`.
 - Holdings quantities and cost basis, if ever added, are private too.
 - The app's data follows the same line: public pages in `web/data/`, private ones in `web/data-private/` (in
   `.gitignore`, never deployed). The public list data carries only the decisions marked `public: true`.
+- The private pages are a separate, local build of the app (`tools/private_site.sh`, `VS_PRIVATE_DIR`): the published
+  build has no private pages (their routes get their pages only from `web/data-private/`), the private build goes to
+  `output/private/site/` and never to `web/build/`, and `publish_site.sh` refuses a build with a private page in it.
 
 ## 6. The weekly routine (`tools/weekly.py`, `/weekly`)
 
@@ -245,7 +248,7 @@ flowchart TD
 | Publish every run from the Mac without a commit (`publish_site.sh` at the end of the daily and weekly jobs; page data out of git) | built |
 | Daily prices out of the company files: closes in `output/prices.sqlite`, so a company file changes only with new results | built |
 | One run at a time: the daily and weekly jobs share a lock (`tools/one_at_a_time.sh`), so a late wake runs them one after the other | built |
-| Private pages (research, decision log, portfolio) as a local-only build of the app from `web/data-private/` | next |
+| **Stage 5** – private pages in the app: the research report (each week's capture) and the decision logs, as a local-only build from `web/data-private/` (`private_site.sh`); the last Python HTML (`page.py`, `assets/`, `vendor/`) deleted, so Python writes only data. The portfolio pages are portfolio-manager's own app | built |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
 | To do – gaps against paid services: mine life, fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |

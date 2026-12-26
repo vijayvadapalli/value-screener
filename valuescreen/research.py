@@ -1,13 +1,16 @@
 """Private weekly research: a captured report next to our own valuation, prices and charts.
 
-The captures live in data/private/research/<date>.yaml and the report goes to output/private/research.html – both
-private: git-ignored, and never part of the site, which is built from web/data/ only. Only plain support / resistance
+The captures live in data/private/research/<date>.yaml and the report's data goes to web/data-private/research/
+(site/private.research), shown only by the private, local build of the app (tools/private_site.sh) – both git-ignored
+and never part of the published site, which is built from web/data/ only. Only plain support / resistance
 prices, without any source name or commentary, may reach the public charts (public_levels).
 
     load_weeks()                      → captures, oldest first
     levels(item)                      → [{"lo", "hi", "mid", "kind"}] from support / resistance entries
     evaluate(week, prices, ours)      → one row per asset: price, nearest levels, rules, our signal, agree / conflict
+    changes(week, previous)           → what changed since the previous capture
     public_levels(weeks, ticker)      → plain levels for a public chart
+    pattern_lines(item)               → the capture's chart patterns as lines to draw
 """
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ import yaml
 from . import loader
 
 FOLDER = loader.ROOT / "data" / "private" / "research"
-OUT = loader.ROOT / "output" / "private"
+OUT = loader.ROOT / "output" / "private"   # the weekly brief (tools/weekly.py)
 NEAR = 0.03       # a price within 3% of a level or a rule's trigger counts as "near"
 AGREE = 0.05      # their support within 5% of our buy level / value = the two views agree
 
@@ -177,127 +180,6 @@ def evaluate(week: dict, prices: dict, ours: dict) -> list[dict]:
             "ours": view, "compare": compare(item, view, price),
         })
     return rows
-
-
-# ------------------------------------------------------------------------------------------------- the private report
-STATUS_CLASS = {"triggered": "red", "near": "amber", "waiting": "grey", "no price": "grey"}
-
-
-def _e(x):
-    import html  # noqa: PLC0415
-    return html.escape(str(x), quote=True)
-
-
-def _gap(g):
-    return "–" if g is None else ("in zone" if g == 0 else f"{g * 100:+.1f}%")
-
-
-TF_NAME = {"D": "daily", "W": "weekly", "M": "monthly"}
-
-
-def _lv_list(item, kind):
-    parts = []
-    for tf in ("D", "W", "M"):
-        lv = levels(item, (kind,), tfs=(tf,))
-        if lv:
-            parts.append(f"{TF_NAME[tf]}: " + ", ".join(fmt(x["lo"], x["hi"]) for x in lv))
-    return " · ".join(parts) or "–"
-
-
-def build_html(week: dict, rows: list[dict], changed: dict, charts: dict, links: dict, path: Path, weeks: list[dict]) -> Path:
-    """output/private/research.html – private; never published."""
-    from . import page  # noqa: PLC0415
-    rules = [dict(rule, asset=row["key"], price=row["price"]) for row in rows for rule in row["rules"]]
-    order = {"triggered": 0, "near": 1, "waiting": 2, "no price": 3}
-    rules.sort(key=lambda r: (order[r["status"]], abs(r["gap"]) if r["gap"] is not None else 9))
-    n_trig = sum(r["status"] == "triggered" for r in rules)
-    n_near = sum(r["status"] == "near" for r in rules)
-    agree = [(row["key"], c) for row in rows for c in row["compare"] if c.startswith("agree")]
-    conflict = [(row["key"], c) for row in rows for c in row["compare"] if c.startswith("conflict")]
-    cards = "".join(f'<div class="card" style="border-top-color:{col}"><div class="lbl">{_e(a)}</div><div class="val">{b}</div>'
-                    f'<div class="cap">{_e(c)}</div></div>' for a, b, c, col in (
-                        ("Rules triggered", n_trig, "price already through the level", "var(--red)"),
-                        ("Rules near", n_near, f"within {NEAR * 100:.0f}% of triggering", "#B7791F"),
-                        ("Agree with our valuation", len(agree), "their support ≈ our buy level / value", "var(--green)"),
-                        ("Conflict", len(conflict), "they are keen, we say expensive (or the reverse)", "var(--red)")))
-    rule_rows = "".join(
-        f'<tr><td><a href="#a-{_e(r["asset"])}"><b>{_e(r["asset"])}</b></a></td><td>{_e(r["when"])} {fmt(*_band(r["level"]))}</td>'
-        f'<td>{_e(r["then"])}</td><td class="nw">{"–" if r["price"] is None else fmt(r["price"])}</td><td class="nw">{_gap(r["gap"])}</td>'
-        f'<td><span class="st {STATUS_CLASS[r["status"]]}">{_e(r["status"])}</span></td></tr>' for r in rules)
-    asset_rows = []
-    for row in rows:
-        o, it = row["ours"], row["item"]
-        ours = (f'<span class="pill {o["signal"]}">{_e(o["action"])}</span>' if o.get("signal") else "–")
-        asset_rows.append(
-            f'<tr><td><a href="#a-{_e(row["key"])}"><b>{_e(row["key"])}</b></a><br><small>{_e(it.get("name", ""))}</small></td>'
-            f'<td class="nw">{"–" if row["price"] is None else fmt(row["price"])}</td><td>{_e(it.get("stance", "–"))}</td>'
-            f'<td class="nw">{fmt(row["support"]["lo"], row["support"]["hi"]) if row["support"] else "–"}<br><small>{_gap(row["support_gap"])}</small></td>'
-            f'<td class="nw">{fmt(row["resistance"]["lo"], row["resistance"]["hi"]) if row["resistance"] else "–"}<br><small>{_gap(row["resistance_gap"])}</small></td>'
-            f'<td class="sig">{ours}</td><td class="small">{"<br>".join(_e(c) for c in row["compare"]) or "–"}</td></tr>')
-    sections = []
-    for row in rows:
-        key, it, o = row["key"], row["item"], row["ours"]
-        ours_txt = ""
-        if o.get("signal"):
-            bits = [o.get("action") or ""]
-            if o.get("mos") is not None and o.get("model") != "growth":
-                bits.append(f"margin of safety {o['mos'] * 100:+.0f}%")
-            if o.get("growth") is not None:
-                bits.append(f"price needs {o['growth'] * 100:+.1f}%/yr growth")
-            for name in ("buy", "add", "value_lo", "sell"):
-                if o.get(name):
-                    bits.append(f"{name.replace('value_lo', '12x value')} {o[name]:,.2f}")
-            link = links.get(key)
-            ours_txt = (f'<p><b>Our valuation:</b> {_e(" · ".join(bits))}'
-                        + (f' · <a href="{_e(link)}">full working</a>' if link else "") + "</p>")
-        rules_txt = "".join(f'<li>{_e(r["when"])} {fmt(*_band(r["level"]))} → {_e(r["then"])} '
-                            f'<span class="st {STATUS_CLASS[r["status"]]}">{_e(r["status"])} {_gap(r["gap"])}</span></li>' for r in row["rules"])
-        notes = "".join(f"<li>{_e(n)}</li>" for n in it.get("notes") or [])
-        changes_txt = "".join(f"<li>{_e(c)}</li>" for c in changed.get(key, []))
-        history = ""
-        if len(weeks) > 1:
-            hist = [(w["date"], w["assets"].get(key)) for w in weeks if w["assets"].get(key)]
-            history = ('<h4>History</h4><table class="kv"><tr><td><b>Week</b></td><td><b>Support</b></td><td><b>Resistance</b></td><td><b>Stance</b></td></tr>'
-                       + "".join(f'<tr><td>{d:%d %b %Y}</td><td>{_e(_lv_list(i, "support"))}</td><td>{_e(_lv_list(i, "resistance"))}</td>'
-                                 f'<td>{_e(i.get("stance", ""))}</td></tr>' for d, i in hist) + "</table>")
-        sections.append(f"""<section class="company" id="a-{_e(key)}">
-<nav class="crumbs"><a href="#top">↑ This week</a></nav>
-<div class="head"><h2>{_e(key)} <span>{_e(it.get("name", ""))}</span></h2>{f'<span class="pill big {o["signal"]}">{_e(o["action"])}</span>' if o.get("signal") else ""}</div>
-<p class="meta">{_e(it.get("kind", ""))}{" · " + _e(it.get("symbol")) if it.get("symbol") else ""} · price {"–" if row["price"] is None else fmt(row["price"])}</p>
-<div class="callout" style="border-left-color:var(--blue)"><b>Their view:</b> {_e(it.get("stance", "–"))}</div>
-<div class="grid2"><div><table class="kv"><tr><td>Support</td><td>{_e(_lv_list(it, "support"))}</td></tr>
-<tr><td>Resistance</td><td>{_e(_lv_list(it, "resistance"))}</td></tr>
-<tr><td>Targets</td><td>{_e(", ".join(fmt(*_band(t)) for t in it.get("targets") or []) or "–")}</td></tr></table>
-{f"<h4>Rules</h4><ul>{rules_txt}</ul>" if rules_txt else ""}{f"<h4>Notes</h4><ul class='small'>{notes}</ul>" if notes else ""}</div>
-<div>{ours_txt}{"<p><b>Comparison:</b> " + "; ".join(_e(c) for c in row["compare"]) + "</p>" if row["compare"] else ""}
-{f"<h4>Changed since last week</h4><ul class='small'>{changes_txt}</ul>" if changes_txt else ""}</div></div>
-{page.chart_block(key, charts.get(key)) if charts.get(key) else '<p class="small">No price history for a chart.</p>'}
-{history}
-</section>""")
-    themes = "".join(f"<li>{_e(t)}</li>" for t in week.get("themes") or [])
-    macro = "".join(f"<li><b>{_e(k)}:</b> {_e(v)}</li>" for k, v in (week.get("macro") or {}).items())
-    toc = " ".join(f'<a href="#a-{_e(r["key"])}">{_e(r["key"])}</a>' for r in rows)
-    scripts = page.chart_scripts() if charts else ""
-    body = f"""
-<p class="private">PRIVATE – your own research notes. Not committed, not published.</p>
-<h1>Research – week of {week['date']:%d %B %Y}</h1>
-<p class="sub">{_e(week.get('title', ''))} · {len(rows)} assets · prices as of the latest close</p>
-<div class="cards">{cards}</div>
-<h3>Rules – how close each one is to triggering</h3>
-<div class="wrap"><table class="rt"><tr><th>Asset</th><th>If price is</th><th>Then</th><th>Price</th><th>Gap</th><th>Status</th></tr>{rule_rows}</table></div>
-<h3>Every asset – their levels next to our valuation</h3>
-<div class="wrap"><table class="rt"><tr><th>Asset</th><th>Price</th><th>Their stance</th><th>Nearest support</th><th>Nearest resistance</th><th>Our signal</th><th>Agree / conflict</th></tr>
-{''.join(asset_rows)}</table></div>
-<div class="grid2"><div><h3>Themes</h3><ul class="small">{themes}</ul></div><div><h3>Macro</h3><ul class="small">{macro}</ul></div></div>
-<nav class="toc">Assets: {toc}</nav>
-{''.join(sections)}
-<footer>Private research notes next to our own valuation.</footer>
-"""
-    html_page = page.document(f"Research – {week['date']:%d %b %Y} (private)", page.report_css() + page.asset("research.css"), body,
-                              scripts=scripts, head='<meta name="robots" content="noindex">', main_attrs=' id="top"')
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html_page, encoding="utf-8")
-    return path
 
 
 # ------------------------------------------------------------------------------------------------- chart patterns

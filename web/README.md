@@ -70,5 +70,8 @@ Files that start with `+` are SvelteKit's; everything else is ours:
 - **Format with `format.ts`**, never with `toFixed` in a page, so a figure reads the same everywhere.
 - **Links between pages are routes** (`/core/FNV`, `/us-screen/AAPL`), as the JSON gives them in `link` and `page`
   fields. The build follows every link and fails on a broken one.
-- **`VS_DATA_DIR`** points the build at another data folder – the private, local-only build reads
-  `web/data-private/` and is never deployed.
+- **`VS_DATA_DIR`** points the build at another data folder (web/data/ by default).
+- **Private pages** (`src/routes/private/`: research, decisions) exist only in the private build, which
+  `tools/private_site.sh` runs with `VS_PRIVATE_DIR=data-private`. Their routes get their pages only from that folder,
+  so the published build has none; the private build goes to `../output/private/site/` (working files in
+  `.svelte-kit-private/`), never to `build/`. Read private data only with `readPrivate` / `listPrivate`.

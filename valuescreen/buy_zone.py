@@ -13,17 +13,16 @@ so the support, the RSI and the price are the ones the chart shows, in the chart
 
 The decision log – what you decided and why – lives in data/private/decisions/<list>.yaml, private and never
 committed (tools/decide.py adds an entry). Only entries marked `public: true` reach the published report; the full log
-goes to the private page output/private/<list>-decisions.html.
+goes to the private build's page (site/private.decisions → web/data-private/decisions/<list>.json).
 
     rows(results, charts, cfg)            → [{ticker, conditions, met, missing, ...}] for every company with a chart
     split(rows)                           → (buy zone, review)
     load_decisions(list_name)             → entries, newest first
-    section_html(rows, entries, ...)      → the report section: the two lists next to the decision log
+    append_decision(list_name, entry)     → adds one to the log (tools/decide.py)
 """
 from __future__ import annotations
 
 import datetime as dt
-import html
 from pathlib import Path
 
 import yaml
@@ -31,13 +30,8 @@ import yaml
 from . import loader
 
 FOLDER = loader.ROOT / "data" / "private" / "decisions"
-PRIVATE_OUT = loader.ROOT / "output" / "private"
 DEFAULTS = {"near_support": 0.05, "max_rsi": 30}
 NAMES = {"value": "valuation green", "support": "near support", "rsi": "RSI below {max_rsi:g}"}
-
-
-def e(x) -> str:
-    return html.escape(str(x), quote=True)
 
 
 def settings(cfg: dict) -> dict:
@@ -119,98 +113,3 @@ def append_decision(list_name: str, entry: dict, folder: Path | None = None) -> 
     item = {k: v for k, v in entry.items() if v is not None}
     f.write_text(text + yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     return f
-
-
-# ---------------------------------------------------------------------------------------------- HTML
-def _num(x) -> str:
-    return "–" if x is None else (f"{x:,.2f}" if x < 1000 else f"{x:,.0f}")
-
-
-def _latest(entries: list[dict]) -> dict:
-    out = {}
-    for d in entries:   # newest first
-        out.setdefault(d["ticker"], d)
-    return out
-
-
-def _list_html(rs: list[dict], last: dict, href, s: dict, empty: str) -> str:
-    if not rs:
-        return f'<p class="notes">{empty}</p>'
-    body = []
-    for r in rs:
-        t = r["ticker"]
-        link = href(t)
-        name = f'<a href="{e(link)}"><b>{e(r["display_ticker"])}</b></a>' if link else f'<b>{e(r["display_ticker"])}</b>'
-        dist = "–" if r["distance"] is None else f"{r['distance']*100:+.1f}%"
-        src = " <small>(watched)</small>" if r["support_source"] == "watched" else ""
-        tick = lambda ok: '<span class="pos">✓</span>' if ok else '<span class="neg">✗</span>'  # noqa: E731
-        c = r["conditions"]
-        decided = last.get(t)
-        dec = f'<br><small>last decision {decided["date"]:%d %b}: {e(decided["decision"])}</small>' if decided else ""
-        miss = f'<br><small>missing: {e(", ".join(r["missing"]))}</small>' if r["missing"] else ""
-        rsi = "–" if r["rsi"] is None else f"{r['rsi']:.0f}"
-        body.append(f'<tr data-signal="{e(r["signal"] or "")}"><td>{name}<br><small>{e(r["name"])}</small>{miss}{dec}</td>'
-                    f'<td>{_num(r["price"])} <small>{e(r["currency"])}</small></td>'
-                    f'<td>{tick(c["value"])} <span class="pill {e(r["signal"] or "")}">{e(r["signal"] or "–")}</span></td>'
-                    f'<td>{tick(c["support"])} {_num(r["support"])}{src}<br><small>price {dist} above it</small></td>'
-                    f'<td>{tick(c["rsi"])} {rsi}</td></tr>')
-    head = (f'<tr><th>Company</th><th>Price</th><th>Valuation</th><th>Nearest support (≤ {s["near_support"]*100:g}% above)</th>'
-            f'<th>RSI (&lt; {s["max_rsi"]:g})</th></tr>')
-    return f'<div class="wrap"><table class="sum bz"><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>'
-
-
-def log_html(entries: list[dict], limit: int = 12) -> str:
-    if not entries:
-        return '<p class="notes">No decisions recorded yet.</p>'
-
-    def item(d):
-        price = f" at {_num(d['price'])}" if d.get("price") is not None else ""
-        note = f" – {e(d['note'])}" if d["note"] else ""
-        return (f'<li><small>{d["date"]:%d %b %Y}</small> <b>{e(d["ticker"])}</b> '
-                f'<span class="dec">{e(d["decision"])}</span>{price}{note}</li>')
-    shown, older = entries[:limit], entries[limit:]
-    more = (f'<details><summary>{len(older)} older</summary><ul class="dlog">{"".join(item(d) for d in older)}</ul></details>'
-            if older else "")
-    return f'<ul class="dlog">{"".join(item(d) for d in shown)}</ul>{more}'
-
-
-STYLE = ("<style>#buyzone .bzgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}"
-         "@media (max-width:900px){#buyzone .bzgrid{grid-template-columns:1fr}}"
-         "#buyzone ul.dlog{list-style:none;padding:0;margin:6px 0;font-size:13px} #buyzone ul.dlog li{padding:5px 0;"
-         "border-bottom:1px solid var(--line)} #buyzone .dec{font-weight:600;text-transform:uppercase;font-size:11.5px;"
-         "letter-spacing:.03em;color:var(--blue)} #buyzone table.bz th{cursor:default} #buyzone table.bz th:after{content:none}</style>")
-
-
-def section_html(rs: list[dict], entries: list[dict], cfg: dict, href=None, private: bool = False) -> str:
-    """The buy zone and review lists, with the decision log beside them. Public (private=False): only the log
-    entries marked `public: true`."""
-    s = settings(cfg)
-    href = href or (lambda t: f"#c-{t}")
-    shown = entries if private else [d for d in entries if d["public"]]
-    buy, review = split(rs)
-    last = _latest(shown)
-    rule = (f"<b>Buy zone</b> = all three: valuation green, the price at most {s['near_support']*100:g}% above the nearest "
-            f"support (auto or watched), and the 14-day RSI below {s['max_rsi']:g}. <b>Review</b> = two of the three. "
-            "A prompt to look, not a trade: check the news and the latest results first.")
-    log_note = ("" if private or not shown else
-                '<p class="notes">Entries chosen for publishing. The full log is kept privately.</p>')
-    log = log_html(shown) if shown or private else '<p class="notes">No decisions published yet.</p>'
-    return (f'<section class="company" id="buyzone">{STYLE}<h2>Buy zone – {len(buy)} now, {len(review)} to review</h2>'
-            f'<p class="notes">{rule}</p><div class="bzgrid"><div>'
-            f'<h3>Buy zone</h3>{_list_html(buy, last, href, s, "No company meets all three today.")}'
-            f'<h3>Review</h3>{_list_html(review, last, href, s, "No company meets two of the three today.")}</div>'
-            f'<div><h3>Decision log</h3>{log}{log_note}</div></div></section>')
-
-
-def write_private(rs: list[dict], entries: list[dict], cfg: dict, title: str, list_name: str, out: Path | None = None) -> Path:
-    """output/private/<list>-decisions.html – the lists with the whole log; private, never published."""
-    from . import page  # noqa: PLC0415
-    folder = out or PRIVATE_OUT
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{list_name}-decisions.html"
-    body = (f'<h1>{e(title)} – buy zone and decisions (private)</h1><p class="sub">Run {dt.date.today():%d %b %Y} · '
-            f'{len(entries)} decisions in data/private/decisions/{e(list_name)}.yaml</p>'
-            + section_html(rs, entries, cfg, href=lambda t: None, private=True))
-    path.write_text(page.document(f"{e(title)} – decisions (private)", page.report_css(), body,
-                                  head='<meta name="robots" content="noindex">'), encoding="utf-8")
-    return path
