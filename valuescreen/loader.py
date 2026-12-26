@@ -140,12 +140,37 @@ def list_folder(name: str, folder: Path | None = None) -> str | None:
 
 
 def load_companies(folder: Path | None = None) -> dict[str, dict]:
+    """Every company file in `folder` (default data/companies), checked, with its latest stored price (latest_price)."""
     folder = folder or ROOT / "data" / "companies"
     out = {}
     for f in sorted(folder.glob("*.yaml")):
         c = validate_company(yaml.safe_load(open(f)), f.stem)
         out[c["ticker"].upper()] = c
-    return out
+    return with_latest_prices(out)
+
+
+def latest_price(c: dict, stored: dict | None) -> dict:
+    """The company's price: the latest close stored by tools/update_prices.py when it is in the file's currency and no
+    older than the file's own price (which is the price on the day the file was last updated)."""
+    if not stored or stored["currency"] != c["price"]["currency"]:
+        return c["price"]
+    day = _date(stored["date"], "latest price date", c["ticker"])
+    if day < c["price"]["date"]:
+        return c["price"]
+    return {**c["price"], "value": stored["value"], "date": day, "source": stored["source"]}
+
+
+def with_latest_prices(companies: dict[str, dict]) -> dict[str, dict]:
+    """Puts the latest stored closes (output/prices.sqlite, table latest) into the companies, in place."""
+    from . import pricedb  # noqa: PLC0415 - pricedb imports loader
+    if not companies or not pricedb.DB.exists():
+        return companies
+    con = pricedb.connect()
+    stored = pricedb.latest(con)
+    con.close()
+    for c in companies.values():
+        c["price"] = latest_price(c, stored.get(c["yahoo"]))
+    return companies
 
 
 def load_etf(name: str, folder: Path | None = None) -> dict:

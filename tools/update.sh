@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
 
-$PY tools/update_prices.py        # share prices for core, watchlist, tech, oil
+$PY tools/update_prices.py        # share prices for core, watchlist, tech, oil (into output/prices.sqlite)
 $PY tools/update_history.py       # price history for the charts
 
 for list in ${@:-core watchlist oil tech}; do

@@ -6,7 +6,7 @@
     python tools/weekly.py --no-publish    # everything but the upload to the site
 
 Steps (each one is an existing command, run in order; a failure is reported and the rest carry on):
-  1. share prices into the company files (main, miners, Nifty 50)       tools/update_prices.py
+  1. share prices into the price database (main, miners, Nifty 50)     tools/update_prices.py
   2. daily price history for the charts                                 tools/update_history.py
   3. full reports with live metal prices: core, tech, oil, miners, watchlist (+ Nifty 50)   python -m valuescreen run
   4. quick screens: miners and S&P 500 / Nasdaq-100                     tools/screen_miners.py, tools/screen_us.py

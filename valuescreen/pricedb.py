@@ -6,6 +6,9 @@ Tables
   actions(ticker, date, kind, value)     kind = 'split' (ratio, e.g. 4.0 for a 4-for-1) or 'dividend' (per share)
   symbols(ticker, currency, first_date, last_date, updated, lists)
         currency is Yahoo's: 'GBp' and 'ZAc' are pence and cents – a price in those is 100x the pound or rand figure.
+  latest(symbol, value, currency, date, source)   each company's latest close (tools/update_prices.py), in the
+        currency of its company file – loader.load_companies uses it in place of the file's price when it is newer,
+        so the company files change only when new results are read in.
 
 `ticker` is the Yahoo symbol (NEM, YCA.L, ABRA.TO). Pure storage and reading here; downloading is in
 tools/update_history.py, so this module never touches the network.
@@ -26,6 +29,7 @@ CREATE TABLE IF NOT EXISTS actions (ticker TEXT, date TEXT, kind TEXT, value REA
 CREATE TABLE IF NOT EXISTS symbols (ticker TEXT PRIMARY KEY, currency TEXT, first_date TEXT, last_date TEXT,
                                     updated TEXT, lists TEXT);
 CREATE TABLE IF NOT EXISTS depth (ticker TEXT PRIMARY KEY, years INTEGER);   -- how far back a symbol was downloaded
+CREATE TABLE IF NOT EXISTS latest (symbol TEXT PRIMARY KEY, value REAL, currency TEXT, date TEXT, source TEXT);
 """
 MINOR_UNITS = {"GBp": ("GBP", 100.0), "GBX": ("GBP", 100.0), "ZAc": ("ZAR", 100.0), "ILA": ("ILS", 100.0)}
 
@@ -43,7 +47,7 @@ def set_depth(con, ticker: str, years: int):
 def connect(path: Path | None = None) -> sqlite3.Connection:
     path = Path(path or DB)
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=30)   # the daily and weekly jobs can write at the same time
     con.executescript(SCHEMA)
     return con
 
@@ -75,7 +79,18 @@ def save_symbol(con, ticker: str, currency: str | None, lists: str):
                 (ticker, currency or (old or {}).get("currency"), first, last, dt.date.today().isoformat(), lists))
 
 
+def save_latest(con, symbol: str, value: float, currency: str, date: str, source: str):
+    """A company's latest close (`symbol` is its Yahoo symbol), replacing the one stored before."""
+    con.execute("INSERT OR REPLACE INTO latest VALUES (?, ?, ?, ?, ?)", (symbol, value, currency, str(date), source))
+
+
 # ------------------------------------------------------------------------------------------------- reading
+def latest(con) -> dict[str, dict]:
+    """{symbol: {value, currency, date (ISO text), source}} – every stored latest close."""
+    rows = con.execute("SELECT symbol, value, currency, date, source FROM latest").fetchall()
+    return {r[0]: dict(zip(("value", "currency", "date", "source"), r[1:])) for r in rows}
+
+
 def info(con, ticker: str) -> dict | None:
     row = con.execute("SELECT ticker, currency, first_date, last_date, updated, lists FROM symbols WHERE ticker = ?",
                       (ticker,)).fetchone()

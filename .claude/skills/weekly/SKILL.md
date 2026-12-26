@@ -42,7 +42,10 @@ If the user has a newer report than the latest `data/private/research/<date>.yam
 - Keep it private: `data/private/` and `output/` are git-ignored; never copy its content elsewhere.
 
 ## 5. Run everything
-`python tools/weekly.py` (add `--quick` to skip Nifty 50 and the two big screens). It updates prices and price
+`tools/scheduled.sh weekly` (add `--quick` to skip Nifty 50 and the two big screens). It runs `tools/weekly.py` under
+the run lock. If it says it is waiting for the weekly run, the Saturday 08:00 job is already doing this step: stop
+your command, and read the brief (`python tools/weekly.py --brief-only`) once `output/.run.lock` is gone. If it is
+waiting for the daily run, let it wait. It updates prices and price
 history, runs every report with live metal prices, the screens, the model portfolios, the private research report and
 the tests, then rewrites the brief. Fix any failed step (it is listed at the end of the brief).
 

@@ -99,12 +99,12 @@ flowchart LR
 ### Stores
 | Store | Contents | In git? |
 |---|---|---|
-| `data/companies/*.yaml`, `data/miners/companies`, `data/nifty50/companies` | one file per company: the reported quarter, shares, balance, metals, sources, assumptions | yes |
+| `data/companies/*.yaml`, `data/miners/companies`, `data/nifty50/companies` | one file per company: the reported quarter, shares, balance, metals, sources, assumptions; the price on the day it was last updated | yes |
 | `data/lists/*.yaml`, `data/etfs/*.yaml`, `config.yaml` | lists (incl. price-only markets), ETF look-throughs, spot, FX, tiers, zones, multiples | yes |
 | `data/longterm/*.csv` | monthly gold and silver (World Bank), uranium (IMF), uranium spot (Cameco) | yes |
 | `output/us/us_facts.sqlite` | SEC facts with filing dates (point-in-time), 6 years of closes, splits, each run's verdicts | no (rebuildable) |
 | `output/*/screen_cache`, `runs.json`, `signals_log.csv` | cached Yahoo figures, previous-run figures, signal history | no |
-| `output/prices.sqlite` | 10 years of daily open/high/low/close/volume, splits, dividends, currency – core, tech, oil, promoted miners | no (rebuildable, ~12 MB) |
+| `output/prices.sqlite` | 10 years of daily open/high/low/close/volume, splits, dividends, currency – core, tech, oil, promoted miners; and the latest close of every company (`latest`), which runs use over the company file's price | no (rebuildable, ~12 MB) |
 | `data/private/research/<date>.yaml` | each weekly report captured per stock and metal | **no – private** |
 
 ### Engine (`valuescreen/`)
@@ -147,14 +147,16 @@ flowchart LR
 | Command | Does |
 |---|---|
 | `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live` | full valuations → the list's page data in `web/data/lists/` |
-| `update_prices.py`, `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
+| `update_prices.py` | the latest close of every company into `output/prices.sqlite` (table `latest`); runs use it over the file's price, so company files change only with new results |
+| `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
 | `model_portfolio.py` | the two model portfolios |
 | `update_history.py` | load and update the price history |
 | `research.py` | build the private research report (`output/private/research.html`) |
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
-| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept). Run by launchd: daily (core, watchlist) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00 |
+| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
+| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00, each then `prune_reports.py`. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over |
 | `publish_site.sh` | build the app from `web/data/` and upload it to Cloudflare (`wrangler.jsonc`); refuses when a report has no data or the build fails. The daily job runs it after a good run, `weekly.py` as its last step when the tests pass; the token and account ID come from the Keychain |
 | `commit_run.sh` | commit only a run's changed inputs (company files, long-term series, ETF holdings) as its own commit; code left out and listed. Not needed to publish |
 
@@ -241,8 +243,9 @@ flowchart TD
 | Svelte app in `web/` (SvelteKit, static): every public report ported – lists with a page per company, the Indian lists' tabbed screen, US screen and company pages, miners screen, model portfolios – with the price chart (Lightweight Charts v5) and each model's charts drawn from data (`curve_spec.py`); checked side by side against the Python pages | built |
 | Switch-over: Cloudflare builds and serves the app, `reports/` is gone, the Python page code is deleted (matplotlib now only draws the docs); portfolio-manager's holding pages draw the screener's company page from `vs-company.js` | built |
 | Publish every run from the Mac without a commit (`publish_site.sh` at the end of the daily and weekly jobs; page data out of git) | built |
-| Daily prices out of the company files (so a file changes only with new results), and one run at a time (a lock shared by the jobs) | next |
-| Private pages (research, decision log, portfolio) as a local-only build of the app from `web/data-private/` | planned |
+| Daily prices out of the company files: closes in `output/prices.sqlite`, so a company file changes only with new results | built |
+| One run at a time: the daily and weekly jobs share a lock (`tools/one_at_a_time.sh`), so a late wake runs them one after the other | built |
+| Private pages (research, decision log, portfolio) as a local-only build of the app from `web/data-private/` | next |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
 | To do – gaps against paid services: mine life, fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |

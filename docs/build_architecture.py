@@ -37,7 +37,7 @@ COLUMNS = [
         ("config.yaml + lists", ["spot, FX, tiers, zones"], BUILT),
         ("us_facts.sqlite", ["SEC facts with filed dates,", "6y closes, all splits, runs"], BUILT),
         ("Caches & history", ["screen caches, runs.json,", "signals_log.csv"], BUILT),
-        ("prices.sqlite", ["10–20y daily OHLCV, splits,", "dividends"], BUILT),
+        ("prices.sqlite", ["10–20y daily OHLCV, splits,", "dividends; each latest close"], BUILT),
         ("Research files", ["data/private research,", "decision log"], PRIVATE),
     ]),
     ("ENGINE", AMBER, [
@@ -62,7 +62,8 @@ COLUMNS = [
         ("Svelte app", ["web/ – static pages, charts", "drawn in the browser"], BUILT),
         ("Cloudflare", ["publish_site.sh uploads it", "after every run, no commit"], BUILT),
         ("/weekly routine", ["prices, results, news,", "screens, reports, brief"], BUILT),
-        ("Prices out of YAML", ["company files change only", "with new results"], NEXT),
+        ("One run at a time", ["a lock shared by the", "daily and weekly jobs"], BUILT),
+        ("Private pages", ["research, decisions, portfolio:", "the app, built locally only"], NEXT),
     ]),
 ]
 

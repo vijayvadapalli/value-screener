@@ -120,11 +120,15 @@ Just the four main lists – prices, price history, then the core, watchlist, oi
 Share prices update after each market closes – for US listings that is about 9 pm UK time; before that you get the
 previous day's close.
 
-**On a schedule (macOS launchd, local to this Mac):** `~/Library/LaunchAgents/com.valuescreener.daily.plist` runs
-`tools/update.sh core watchlist` Monday–Friday at 22:30 and then, if it succeeded, `tools/publish_site.sh`; and
-`com.valuescreener.weekly.plist` runs `tools/weekly.py` (which publishes as its last step) on Saturdays at 08:00. So the
+**On a schedule (macOS launchd, local to this Mac):** both jobs run `tools/scheduled.sh`.
+`~/Library/LaunchAgents/com.valuescreener.daily.plist` runs `tools/scheduled.sh daily` Monday–Friday at 22:30:
+`tools/update.sh core watchlist` and then, if it succeeded, `tools/publish_site.sh`. `com.valuescreener.weekly.plist`
+runs `tools/scheduled.sh weekly` on Saturdays at 08:00: `tools/weekly.py`, which publishes as its last step. So the
 site updates after every scheduled run, with no commit. Both then run `tools/prune_reports.py`, and log to
-`output/logs/`. A run missed while the Mac slept runs when it wakes; each job runs under `caffeinate -i` so the Mac
+`output/logs/`. They run one at a time (`tools/one_at_a_time.sh`, a lock in `output/.run.lock`): a job that finds the
+other running waits for it, for up to 4 hours, and a lock left by a run that died is taken over. Run a job by hand
+the same way, e.g. `tools/scheduled.sh weekly --quick`, and it waits its turn too. A run missed while the Mac slept runs when it wakes (Friday's
+daily and Saturday's weekly can both start then, and run one after the other); each job runs under `caffeinate -i` so the Mac
 does not idle-sleep halfway through (closing the lid still sleeps it). launchd does not read `~/.zshrc`, so the jobs
 take their secrets from the Keychain: the US screen's SEC contact and the Cloudflare token (see
 [Publishing](#publishing-the-site)). Run one now with `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`; stop
@@ -140,7 +144,7 @@ from `runs.json` and `signals_log.csv`.
 ```bash
 source .venv/bin/activate
 
-# 1. share prices into the company files
+# 1. share prices (into output/prices.sqlite; the company files are not touched)
 python tools/update_prices.py                    # core, watchlist, tech, oil (data/companies)
 python tools/update_prices.py --folder nifty50   # Nifty 50
 python tools/update_history.py                   # daily price history for the charts (first run ~15 s, then ~5 s)
@@ -744,9 +748,12 @@ companies use their Toronto listing, so price and results are both in C$. Files 
 | Company results | when a company reports | `python tools/update_results.py --all --check`, then see below |
 | Uranium price history | weekly (in `/weekly`) | `python -m valuescreen.longterm` (Cameco's month-end spot, for the Markets chart) |
 
-**Share prices.** `tools/update_prices.py` saves Yahoo's latest close into each company file's `price` block (value, date
-and source only). It skips a company if Yahoo has no price, quotes another currency, or the price moved more than 50%,
-so check those by hand. It converts London pence to pounds.
+**Share prices.** `tools/update_prices.py` stores Yahoo's latest close for each company in the price database
+(`output/prices.sqlite`, table `latest`), and every run uses it in place of the company file's `price` block when it is
+newer and in the same currency. So the company files change only when new results are read in; their `price` block is
+the price on the day the file was last updated, and the fallback when the database has nothing newer. It skips a
+company if Yahoo has no price, quotes another currency, gives an older date, or the price moved more than 50% – check
+those by hand. It converts London pence to pounds.
 
 **Metal prices.** `--live` fetches gold, silver and copper for that run only and does not save them. Uranium has no free
 feed: look up the U3O8 spot price weekly and set `spot.uranium` in `config.yaml`. `as_of: today` there dates the report
@@ -895,12 +902,14 @@ by anyone with the address. Nothing private can reach the site: the build reads 
 data goes to `web/data-private/`. `web/static/_redirects` sends the old model-portfolio addresses to the new ones;
 every other old `….html` address is redirected by Cloudflare itself (`html_handling` in `wrangler.jsonc`).
 
-**Git holds code and inputs only.** `web/data/` is not in git – every run rewrites it. The company files still change
-with each run (the latest price is written into them), so commit those now and then, apart from code changes:
+**Git holds code and inputs only.** `web/data/` is not in git – every run rewrites it – and the daily prices live in
+`output/prices.sqlite`. A company file changes only when you read in new results (or Screener.in's quarterly refresh
+for the Indian lists), so commit those with a message that says what changed – or, for many at once, apart from code
+changes:
 
 ```bash
 tools/commit_run.sh --dry-run   # what would go in, and what is left out
-tools/commit_run.sh --push      # commit the run's files as "Run 25 Dec 2026: prices and figures", then push
+tools/commit_run.sh --push      # commit the changed company files as "Run 25 Dec 2026: figures", then push
 ```
 
 `commit_run.sh` commits only run output – the company files (`data/companies`, `data/<list>/companies`),

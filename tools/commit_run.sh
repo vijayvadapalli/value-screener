@@ -1,9 +1,9 @@
 #!/bin/sh
-# Commit what a run changed in the inputs – prices and figures in the company files, long-term price series, ETF
+# Commit what a run changed in the inputs – figures in the company files, long-term price series, ETF
 # holdings – as one commit of its own, so code changes never get mixed in. Publishing needs no commit: the jobs upload
 # the site themselves (tools/publish_site.sh), and the page data (web/data/) is not in git.
 #
-# Usage: tools/commit_run.sh            commit the run's files (message: "Run 25 Dec 2026: prices and figures")
+# Usage: tools/commit_run.sh            commit the run's files (message: "Run 25 Dec 2026: figures")
 #        tools/commit_run.sh --push     ... and push
 #        tools/commit_run.sh --dry-run  show what would be committed and what is left out
 #
@@ -38,7 +38,7 @@ if [ -z "$run_changes" ]; then
   echo "No run output to commit."
 else
   n=$(printf '%s\n' "$run_changes" | wc -l | tr -d ' ')
-  msg="Run $(date '+%-d %b %Y'): prices and figures"
+  msg="Run $(date '+%-d %b %Y'): figures"
   if [ $dry = 1 ]; then
     echo "Would commit $n file(s) as \"$msg\":"
     printf '%s\n' "$run_changes" | awk '{print $2}' | sed -E 's#/[^/]+$#/#' | sort | uniq -c | sed 's/^/ /'
