@@ -15,6 +15,12 @@ Company file (amounts in the reporting currency, millions a year; costs negative
         unit_cost: 68.5             # per lb including D&A and royalties at base_realised
         base_realised: 93.5         # per lb; royalty is charged on the realised price above it
         royalty: 0.077
+      metal_margin:                 # optional: a miner's guided output at today's spot – units a year (Moz, Mlb)
+      - {metal: gold, units: 3.4, aisc: 1500, source: "2027 guidance 3.3-3.5 Moz, AISC US$1,450-1,550"}
+                                    # × (spot − AISC per unit, US$) – AISC already holds sustaining capex and G&A, so
+                                    # add sustaining capex back and take D&A off before tax, and the reverse after it.
+                                    # cost_label: "cash cost" names another cost (a stream's payment per ounce);
+                                    # no aisc: revenue only, costs as their own pre_tax lines (a royalty)
       pre_tax:   [{name, amount}]
       after_tax: [{name, amount}]
     checks: [text]                  # how the inputs compare with reported results and analyst consensus
@@ -40,12 +46,26 @@ def contract_gross_profit(c: dict, f: dict, y: dict, cfg: dict) -> tuple[float, 
                 f"realised US${realised_usd:,.2f} from the company's {y['year']} contract table at spot US${spot:,.2f}")
 
 
+def metal_margin(c: dict, m: dict, cfg: dict) -> tuple[float, str]:
+    """Margin (reporting currency, $m a year) on a miner's guided output at today's spot, and its working."""
+    spot = cfg["spot"][m["metal"]]
+    unit = "lb" if m["metal"] in ("uranium", "copper") else "oz"
+    cost = m.get("aisc", 0.0)
+    usd = m["units"] * (spot - cost)
+    if cost:
+        work = f"margin at today's spot: {m['units']:g}m {unit} × (US${spot:,.2f} − {m.get('cost_label', 'AISC')} US${cost:,.2f})"
+    else:
+        work = f"revenue at today's spot: {m['units']:g}m {unit} × US${spot:,.2f}"
+    name = f"{m['metal'].title()} {work}" + (f" – {m['source']}" if m.get("source") else "")
+    return usd * fx(cfg, "USD", c["currency"]), name
+
+
 def years(c: dict, r: dict, cfg: dict) -> list[dict]:
     f = c.get("forward")
     if not f:
         return []
     conv = fx(cfg, c["currency"], c["price"]["currency"])
-    shares = c["shares_m"]
+    shares = (r.get("dilution") or {}).get("diluted_m") or c["shares_m"]   # per fully diluted share, as the value
     lo, hi, sell = r["mult_lo"], r["mult_hi"], r["sell_multiple"]
     out = []
     for y in f["years"]:
@@ -53,6 +73,9 @@ def years(c: dict, r: dict, cfg: dict) -> list[dict]:
         if y.get("contract_sales"):
             gp, name = contract_gross_profit(c, f, y, cfg)
             lines.append(dict(name=name, amount=gp, taxed=True))
+        for m in y.get("metal_margin", []):
+            amount, name = metal_margin(c, m, cfg)
+            lines.append(dict(name=name, amount=amount, taxed=True))
         lines += [dict(x, taxed=True) for x in y.get("pre_tax", [])]
         pre = sum(x["amount"] for x in lines)
         tax = -pre * y.get("tax_rate", f.get("tax_rate", 0.0))

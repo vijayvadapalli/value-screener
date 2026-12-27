@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from valuescreen import loader
+from valuescreen import forward, loader
 from valuescreen.engine import run
 
 FIXTURE = Path(__file__).parent / "fixtures" / "nov2026"
@@ -47,9 +47,34 @@ def test_contract_sales_use_the_companys_table_at_spot():
     assert y["pre_tax"] == pytest.approx(gp - 270)
 
 
+def test_a_miners_guided_output_is_valued_at_todays_spot():
+    cos = copy.deepcopy(COS)
+    cos["AEM"]["forward"] = dict(tax_rate=0.3, years=[dict(
+        year=2027, basis="guidance", metal_margin=[dict(metal="gold", units=3.4, aisc=1500, source="guidance")],
+        pre_tax=[dict(name="sustaining capex back", amount=900.0), dict(name="D&A", amount=-1700.0)],
+        after_tax=[dict(name="D&A", amount=1700.0), dict(name="sustaining capex", amount=-900.0)])])
+    y = run(cos, ["AEM"], CFG)["AEM"]["forward"][0]
+    margin = 3.4 * (CFG["spot"]["gold"] - 1500)                   # AEM reports in US$
+    assert y["lines"][0]["amount"] == pytest.approx(margin)
+    assert "3.4m oz × (US$" in y["lines"][0]["name"] and y["lines"][0]["name"].endswith("– guidance")
+    # owner earnings = margin − tax on (margin + sustaining capex − D&A)
+    assert y["oe_m"] == pytest.approx(margin - 0.3 * (margin + 900 - 1700))
+    higher = run(cos, ["AEM"], dict(CFG, spot=dict(CFG["spot"], gold=CFG["spot"]["gold"] + 100)))["AEM"]["forward"][0]
+    assert higher["oe_m"] - y["oe_m"] == pytest.approx(3.4 * 100 * 0.7)
+
+
 def test_forward_and_consensus_never_move_the_headline():
     r, _ = _ccj()
     plain = run(COS, ["CCJ"], CFG)["CCJ"]
     assert (r["v_low"], r["v_high"], r["zone"]) == (plain["v_low"], plain["v_high"], plain["zone"])
     assert r["consensus"][0]["eps"] == 2.41 and r["forward_checks"] == ["a check"]
     assert "forward" not in plain
+
+
+def test_a_royaltys_ounces_carry_their_own_cost_or_none():
+    c = {"currency": "USD"}
+    cfg = {"spot": {"gold": 4000.0, "silver": 50.0}}
+    stream, name = forward.metal_margin(c, {"metal": "silver", "units": 10, "aisc": 8.0, "cost_label": "cash cost"}, cfg)
+    assert stream == pytest.approx(420.0) and "cash cost US$8.00" in name
+    royalty, name = forward.metal_margin(c, {"metal": "gold", "units": 0.3}, cfg)
+    assert royalty == pytest.approx(1200.0) and name.startswith("Gold revenue at today's spot")

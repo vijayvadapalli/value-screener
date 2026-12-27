@@ -29,8 +29,75 @@ price:
 sources:
 - Franco-Nevada Q3-2026 results, SEC 6-K Ex 99.1, 11 Nov 2026
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026
+- Franco-Nevada Q4-2025 results, 2026 guidance and 2030 outlook, SEC 6-K, 10 Mar 2026
 assumptions:
 - Gold realised = Q3 gold revenue $383.1m ÷ 90,083 oz sold; FNV does not publish a realised price
 - Silver realised = Q3 average from Royal Gold's release ($62.59); silver oz = $68.3m silver revenue ÷ that price
 - Tax rate = Q3 income tax $59.2m ÷ income before tax $454.7m (13.0%, down from ~23% in Q2)
 - Energy, PGM and iron-ore revenue held at Q3 levels
+forward:
+  tax_rate: 0.2
+  years:
+  - year: 2026
+    basis: 2026 guidance as narrowed at Q3 (11 Nov 2026), midpoints; tax 20% (assumption – Q3 was 13%)
+    metal_margin:
+    - metal: gold
+      units: 0.37
+      source: 2026 guidance 355–385 koz (narrowed at Q3)
+    - metal: silver
+      units: 4.85
+      source: 2026 guidance 4.7–5.0 Moz (narrowed at Q3)
+    pre_tax:
+    - name: 'PGM revenue: Q3-2026 10.8 × 4 (assumption – no PGM price in the screener)'
+      amount: 43.2
+    - name: 'Diversified revenue (oil, gas, iron ore): 2026 guidance 300–330, at the guidance''s US$70 WTI – not re-priced'
+      amount: 315.0
+    - name: 'Costs of sales excluding depletion: US$330/GEO (Q3-2026: 43.1 on 130,435 GEOs) × 540k GEOs'
+      amount: -178.2
+    - name: 'Depletion and depreciation: US$603/GEO (Q3-2026: 78.6 on 130,435 GEOs) × 540k GEOs'
+      amount: -325.6
+    - name: G&A 7.0 and share-based pay 5.3 (Q3-2026), × 4
+      amount: -49.2
+  - year: 2030
+    basis: 2030 outlook 555–615k GEOs (10 Mar 2026), midpoint – no split given, so the 2026 mix scaled up (assumption); Cobre Panamá excluded
+    metal_margin:
+    - metal: gold
+      units: 0.401
+      source: 2030 outlook × the 2026 gold share
+    - metal: silver
+      units: 5.25
+      source: 2030 outlook × the 2026 silver share
+    pre_tax:
+    - name: 'PGM revenue: Q3-2026 10.8 × 4 × the 2030 scale (assumption – no PGM price in the screener)'
+      amount: 46.8
+    - name: 'Diversified revenue (oil, gas, iron ore): 2026 guidance 300–330 × the 2030 scale, at the guidance''s US$70 WTI – not re-priced'
+      amount: 341.2
+    - name: 'Costs of sales excluding depletion: US$330/GEO (Q3-2026: 43.1 on 130,435 GEOs) × 585k GEOs'
+      amount: -193.1
+    - name: 'Depletion and depreciation: US$603/GEO (Q3-2026: 78.6 on 130,435 GEOs) × 585k GEOs'
+      amount: -352.8
+    - name: G&A 7.0 and share-based pay 5.3 (Q3-2026), × 4
+      amount: -49.2
+  checks:
+  - 'Method check: Q3-2026 annualised on these lines (revenue 549.3, the same costs, Q3''s 13% tax) gives about US$7.48 a share; reported adjusted
+    net income × 4 was US$7.54.'
+  - 'Tax 20% is an assumption: Q3-2026 was 13.0%, Q2 about 23%. Each 5 points is about US$0.35 a share in 2026.'
+  - Cobre Panamá is excluded, as in Franco-Nevada's own outlook; a restart could add 150–175k GEOs a year (company estimate).
+  - 'Analyst consensus EPS: 2026 US$8.00 (12 analysts), 2027 US$8.27 (13, range 6.67–10.35) – at gold well above today''s spot.'
+  consensus:
+  - year: 2026
+    eps: 8.0
+    low: 7.8
+    high: 8.21
+    analysts: 12
+    currency: USD
+    source: Yahoo Finance, FNV earnings estimate
+    date: '2026-12-27'
+  - year: 2027
+    eps: 8.27
+    low: 6.67
+    high: 10.35
+    analysts: 13
+    currency: USD
+    source: Yahoo Finance, FNV earnings estimate
+    date: '2026-12-27'

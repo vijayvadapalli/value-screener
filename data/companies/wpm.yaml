@@ -34,9 +34,83 @@ price:
 sources:
 - Wheaton Q3-2026 results and MD&A, SEC 6-K Ex 99.1/99.2, 5 Nov 2026 (2026 guidance unchanged)
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026
+- Wheaton 2026 and long-term outlook, SEC 6-K Ex 99.1, 16 Feb 2026
+- Wheaton Q3-2026 MD&A, SEC 6-K Ex 99.2, 5 Nov 2026
 assumptions:
 - Volumes = 2026 guidance midpoints (415koz Au, 28Moz Ag a year); Q3 actual sales 91,969 oz Au, 5.76 Moz Ag
 - Tax rate = Q3 income tax $77.4m ÷ earnings before tax $487.7m
 - Debt = '$1.6 billion outstanding under the Term Loan and Revolving Credit Facility' (rounded in the release)
 notes:
 - 'Balance confirmed: ~$1.5bn net debt at 30 Sep 2026 (term loan + revolver), not debt-free'
+forward:
+  tax_rate: 0.1588
+  years:
+  - year: 2026
+    basis: 2026 guidance midpoints (16 Feb 2026, unchanged at Q3)
+    metal_margin:
+    - metal: gold
+      units: 0.415
+      aisc: 549
+      cost_label: cash cost
+      source: 2026 guidance 400–430 koz; Q3-2026 cash cost US$549/oz
+    - metal: silver
+      units: 28.0
+      aisc: 8.83
+      cost_label: cash cost
+      source: 2026 guidance 27–29 Moz; Q3-2026 cash cost US$8.83/oz
+    pre_tax:
+    - name: 'Other metals (palladium, platinum, cobalt): 20k GEOs × US$4,800 (the guidance''s gold price) × 81% margin (Q3-2026: revenue 21.0,
+        cash cost 4.0)'
+      amount: 77.8
+    - name: 'Depletion: Q3-2026 127.9 × 4, scaled from Q3''s 769k GEOs a year to 900k'
+      amount: -598.7
+    - name: 'G&A, finance costs and other: Q3-2026 gross margin 538.5 − earnings before tax 487.7, × 4'
+      amount: -203.2
+  - year: 2030
+    basis: 2030 target 1.2M GEOs (16 Feb 2026, unchanged at Q3) – no split by metal given, so the 2026 mix scaled up (assumption)
+    metal_margin:
+    - metal: gold
+      units: 0.553
+      aisc: 549
+      cost_label: cash cost
+      source: 2030 target 1.2M GEOs × the 2026 gold share
+    - metal: silver
+      units: 37.33
+      aisc: 8.83
+      cost_label: cash cost
+      source: 2030 target 1.2M GEOs × the 2026 silver share
+    pre_tax:
+    - name: 'Other metals (palladium, platinum, cobalt): 27k GEOs × US$4,800 (the guidance''s gold price) × 81% margin (Q3-2026: revenue 21.0,
+        cash cost 4.0)'
+      amount: 103.7
+    - name: 'Depletion: Q3-2026 127.9 × 4, scaled from Q3''s 769k GEOs a year to 1200k'
+      amount: -798.2
+    - name: 'G&A, finance costs and other: Q3-2026 gross margin 538.5 − earnings before tax 487.7, × 4'
+      amount: -203.2
+  checks:
+  - 'Method check: Q3-2026 annualised on these lines (92 koz gold, 5.76 Moz silver at Q3 realised prices) gives about US$3.61 a share; reported
+    adjusted earnings × 4 were US$3.60.'
+  - 2026 here (US$2.80 a share at spot) is above the trailing US$2.13 because guidance means about 225k GEOs a quarter; Q3 sold 192k (it produced
+    231k).
+  - Wheaton guides GEOs at US$4,800 gold and US$80 silver (60:1). At today's spot silver is about 85:1, so each silver GEO earns less – these
+    lines value gold and silver ounces at their own spot prices, which is why they sit below Wheaton's GEO growth.
+  - 2030 assumes the 2026 mix (46% gold, 52% silver, 2% other) – most of the named growth assets (Blackwater, Goose, Koné, Fenix, Kurmuk) are
+    gold, so this is cautious. Finance costs are held at Q3's level although the US$1.6bn debt should fall.
+  - 'Analyst consensus EPS: 2026 US$4.43, 2027 US$4.60 (16 analysts, range 3.18–6.68) – at gold and silver well above today''s spot.'
+  consensus:
+  - year: 2026
+    eps: 4.43
+    low: 4.22
+    high: 4.63
+    analysts: 16
+    currency: USD
+    source: Yahoo Finance, WPM earnings estimate
+    date: '2026-12-27'
+  - year: 2027
+    eps: 4.6
+    low: 3.18
+    high: 6.68
+    analysts: 16
+    currency: USD
+    source: Yahoo Finance, WPM earnings estimate
+    date: '2026-12-27'

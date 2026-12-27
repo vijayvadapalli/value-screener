@@ -27,7 +27,79 @@ price:
 sources:
 - Royal Gold Q3-2026 earnings release, 4 Nov 2026
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026
+- Royal Gold 2026 guidance and five-year outlook, SEC 8-K, 31 Mar 2026
+- Royal Gold Q3-2026 results, SEC 8-K Ex 99.1, 4 Nov 2026
 assumptions:
 - Q3 sales of 109,000 GEOs re-priced with gold only - silver/copper exposure ignored (slightly generous)
 notes:
 - Remaining $150m revolver repaid 19 Oct 2026 - now debt-free
+forward:
+  tax_rate: 0.195
+  years:
+  - year: 2026
+    basis: 2026 guidance midpoints (31 Mar 2026; other metals raised at Q3); tax 17–22% (guidance)
+    metal_margin:
+    - metal: gold
+      units: 0.305
+      source: 2026 guidance 290–320 koz
+    - metal: silver
+      units: 3.25
+      source: 2026 guidance 3.0–3.5 Moz
+    - metal: copper
+      units: 23.0
+      source: 2026 guidance 21–25m lb
+    pre_tax:
+    - name: 'Other metals (nickel, zinc, lead): revised 2026 guidance 53–56'
+      amount: 54.5
+    - name: 'Cost of sales excluding DD&A (stream payments): US$572/GEO (Q3-2026: 62.3 on 109,000 GEOs) × 392k GEOs'
+      amount: -224.3
+    - name: 'DD&A: 2026 guidance 339–379'
+      amount: -359.0
+    - name: 'G&A: Q3-2026 13.2 × 4; no interest – the revolver was repaid on 19 Oct 2026'
+      amount: -52.8
+  - year: 2030
+    basis: five-year outlook 430–480k GEOs (31 Mar 2026; no year given – shown as 2030), midpoint – no split, so the 2026 mix scaled up (assumption)
+    metal_margin:
+    - metal: gold
+      units: 0.354
+      source: five-year outlook × the 2026 gold share
+    - metal: silver
+      units: 3.77
+      source: five-year outlook × the 2026 silver share
+    - metal: copper
+      units: 26.7
+      source: five-year outlook × the 2026 copper share
+    pre_tax:
+    - name: 'Other metals (nickel, zinc, lead): revised 2026 guidance 53–56 × the outlook scale'
+      amount: 63.2
+    - name: 'Cost of sales excluding DD&A (stream payments): US$572/GEO (Q3-2026: 62.3 on 109,000 GEOs) × 455k GEOs'
+      amount: -260.3
+    - name: 'DD&A: 2026 guidance 339–379 × the outlook scale'
+      amount: -416.6
+    - name: 'G&A: Q3-2026 13.2 × 4; no interest – the revolver was repaid on 19 Oct 2026'
+      amount: -52.8
+  checks:
+  - 'Method check: Q3-2026 on these lines (revenue 464.8, cost of sales 62.3, DD&A 82.0, G&A 13.2, interest 5.1, tax 20.2%) gives about US$11.36
+    a share; reported adjusted net income × 4 was US$11.23.'
+  - The trailing value re-prices all of Q3's 109,000 GEOs as gold; these lines price silver and copper at their own spot, so they sit lower at
+    today's silver.
+  - 'GEOs at the guidance deck (US$4,000 gold, US$55 silver, US$5.00 copper): 2026 midpoints are about 392k, so the 455k outlook is 16% more.
+    The outlook is not risk-adjusted for start-up timing (Royal Gold''s words); a new one is due early 2027.'
+  - 'Analyst consensus EPS: 2026 US$10.59, 2027 US$12.16 (11 analysts, range 8.85–14.46).'
+  consensus:
+  - year: 2026
+    eps: 10.59
+    low: 8.38
+    high: 11.67
+    analysts: 11
+    currency: USD
+    source: Yahoo Finance, RGLD earnings estimate
+    date: '2026-12-27'
+  - year: 2027
+    eps: 12.16
+    low: 8.85
+    high: 14.46
+    analysts: 11
+    currency: USD
+    source: Yahoo Finance, RGLD earnings estimate
+    date: '2026-12-27'

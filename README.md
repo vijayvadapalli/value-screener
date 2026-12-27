@@ -122,11 +122,13 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
 - **One at a time:** both share a lock (`tools/one_at_a_time.sh`, `output/.run.lock`). A job that finds the other
   running waits, up to 4 hours; a lock left by a run that died is taken over. A run missed while the Mac slept runs
   when it wakes. Each runs under `caffeinate -i` so the Mac does not idle-sleep halfway (closing the lid still sleeps it).
-- **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`.
+- **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`. Each job ends with `tools/prune_reports.py`, which
+  keeps the newest 15 of the dated HTML reports older runs left in `output/` (never the databases or price history).
 - **Price alerts:** each daily run (`--alerts`, `valuescreen/alerts.py`) sends a Mac notification when a company moves
   into or out of its buy zone (start or add), its sell zone, or is cheap but held at blue – and writes it to
   `output/alerts.log`. It compares with the zones recorded at the last daily run (`output/alerts.json`), so a company
-  in two lists alerts once, and a run by hand (without `--alerts`) never uses up an alert.
+  in two lists alerts once. `tools/update.sh` by hand alerts too; a plain `valuescreen run` (without `--alerts`) never
+  uses up an alert.
 - **By hand:** `tools/scheduled.sh daily` or `tools/scheduled.sh weekly --quick` (each waits its turn too), or
   `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`. These publish the site just as the scheduled runs do
   (`tools/weekly.py --no-publish` runs the weekly routine without the upload). Stop a job with
@@ -143,7 +145,7 @@ python tools/update_prices.py                       # closing share prices → o
 python tools/update_history.py                      # daily price history for the charts
 python -m valuescreen run --list core --live-metals # a report: today's gold, silver, copper; share prices from the database
 python -m valuescreen run --list nifty50            # first run each day ≈ 4–5 min (Screener.in), then cached
-tools/update.sh core tech                           # prices, history and these reports in one go
+tools/update.sh core tech                           # prices, history, these reports and their price alerts
 python tools/weekly.py --quick                      # the weekly routine without Nifty 50 and the two big screens
 cd web && npm run dev                               # see the pages at http://localhost:5173
 ```
@@ -316,11 +318,15 @@ and ≥ 10% a year over a 5-year hold with earnings flat (`valuescreen/resource_
 
 - **Price cases** (`price_cases: true` in core, watchlist and miners): each company page shows its value with the
   metal at fixed prices (`price_cases:` in `config.yaml`) and at spot −20% / +20% (`price_case_moves`), one metal at a
-  time. A company without a `metals:` block (IVN, KAP, PDN, oil) has no link to the metal price and gets none. Cameco sells under contracts, so its file carries its own MD&A
-  table of realised price at each spot price (`price_sensitivity:`), updated each quarter.
+  time. A company without a `metals:` block (IVN, KAP, PDN, oil) has no link to the metal price and gets none.
+  Cameco sells under contracts, so its file carries its own MD&A table of realised price at each spot price
+  (`price_sensitivity:`), updated each quarter.
 - **Forward** (`forward:` in a company file, `valuescreen/forward.py`): owner earnings for coming years from the
   company's own outlook, capital plan and contract table, each line sourced, with consensus as a check only. Shown
-  beside the trailing value; the signal stays on reported results. Cameco is the first.
+  beside the trailing value; the signal stays on reported results. Cameco, Alamos (2026–2028), Agnico Eagle
+  (2026–2027) and the royalty companies Wheaton, Franco-Nevada and Royal Gold (2026 and their 2030 outlooks) have
+  one. A miner's guided ounces are valued at today's spot less its guided AISC, a stream's at spot less its cash
+  cost per ounce, a royalty's at spot (`metal_margin:`), so the years move with metal prices like the headline does.
 
 ## Charts and price history
 

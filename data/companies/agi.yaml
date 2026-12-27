@@ -33,3 +33,90 @@ price:
 sources:
 - AGI Q3-2026 results, 28 Oct 2026
 - Value vs Price – main report (Q3 results), 4 Nov 2026
+- Alamos three-year guidance, SEC 6-K Ex 99.1, 4 Feb 2026
+- Alamos Q2-2026 results (revised 2026 guidance), 29 Jul 2026
+forward:
+  tax_rate: 0.34
+  years:
+  - year: 2026
+    basis: revised 2026 guidance (29 Jul 2026, reaffirmed with Q3), midpoints
+    metal_margin:
+    - metal: gold
+      units: 0.535
+      aisc: 1825
+      source: '2026 guidance revised 29 Jul 2026: 510–560 koz, AISC US$1,775–1,875 incl. corporate G&A and share-based pay (Q3: on track)'
+    pre_tax:
+    - name: 'Sustaining capital added back – it is inside AISC: 228–255 (revised 2026 guidance)'
+      amount: 241.5
+    - name: 'Amortization: US$400/oz (2026 guidance) × 535 koz'
+      amount: -214.0
+    - &id001
+      name: 'Exploration expensed: 38% of the 2026 budget of 97 (62% capitalised, Q4-2025 release)'
+      amount: -37.0
+    after_tax:
+    - name: Amortization added back
+      amount: 214.0
+    - name: Sustaining capital 228–255 (revised 2026 guidance)
+      amount: -241.5
+  - year: 2027
+    basis: three-year guidance (4 Feb 2026), midpoints – before the July 2026 cost revision; new guidance due early 2027
+    metal_margin:
+    - metal: gold
+      units: 0.69
+      aisc: 1375
+      source: 'three-year guidance 4 Feb 2026: 650–730 koz, AISC US$1,325–1,425'
+    pre_tax:
+    - name: 'Sustaining capital added back – inside AISC: 235–255 (three-year guidance)'
+      amount: 245.0
+    - name: 'Amortization: US$400/oz (2026 rate) × 690 koz'
+      amount: -276.0
+    - *id001
+    after_tax:
+    - name: Amortization added back
+      amount: 276.0
+    - name: Sustaining capital 235–255 (three-year guidance)
+      amount: -245.0
+  - year: 2028
+    basis: three-year guidance (4 Feb 2026), midpoints – Island Gold shaft and Magino mill expansion done
+    metal_margin:
+    - metal: gold
+      units: 0.795
+      aisc: 1250
+      source: 'three-year guidance 4 Feb 2026: 755–835 koz, AISC US$1,200–1,300'
+    pre_tax:
+    - name: 'Sustaining capital added back – inside AISC: 210–235 (three-year guidance)'
+      amount: 222.5
+    - name: 'Amortization: US$400/oz (2026 rate) × 795 koz'
+      amount: -318.0
+    - *id001
+    after_tax:
+    - name: Amortization added back
+      amount: 318.0
+    - name: Sustaining capital 210–235 (three-year guidance)
+      amount: -222.5
+  checks:
+  - 'Method check: Q3-2026 alone (118 koz sold at US$4,258, AISC US$1,956, amortization 44, sustaining capital 53, exploration 12, all × 4) gives
+    about US$1.61 a share; reported Q3 owner earnings were US$1.68.'
+  - 2027 and 2028 rest on the February 2026 three-year guidance, not yet updated. In July Alamos raised 2026 AISC by US$275/oz (Young-Davidson
+    seismic event, Canadian labour and contractor costs); in October it said shaft commissioning slipped to mid-2027 and the delays affect production
+    and costs into 2027. The same US$275 on 2027 AISC would take about US$0.30 a share off 2027. New three-year guidance is due early 2027.
+  - 'Analyst consensus EPS: 2026 US$2.06, 2027 US$2.41 (12 analysts, range 1.67–3.53). 2027 here on an EPS basis (amortization back in, sustaining
+    capital out) is about US$2.37 at spot US$3,652 and US$3.03 at Q3''s realised US$4,258.'
+  - 'Left out: interest (net cash), the gold prepayment ounces delivered at US$4,166 and royalties above the guidance''s US$4,000 gold.'
+  consensus:
+  - year: 2026
+    eps: 2.06
+    low: 1.91
+    high: 2.15
+    analysts: 12
+    currency: USD
+    source: Yahoo Finance, AGI earnings estimate
+    date: '2026-12-27'
+  - year: 2027
+    eps: 2.41
+    low: 1.67
+    high: 3.53
+    analysts: 12
+    currency: USD
+    source: Yahoo Finance, AGI earnings estimate
+    date: '2026-12-27'

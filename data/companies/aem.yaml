@@ -33,5 +33,63 @@ price:
 sources:
 - AEM Q3-2026 results, SEC Ex 99.1, 28 Oct 2026
 - Value vs Price – main report (Q3 results), 4 Nov 2026
+- Agnico Eagle Q4-2025 results and three-year guidance, 12 Feb 2026
 notes:
 - Barnat pit (Malartic) cuts output 60–80koz H2-26 and up to 150koz/yr in 2027–28
+forward:
+  tax_rate: 0.35
+  years:
+  - year: 2026
+    basis: 2026 guidance (Q4-2025 release, 12 Feb 2026) at the ends the Q3 release points to
+    metal_margin:
+    - metal: gold
+      units: 3.3
+      aisc: 1550
+      source: '2026 guidance 3.3–3.5 Moz, AISC US$1,400–1,550 incl. G&A; Q3: output near the low end, costs near the upper end'
+    pre_tax: &id001
+    - name: 'Sustaining capital added back – it is inside AISC: 960 (2026 guidance)'
+      amount: 960.0
+    - name: 'Depreciation and amortization 1,550–1,750 (2026 guidance; Q3: towards the upper end)'
+      amount: -1750.0
+    - name: Exploration and corporate development expensed 275–305 (2026 guidance)
+      amount: -290.0
+    after_tax: &id002
+    - name: Depreciation and amortization added back
+      amount: 1750.0
+    - name: Sustaining capital 960 (2026 guidance)
+      amount: -960.0
+  - year: 2027
+    basis: three-year production guidance less the Barnat change; costs and other lines at 2026 guidance
+    metal_margin:
+    - metal: gold
+      units: 3.25
+      aisc: 1612
+      source: 3.3–3.5 Moz a year 2026–2028 (midpoint 3.4) less up to 150 koz from the Barnat pit change (Q3-2026); AISC = 2026 upper end US$1,550
+        + 4% (assumption – no 2027 cost guidance)
+    pre_tax: *id001
+    after_tax: *id002
+  checks:
+  - 'Method check: at Q3''s realised US$4,264 the 2026 lines give US$11.66 a share; reported Q3 owner earnings × 4 were US$11.75.'
+  - '2027: Agnico gives three-year production (3.3–3.5 Moz a year) but costs, D&A and capital for 2026 only. The Barnat pit change cuts Canadian
+    Malartic by up to 150 koz in each of 2027 and 2028; Odyssey Shaft #1 and East Gouldie shaft hoisting start in Q2 2027. The 4% AISC rise is
+    an assumption; each US$50/oz is about US$0.21 a share.'
+  - 'Analyst consensus EPS: 2026 US$11.47 (18 analysts), 2027 US$10.91 (range 8.22–13.20). 2027 here on an EPS basis (D&A back in, sustaining
+    capital out) is about US$7.14 at spot US$3,652 and US$9.67 at US$4,264 – consensus needs gold of about US$4,550.'
+  - 'Left out: interest income on the US$3.6bn cash, other costs (75–95) and the NTI payment (185–195, 2026 guidance).'
+  consensus:
+  - year: 2026
+    eps: 11.47
+    low: 11.04
+    high: 11.92
+    analysts: 18
+    currency: USD
+    source: Yahoo Finance, AEM earnings estimate
+    date: '2026-12-27'
+  - year: 2027
+    eps: 10.91
+    low: 8.22
+    high: 13.2
+    analysts: 18
+    currency: USD
+    source: Yahoo Finance, AEM earnings estimate
+    date: '2026-12-27'
