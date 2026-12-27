@@ -61,10 +61,11 @@ def multiple_band(price: float, eps: float, cautious: float, sell: float, buy_ma
     return "SELL" if price >= sell else "HOLD"
 
 
-def caps(cyclical: bool, low_cash: bool, bad_loans: bool) -> list[str]:
+def caps(cyclical: bool, low_cash: bool, bad_loans: bool, short_runway: bool = False) -> list[str]:
     """Why a cheap company is held at blue: a cyclical (cheap at the top of the cycle), cash conversion below 70%,
-    or a lender showing bad-loan warning signs."""
-    return (["cyclical"] if cyclical else []) + (["cash conversion"] if low_cash else []) + (["bad loans"] if bad_loans else [])
+    a lender showing bad-loan warning signs, or a junior whose cash runs out within a year."""
+    return ((["cyclical"] if cyclical else []) + (["cash conversion"] if low_cash else []) + (["bad loans"] if bad_loans else [])
+            + (["cash runway"] if short_runway else []))
 
 
 def colour(band: str, caps_: list[str] = ()) -> str:

@@ -28,11 +28,12 @@ CREATE TABLE IF NOT EXISTS runs (run_date TEXT, ticker TEXT, price REAL, value R
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 """
 FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "20-F", "40-F"}
+WAIT = 60   # seconds a connection waits for another program's write to finish before "database is locked"
 
 
-def connect(path: Path) -> sqlite3.Connection:
+def connect(path: Path, wait: float = WAIT) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=wait)
     con.executescript(SCHEMA)
     return con
 

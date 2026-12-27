@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import logging
+import os
 import sys
 import time
 import warnings
@@ -139,10 +140,21 @@ def pages_for(rows: list[dict], screen_rows: list[dict], cfg: dict) -> tuple[lis
     return tickers, us.page_charts(rows, tickers, pcon, cfg, years)
 
 
+def take_run_lock(argv=None, execv=os.execv):
+    """Run by hand, the screen waits its turn behind the daily or weekly job: it runs itself again under the jobs' lock
+    (tools/one_at_a_time.sh), so two programs never write the database at once. Inside a job, which holds the lock
+    already, it just goes on."""
+    if os.environ.get("VS_RUN_LOCK_HELD"):
+        return
+    argv = sys.argv if argv is None else argv
+    execv("/bin/sh", ["/bin/sh", str(ROOT / "tools" / "one_at_a_time.sh"), "us-screen", sys.executable, *argv])
+
+
 def main():
     ap = argparse.ArgumentParser(description="Quick screen of the S&P 500 and Nasdaq-100 from SEC figures")
     ap.add_argument("--refresh", action="store_true", help="download the SEC bulk file again now")
     args = ap.parse_args()
+    take_run_lock()
     cfg = loader.load_config()
     today = dt.date.today()
     con = factsdb.connect(DB)

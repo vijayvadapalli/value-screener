@@ -81,6 +81,11 @@ class ProducerFields(TypedDict, total=False):
     reserves_as_of: Optional[dt.date]  # the reserve statement's date
     full_years: Optional[float]    # the life that supports the full multiples (config 10, or the company's own)
     full_years_own: Optional[bool]  # True when the company file sets full_years
+    dilution: Optional[dict]       # dilution.apply: basic_m, diluted_m, added_m, cash, items (None: no dilution: block)
+    runway_quarters: Optional[float]  # cash ÷ quarterly burn, today (None: no runway: block)
+    runway: Optional[dict]         # the file's runway: block
+    runway_min: float              # config runway.min_quarters
+    runway_short: bool             # under runway_min: flagged, a cheap signal held at blue
     v_sell: float
     pe: Optional[float]
     basis: str                     # which earnings block of the file was used

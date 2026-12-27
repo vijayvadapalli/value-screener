@@ -34,6 +34,9 @@ multiples:                   # owner-earnings multiples [cautious, fair]
   sell: 25                   # price at or above this multiple of owner earnings = SELL zone
   fair_band: [15, 20]        # shown for reference
 
+runway:                      # explorers and developers with a `runway:` block: cash ÷ quarterly burn
+  min_quarters: 4            # below this: [flag], and a cheap signal is held at blue (a share sale is likely soon)
+
 reserve_life:                # producers with a `reserves:` block: life = proven + probable reserves ÷ yearly production
   full_years: 10             # below this, each multiple is cut to what the remaining years of earnings are worth
                              # (an annuity at the rate the multiple implies): 5 years → 12x becomes 7.2x

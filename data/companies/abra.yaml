@@ -5,10 +5,10 @@ sector: silver
 model: developer
 currency: USD
 period:
-  label: DFS-2026
-  end: '2026-06-30'
+  label: DFS-2026 / Q3-2026 balance
+  end: '2026-09-30'
   per_year: 1
-  reported: '2026-06-22'
+  reported: '2026-11-12'
 npv_curve:
   metal: silver
   currency: USD
@@ -22,17 +22,36 @@ npv_curve:
     - 3083
   - - 70.69
     - 3623
-shares_m: 165.49
+shares_m: 165.688
 balance:
-- label: cash and equivalents
-  amount: 75.563
+- label: cash, equivalents and term deposits (30 Sep 2026)
+  amount: 57.346
   currency: CAD
+dilution:
+  as_of: '2026-11-12'
+  source: AbraSilver Q3-2026 MD&A, outstanding share data at 12 Nov 2026 (no warrants)
+  items:
+  - kind: options
+    count_m: 4.6855
+    strike: 3.54
+    currency: CAD
+  - kind: units
+    count_m: 0.943171
+runway:
+  as_of: '2026-09-30'
+  cash: 57.346
+  quarterly_burn: 16.85
+  currency: CAD
+  source: 'AbraSilver Q3-2026 statements: cash + term deposits C$57.3m; nine months'' cash used in operations C$47.2m (exploration is expensed)
+    + mineral interests and equipment C$3.3m = C$50.5m ÷ 3 (the Condoryacu purchase left out). Management: resources sufficient for planned spending
+    for at least 12 months, with some early development deferrable until project financing'
 price:
   value: 9.81
   currency: CAD
   date: '2026-12-24'
   source: yfinance ABRA.TO
 sources:
+- AbraSilver Q3-2026 financial statements and MD&A, 12 Nov 2026
 - Diablillos Definitive Feasibility Study, 22 Jun 2026 (after-tax NPV 8%)
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026
 assumptions:

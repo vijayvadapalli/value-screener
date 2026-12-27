@@ -4,10 +4,10 @@ sector: uranium
 model: developer
 currency: CAD
 period:
-  label: Phoenix capex update / Q2-2026
-  end: '2026-06-30'
+  label: Phoenix capex update / Q3-2026
+  end: '2026-09-30'
   per_year: 1
-  reported: '2026-08-12'
+  reported: '2026-11-04'
 npv_curve:
   metal: uranium
   currency: CAD
@@ -19,21 +19,46 @@ npv_curve:
     - 1940
 holdings:
   metal: uranium
-  units: 1.1
-shares_m: 907.4
+  units: 0.95
+shares_m: 905.441
 balance:
-- label: cash
-  amount: 465
+- label: cash and cash equivalents (30 Sep 2026)
+  amount: 362.749
   currency: CAD
 - label: 4.25% convertible notes 2031
   amount: -345
   currency: USD
+dilution:
+  as_of: '2026-09-30'
+  source: 'Denison Q3-2026 financial statements, notes 12 and 14 (6-K, 5 Nov 2026). The notes: US$345m, 342.9355 shares per US$1,000 (US$2.92),
+    due 15 Sep 2031, may be settled in cash; a capped call lifts the effective conversion price to US$4.32'
+  items:
+  - kind: options
+    count_m: 5.120331
+    strike: 2.98
+    currency: CAD
+  - kind: units
+    count_m: 9.837206
+  - kind: convertible
+    count_m: 118.312
+    strike: 2.92
+    currency: USD
+    principal: 345
+runway:
+  as_of: '2026-09-30'
+  cash: 483.747
+  quarterly_burn: 67.36
+  currency: CAD
+  source: 'Denison Q3-2026 statements: cash C$362.7m + physical uranium C$121.0m (950,000 lb at market; 600,000 lb sold forward to mid-2027);
+    nine months'' spending C$202.1m ÷ 3 (operations C$87.5m, property, plant and equipment C$114.6m). Phoenix spending is guided at C$278.6m for
+    2026, C$161.1m of it in nine months, so the fourth quarter will be heavier'
 price:
   value: 2.05
   currency: USD
   date: '2026-12-24'
   source: yfinance DNN
 sources:
+- Denison Q3-2026 financial statements and MD&A (6-K, 5 Nov 2026)
 - Denison Phoenix construction & capex update, 2 Jan 2026 (NPV 8%)
 - Denison Q2-2026 results
 - URNM look-through analysis, 4 Nov 2026

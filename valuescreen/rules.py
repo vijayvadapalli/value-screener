@@ -88,10 +88,11 @@ def _buyable(r):
 
 def signal(r: Result, cfg: dict) -> tuple[str, list[str]]:
     """(colour, caps): green = buy / start, blue = watch / hold, red = expensive or no valid value.
-    A cheap cyclical, cash conversion below 70%, or a lender showing bad-loan warning signs is capped at blue."""
+    A cheap cyclical, cash conversion below 70%, a lender showing bad-loan warning signs, or a junior with under a year
+    of cash (runway.py) is capped at blue."""
     if not _buyable(r):   # a stale buy is blue until the results are refreshed
         return (BLUE if r["band"] == "BUY" else screening.colour(r["band"])), []
-    caps = screening.caps(_is_cyclical(r), _low_cash_conversion(r, cfg), bool(_bad_loan_flags(r)))
+    caps = screening.caps(_is_cyclical(r), _low_cash_conversion(r, cfg), bool(_bad_loan_flags(r)), bool(r.get("runway_short")))
     return screening.colour("BUY", caps), caps
 
 
@@ -109,6 +110,8 @@ def flags(r: Result, cfg: dict) -> list[str]:
     if _low_cash_conversion(r, cfg):
         out.append(f"cash conversion {r['cash_conversion']*100:.0f}%")
     out += _bad_loan_flags(r)
+    if r.get("runway_short"):
+        out.append(f"cash runway {r['runway_quarters']:.1f} quarters")
     if r.get("high_cost"):
         out.append("AISC > 60% of spot")
     v2 = r.get("v2") or {}

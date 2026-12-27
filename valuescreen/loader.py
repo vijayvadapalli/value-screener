@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from . import dilution, runway
 from .settings import ValidationError, fx, tier_of  # noqa: F401 (re-exported: tools and tests use loader.*)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,11 @@ def validate_company(c: dict, src: str = "") -> dict:
                 raise ValidationError(f"{t}: each metal needs '{f}'")
     if c.get("reserves"):
         check_reserves(c)
+    for block, module in (("dilution", dilution), ("runway", runway)):
+        if c.get(block):
+            if c[block].get("as_of"):
+                c[block]["as_of"] = _date(c[block]["as_of"], f"{block}.as_of", t)
+            module.check(c)
     c.setdefault("assumptions", [])
     c.setdefault("notes", [])
     c.setdefault("yahoo", c["ticker"])

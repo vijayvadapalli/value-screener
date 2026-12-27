@@ -4,10 +4,10 @@ sector: uranium
 model: developer
 currency: CAD
 period:
-  label: FS-2024 / Q2-2026 balance
-  end: '2026-06-30'
+  label: FS-2024 / Q3-2026 balance
+  end: '2026-09-30'
   per_year: 1
-  reported: '2026-08-01'
+  reported: '2026-11-09'
 npv_curve:
   metal: uranium
   currency: CAD
@@ -23,22 +23,45 @@ npv_curve:
     - 6790
   - - 150
     - 11520
-shares_m: 670.506
+shares_m: 688.035
 balance:
-- label: cash
-  amount: 756.173
+- label: cash (30 Sep 2026)
+  amount: 567.172
   currency: CAD
-- label: investments
-  amount: 214.08
+- label: short-term investments (30 Sep 2026)
+  amount: 254.398
   currency: CAD
-- label: convertible debentures
-  amount: -360
+- label: 2024 convertible debentures (the 2023 ones were converted into shares)
+  amount: -250
   currency: USD
+dilution:
+  as_of: '2026-09-30'
+  source: 'NexGen Q3-2026 financial statements (options at 30 Sep 2026) and MD&A, 9 Nov 2026 (2024 debentures: US$250m, 9%, due 29 May 2029, convertible
+    at US$10.73)'
+  items:
+  - kind: options
+    count_m: 46.703163
+    strike: 9.24
+    currency: CAD
+  - kind: convertible
+    count_m: 23.299161
+    strike: 10.73
+    currency: USD
+    principal: 250
+runway:
+  as_of: '2026-09-30'
+  cash: 821.57
+  quarterly_burn: 109.65
+  currency: CAD
+  source: 'NexGen Q3-2026 statements: cash C$567.2m + short-term investments C$254.4m; nine months'' spending C$329.0m ÷ 3 (operations C$51.0m,
+    exploration C$99.8m, Rook I construction C$159.5m, advances C$16.9m, capitalised interest C$1.8m). The third quarter alone was C$152.5m as
+    construction ramps up'
 price:
   value: 7.41
   currency: USD
   date: '2026-12-24'
   source: yfinance NXE
 sources:
+- NexGen Q3-2026 financial statements and MD&A, 9 Nov 2026
 - Rook I updated FS economics, 1 Aug 2024 (2023 dollars, after-tax NPV 8%)
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026

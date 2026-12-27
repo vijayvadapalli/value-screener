@@ -107,7 +107,7 @@ class ProducerKind(Kind):
                 terms += "".join(f" + {e[k]:,.0f}" for k in ("addbacks", "da") if e.get(k))
                 terms += f" − {e['sustaining_capex']:,.0f}" if e.get("sustaining_capex") else ""
             converted = "" if c["currency"] == ccy else f" in {c['currency']}m, converted to {ccy}"
-            first = f"({terms}) × {per_year(n)} ÷ {e.get('shares_m', c.get('shares_m')):,.1f}m shares{converted}"
+            first = f"({terms}) × {per_year(n)} ÷ {e.get('shares_m', c.get('shares_m')) + ((r.get('dilution') or {}).get('added_m') or 0):,.1f}m shares{converted}"
         delta = r["oe"] - r["oe_rep"]
         repriced = f"; re-priced to today's metals {signed(delta)} → <b>{money(r['oe'], ccy)}</b>" if abs(delta) > 1e-9 else ""
         return (f"<b>Worked example:</b> {first} = <b>{money(r['oe_rep'], ccy)}</b> a share{repriced}. × {r['mult_lo']} "

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from scipy.optimize import brentq
 
+from . import dilution, runway
 from . import v2 as v2rules
 from .leases import value_leases
 from .settings import ValidationError, fx, tier_of
@@ -33,6 +34,7 @@ def net_cash_ps(c, cfg) -> float:
         ccy = b.get("currency", c["currency"])
         amt = b["net_cash"] if "net_cash" in b else b.get("cash", 0.0) - b.get("debt", 0.0)
         total = amt * fx(cfg, ccy, pc)
+    total += sum(x["amount"] * fx(cfg, x["currency"], pc) for x in c.get("dilution_cash", []))  # dilution.apply
     return total / sh
 
 
@@ -379,7 +381,12 @@ def shade(mv_bn, cfg, sector=""):
 
 def value_company(c: dict, cfg: dict, spot: dict | None = None) -> Result:
     spot = {**cfg["spot"], **(spot or {})}
+    c, diluted = dilution.apply(c, cfg)     # per fully diluted share, when the file lists options and warrants
     r = MODEL_FN[c["model"]](c, cfg, spot)
+    r["dilution"] = diluted
+    r["runway_quarters"], r["runway"] = runway.quarters(c, cfg), c.get("runway")
+    r["runway_min"] = runway.min_quarters(cfg)
+    r["runway_short"] = runway.is_short(r, cfg)
     p = c["price"]
     r.update(ticker=c["ticker"], name=c["name"], model=c["model"], sector=c.get("sector", ""),
              period=c["period"]["label"], period_end=c["period"]["end"], price=p["value"], price_ccy=p["currency"],

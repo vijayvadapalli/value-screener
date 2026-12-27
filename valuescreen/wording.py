@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from . import kinds
+from . import dilution, kinds, runway
 from . import style as S
 from .fmt import esc, money, price_date
 
@@ -24,7 +24,7 @@ def headline(r, cfg):
 
 
 def calc_steps(r, c):
-    return kinds.of(r["model"]).steps(r, c)
+    return kinds.of(r["model"]).steps(r, c) + [s for s in (dilution.step(r), runway.step(r)) if s]
 
 
 def worked_example(r, c):
@@ -32,7 +32,7 @@ def worked_example(r, c):
 
 
 def key_figures(r):
-    return kinds.of(r["model"]).figures(r) + [("Zone", esc(r["zone"]), False)]
+    return kinds.of(r["model"]).figures(r) + dilution.figures(r) + runway.figures(r) + [("Zone", esc(r["zone"]), False)]
 
 
 def kpi_cards(r):

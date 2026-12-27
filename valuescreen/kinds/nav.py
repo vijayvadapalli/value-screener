@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .. import dilution
 from .. import curve_spec as cs
 from .. import style as S
 from ..fmt import esc, money
@@ -108,6 +109,7 @@ class DeveloperKind(NavKind):
                 "<b>Rule</b>: BUY ≤ 0.8× NAV, WATCH ≤ 1.0×, HOLD ≤ 1.5×, SELL above."]
 
     def curve_data(self, r, c, cfg):
+        c = dilution.apply(c, cfg)[0]      # per fully diluted share, as the value
         npv = c["npv_curve"]
         metal, ccy = npv["metal"], r["price_ccy"]
         own, conv = npv.get("ownership", 1.0), fx(cfg, npv.get("currency", c["currency"]), ccy)

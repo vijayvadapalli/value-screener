@@ -74,6 +74,8 @@ pages have three tabs: Dr. Gupta's screen, Value vs price, and Growth priced in.
 | **Net cash** | Cash minus debt. Negative means more debt than cash. |
 | **Multiple (12x / 15x / 25x)** | How many years of owner earnings a share is worth: 12x = cautious, 15x = fair, 25x = expensive. |
 | **Reserve life** | A miner's proven + probable reserves ÷ what it produces in a year. Under 10 years the multiples are cut (5 years: 12x → 7.2x). |
+| **Fully diluted shares** | The shares plus the options, warrants, share units and convertible notes that would turn into shares at today's price. Juniors are valued per fully diluted share. |
+| **Cash runway** | How many quarters a junior's cash lasts at its rate of spending. Under 4 quarters a share sale is likely soon, so a cheap signal is held at blue. |
 | **Cash conversion** | Cash the business really collected ÷ the profit it reported, over 5 years. Under 70% means the profit is not turning into cash. |
 | **FCF yield** | Free cash flow (cash left after all spending) as a % of the share price. |
 | **NAV** | Net asset value: for a developer, what its mine project is worth; for a physical trust, the metal it holds. |
@@ -275,6 +277,9 @@ python -m valuescreen run --list midcap150
 python tools/screen_us.py        # first run 10–20 minutes, later a minute or two → /us-screen
 ```
 
+Run by hand, it waits for a daily or weekly job that is running (the jobs' lock), and its database waits up to a
+minute for another program's write, so two runs never fail with "database is locked".
+
 - **Figures:** each company's own SEC filings, from the SEC's bulk file (~1.4 GB, at most once a week, deleted once
   loaded) into `output/us/us_facts.sqlite`, with the date each figure was filed. Foreign filers use Yahoo, flagged.
 - **Screen:** reverse DCF at 10% (growth needed for 5 years, 15x exit); financials and lenders as for India, with
@@ -407,6 +412,16 @@ date and source – one figure, one per metal (the life is then weighted by valu
 5 years → 7.2x, 3 years → 4.7x. A company whose reserves are replaced on a shorter cycle (Freehold, an oil royalty)
 can set its own `full_years`. Franco-Nevada, Royal Gold and Metalla publish no reserve life and have none.
 
+**Fully diluted shares** (`dilution:` in a company file, `valuescreen/dilution.py`): the options, warrants, share units
+and convertible notes from the latest MD&A's outstanding share data. Those in the money at today's price are counted –
+their shares added, and the cash exercising would bring in (or the notes no longer owed) added to net cash – so the
+value is per fully diluted share. Those out of the money are shown, not counted. ABRA, NXE and DNN have them.
+
+**Cash runway** (`runway:` in a company file, `valuescreen/runway.py`): cash and short-term investments ÷ the average
+quarter's spending this year (operations plus exploration and construction), less the quarters since. Under
+`runway.min_quarters` (4) the company is flagged and a cheap signal is held at blue. The source line says what the
+company itself says about funding, which can differ: AbraSilver expects its cash to last 12 months by deferring work.
+
 ### Signals and zones
 
 | Zone | Producers / royalty | Developers, leases | Physical trusts | Growth (implied growth) |
@@ -416,12 +431,12 @@ can set its own `full_years`. Franco-Nevada, Royal Gold and Metalla publish no r
 | HOLD | between | 1.0–1.5 × | 1.0–1.1 × NAV | 10–25% |
 | SELL / write calls | price ≥ 25x owner earnings | ≥ 1.5 × | ≥ 1.1 × NAV | ≥ 25% |
 
-A cheap cyclical, or cash conversion below 70%, is capped at blue. A STALE company never shows as BUY. Results count
+A cheap cyclical, cash conversion below 70%, or a cash runway under 4 quarters is capped at blue. A STALE company never shows as BUY. Results count
 as stale only once newer ones should exist: while `period.next_report` is still ahead the file stays current for up
 to 400 days.
 
-**Judgement calls**, all in `config.yaml`: spot prices, FX, the multiples, the reserve life for full multiples, zone
-thresholds, DCF settings (10%, 12% for INR, 15x exit, 5 years), tiers, the gold stress-test prices, the Nifty v2
+**Judgement calls**, all in `config.yaml`: spot prices, FX, the multiples, the reserve life for full multiples, the shortest cash
+runway (4 quarters), zone thresholds, DCF settings (10%, 12% for INR, 15x exit, 5 years), tiers, the gold stress-test prices, the Nifty v2
 industry lists, and how old results (100 days) and prices (7 days) can be before they are flagged.
 
 ### Profit growth vs price growth
@@ -478,6 +493,7 @@ The full picture, with diagrams and status: [docs/ARCHITECTURE.md](docs/ARCHITEC
 ```
 valuescreen/loader.py         read and check company, list and config files; settings.py FX and tiers
 valuescreen/models.py         the valuation models (reserve life too); leases.py (Hut 8), v2.py (Nifty v2 rules)
+valuescreen/dilution.py, runway.py   fully diluted shares; cash runway for juniors
 valuescreen/kinds/            one class per model: its zone, headline, steps, key figures, cards and chart data
 valuescreen/rules.py          zones, signals, buy levels, flags, stale checks;  engine.py runs models + rules
 valuescreen/screening.py      the rules shared by the full valuation and the screens

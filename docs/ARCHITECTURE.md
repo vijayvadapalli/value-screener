@@ -112,6 +112,7 @@ flowchart LR
 |---|---|
 | `loader.py`, `settings.py` | read and validate company files, lists, config (each model checks its own fields); last-12-month earnings. `settings.py`: FX and tiers – the lookups the models need, kept apart from file reading |
 | `types.py` | the shape of a valuation result as typed dicts – for editors and type checkers; a test fails if the engine produces an undeclared key |
+| `dilution.py`, `runway.py` | fully diluted shares (options, warrants, units, convertibles in the money; applied in `models.value_company`) and cash runway (flag and blue cap) |
 | `models.py`, `leases.py` | the valuation models (producer / streamer / royalty, with the reserve-life cut, oil cash-flow, developer NAV, physical NAV, growth reverse DCF at 10% US / 12% India, contracted leases, liquid assets) |
 | `rules.py`, `v2.py` | zones (a band plus details; the text is written from them), signals (green / blue / red), buy and add levels, flags, stale-data check; Nifty v2 earnings data |
 | `growth_screen.py` | the growth screen – Dr. Amit Gupta's filter and rules – one set of rules (`judge`) with an adapter per market: India (Midcap 150, Nifty 50 – P/E ≤ 15, EPS growth ≥ 20% over 5 and 3 years, 5-year return ≥ 12%, promoter flags) and the US (a little more liberal – P/E ≤ 18, growth ≥ 15%, return ≥ 10%, insiders shown); shortlist and near misses at the top of the report. `apply_filters` adds the settings panel's default switches (`growth_screen.default_filters`: promoter rule, no government-owned, the list only, no cyclicals) so the page, its answer and the backtest read as the panel does at its defaults. `quality_figures` / `quality_guards`: the quality check (ROE and debt to equity from `v2.balance_annual`, financials apart) – off by default, on for the Nifty 50 via its `screen_rules` |
@@ -156,7 +157,7 @@ flowchart LR
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
 | `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
-| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00, each then `prune_reports.py`. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over |
+| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00, each then `prune_reports.py`. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over. `screen_us.py` run by hand takes the same lock |
 | `publish_site.sh` | build the app from `web/data/` and upload it to Cloudflare (`wrangler.jsonc`); refuses when a report has no data or the build fails. The daily job runs it after a good run, `weekly.py` as its last step when the tests pass; the token and account ID come from the Keychain |
 | `commit_run.sh` | commit only a run's changed inputs (company files, long-term series, ETF holdings) as its own commit; code left out and listed. Not needed to publish |
 
@@ -247,12 +248,13 @@ flowchart TD
 | Switch-over: Cloudflare builds and serves the app, `reports/` is gone, the Python page code is deleted (matplotlib now only draws the docs); portfolio-manager's holding pages draw the screener's company page from `vs-company.js` | built |
 | Publish every run from the Mac without a commit (`publish_site.sh` at the end of the daily and weekly jobs; page data out of git) | built |
 | Daily prices out of the company files: closes in `output/prices.sqlite`, so a company file changes only with new results | built |
-| One run at a time: the daily and weekly jobs share a lock (`tools/one_at_a_time.sh`), so a late wake runs them one after the other | built |
+| One run at a time: the daily and weekly jobs share a lock (`tools/one_at_a_time.sh`), so a late wake runs them one after the other; `screen_us.py` run by hand takes it too, and the US database waits a minute for another write | built |
 | **Stage 5** – private pages in the app: the research report (each week's capture) and the decision logs, as a local-only build from `web/data-private/` (`private_site.sh`); the last Python HTML (`page.py`, `assets/`, `vendor/`) deleted, so Python writes only data. The portfolio pages are portfolio-manager's own app | built |
 | Reserve life for producers: `reserves:` in the company file (core producers and royalties that publish one), multiples cut below 10 years (`models.reserve_life`, `cut_multiples`); the daily and weekly jobs fetch only metal prices live (`--live-metals`), share prices come from the stored closes | built |
+| Juniors: fully diluted shares (`dilution:`, options, warrants, units and convertibles in the money) and cash runway (`runway:`, cash ÷ quarterly spending; under 4 quarters flagged and held at blue) – ABRA, NXE, DNN | built |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
-| To do – gaps against paid services: fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
+| To do – gaps against paid services: sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
 | Later – Markets page (ratios such as SILJ/GDXJ, URNM/GLD, gold/silver; weekly and YTD change), "after a sell-off" forward returns, signal scorecard, thesis tracker, price history for Nifty 50 and the S&P 500 | ideas |
 
 ## 8. Principles
@@ -326,8 +328,8 @@ first.
 | Gap | Who has it | Here today | What to build |
 |---|---|---|---|
 | **Mine life and reserves** – built Dec 2026 | Capital IQ, Mining Intelligence | `reserves:` in producer files; multiples cut below 10 years. Not yet: Franco-Nevada, Royal Gold, Metalla (no P&P life published) and the miners folder | Reserves for the rest when they publish one |
-| **Fully diluted shares** | Capital IQ, company filings | Basic shares only | Warrants and options in company files; value per fully diluted share for juniors |
-| **Cash runway** | Specialist mining data | Partly (`liquid` model) | Cash ÷ quarterly burn for explorers and developers, with a flag under ~4 quarters |
+| **Fully diluted shares** – built Dec 2026 | Capital IQ, company filings | `dilution:` in ABRA, NXE, DNN; value per fully diluted share | The liquid-model juniors (UEC, UUUU, CanAlaska, Myriad) and the miners folder |
+| **Cash runway** – built Dec 2026 | Specialist mining data | `runway:` in ABRA, NXE, DNN; flag and blue cap under 4 quarters | The liquid-model juniors |
 | **Metal-price sensitivity** | Broker models | `--spot` overrides, one run at a time | Value at −20% / spot / +20% metal prices in each miner's section |
 | **Signal scorecard** | Seeking Alpha Quant, Stock Rover (vendor backtests) | None | Score past signals from the dated reports in `output/` against what the price did next |
 | **Price alerts** | All | Weekly brief only | Daily check of prices against buy / add / sell levels, with a notification |
