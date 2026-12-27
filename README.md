@@ -116,12 +116,17 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
 
 | Job | When | What |
 |---|---|---|
-| `com.valuescreener.daily` | Mon–Fri 22:30 | `tools/update.sh core watchlist` (closing prices, price history, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
-| `com.valuescreener.weekly` | Saturday 08:00 | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
+| `com.valuescreener.daily` | Mon–Fri 09:30 (again hourly to 13:30 if it has not run) | `tools/update.sh core watchlist` (the previous day's closing prices, price history, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
+| `com.valuescreener.weekly` | Saturday 08:00 (again Sat 10:00–14:00, Sun 10:00 and 14:00) | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
 
 - **One at a time:** both share a lock (`tools/one_at_a_time.sh`, `output/.run.lock`). A job that finds the other
   running waits, up to 4 hours; a lock left by a run that died is taken over. A run missed while the Mac slept runs
   when it wakes. Each runs under `caffeinate -i` so the Mac does not idle-sleep halfway (closing the lid still sleeps it).
+- **Only when it can finish:** each launchd slot first runs `tools/ready_to_run.sh`. It skips (one line in the log)
+  if the job already ran today (daily) or this week (weekly) – `output/.done-daily`, `.done-weekly` – if the lid is
+  closed with no external display (the Mac then wakes only for seconds, and a run crawls for hours), or if Yahoo does
+  not answer. A skipped slot waits for the next one. A failed daily run is tried again at the next slot; a weekly one
+  is not (a failed step is in the brief).
 - **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`. Each job ends with `tools/prune_reports.py`, which
   keeps the newest 15 of the dated HTML reports older runs left in `output/` (never the databases or price history).
 - **Price alerts:** each daily run (`--alerts`, `valuescreen/alerts.py`) sends a Mac notification when a company moves
@@ -130,13 +135,15 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
   in two lists alerts once. `tools/update.sh` by hand alerts too; a plain `valuescreen run` (without `--alerts`) never
   uses up an alert.
 - **By hand:** `tools/scheduled.sh daily` or `tools/scheduled.sh weekly --quick` (each waits its turn too), or
-  `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`. These publish the site just as the scheduled runs do
+  `launchctl kickstart gui/$(id -u)/com.valuescreener.daily` (which, like a slot, skips if the job already ran). These publish the site just as the scheduled runs do
   (`tools/weekly.py --no-publish` runs the weekly routine without the upload). Stop a job with
   `launchctl bootout gui/$(id -u)/com.valuescreener.daily`.
 - **`/weekly` in Claude Code** (`.claude/skills/weekly/SKILL.md`) does what the script cannot: reads new results into
   the company files, checks the news and captures your weekly research report, then runs the weekly job.
 
-By 22:30 UK time every market in core and watchlist has closed, so the daily job stores that day's closing prices.
+At 09:30 UK time the US, Canadian, Hong Kong and Australian markets are closed, so the daily job stores their previous
+day's close. London (YCA, KAP) is open by then: `tools/update_prices.py` stores only finished trading days, so for them
+it is the previous day's close too. Metal prices are live (futures).
 
 ## Running by hand
 

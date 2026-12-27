@@ -1,10 +1,13 @@
 #!/bin/sh
 # The scheduled jobs. launchd runs them (~/Library/LaunchAgents/com.valuescreener.daily.plist and .weekly.plist), and
 # you can run them by hand the same way:
-#   tools/scheduled.sh daily               Mon–Fri 22:30   prices, price history and the core and watchlist reports,
+#   tools/scheduled.sh daily               Mon–Fri 09:30   prices, price history and the core and watchlist reports,
 #                                                          then the site is published if they all succeeded
 #   tools/scheduled.sh weekly [options]    Sat 08:00       tools/weekly.py (options go to it), which publishes the
 #                                                          site as its last step
+# launchd also starts each job at later slots (daily: hourly to 13:30; weekly: Sat 10:00–14:00, Sun 10:00 and
+# 14:00). A slot runs only if the job has not yet succeeded today (daily) or this week (weekly), the lid is open
+# and Yahoo answers – see tools/ready_to_run.sh; a skipped slot just waits for the next one.
 # Each then deletes the old dated files in output/ (tools/prune_reports.py). The jobs run one at a time
 # (tools/one_at_a_time.sh): one that finds the other running waits for it to finish.
 set -u
@@ -15,7 +18,11 @@ case "$job" in
   *) echo "usage: tools/scheduled.sh daily | weekly [weekly.py options]" >&2; exit 2 ;;
 esac
 
-# Take the run lock first: this script runs itself again while holding it.
+# launchd's runs check first that the job is due and can run (tools/ready_to_run.sh); a skip is one line in the log.
+if [ -z "${VS_RUN_LOCK_HELD:-}" ] && [ -n "${VS_SCHEDULED:-}" ]; then
+  why=$(tools/ready_to_run.sh "$job") || { echo "$(date '+%Y-%m-%d %H:%M:%S') $job $why"; exit 0; }
+fi
+# Take the run lock: this script runs itself again while holding it.
 [ -n "${VS_RUN_LOCK_HELD:-}" ] || exec tools/one_at_a_time.sh "$job" /bin/sh tools/scheduled.sh "$job" "$@"
 
 PY=.venv/bin/python
@@ -26,6 +33,14 @@ else
   "$PY" tools/weekly.py "$@"
 fi
 status=$?
+# Done for today / this week, so later slots skip (tools/ready_to_run.sh): the daily job when it succeeded (a failed
+# one is tried again at the next slot); the weekly one when it ran – one failed step is in the brief, not worth a
+# second full run.
+if [ "$job" = daily ] && [ "$status" -eq 0 ]; then
+  date '+%Y-%m-%d' > output/.done-daily
+elif [ "$job" = weekly ]; then
+  date '+%G-W%V' > output/.done-weekly
+fi
 "$PY" tools/prune_reports.py --keep 15
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') $job finished (exit $status)"
 exit $status

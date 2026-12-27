@@ -148,7 +148,7 @@ flowchart LR
 | Command | Does |
 |---|---|
 | `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live-metals` | full valuations → the list's page data in `web/data/lists/`; `--live-metals` fetches today's metal prices (share prices from the price database), `--live` share prices too |
-| `update_prices.py` | the latest close of every company into `output/prices.sqlite` (table `latest`); runs use it over the file's price, so company files change only with new results |
+| `update_prices.py` | the latest close of every company into `output/prices.sqlite` (table `latest`) – finished trading days only, so a market still open gives its previous close; runs use it over the file's price, so company files change only with new results |
 | `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
 | `model_portfolio.py` | the two model portfolios |
@@ -158,7 +158,7 @@ flowchart LR
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
 | `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
-| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 22:30, weekly (`weekly.py`) Sat 08:00, each then `prune_reports.py`. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over. `screen_us.py` run by hand takes the same lock |
+| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 09:30 with hourly retry slots to 13:30, weekly (`weekly.py`) Sat 08:00 with slots to Sunday 14:00, each then `prune_reports.py`. A slot runs only if `ready_to_run.sh` agrees: not yet done today / this week (`output/.done-*`), the lid open (a closed lid means seconds-long dark wakes), Yahoo answering. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over. `screen_us.py` run by hand takes the same lock |
 | `publish_site.sh` | build the app from `web/data/` and upload it to Cloudflare (`wrangler.jsonc`); refuses when a report has no data or the build fails. The daily job runs it after a good run, `weekly.py` as its last step when the tests pass; the token and account ID come from the Keychain |
 | `commit_run.sh` | commit only a run's changed inputs (company files, long-term series, ETF holdings) as its own commit; code left out and listed. Not needed to publish |
 

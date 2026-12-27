@@ -29,6 +29,19 @@ MAX_MOVE = 0.5  # a bigger move is more likely a bad quote than a real one, so i
 MINOR_UNITS = {"GBp": ("GBP", 100), "GBX": ("GBP", 100)}  # London shares are often quoted in pence
 
 
+def closed_days(closes, meta: dict, now: dt.datetime | None = None):
+    """The closes without today's row while its market is still trading: during the session Yahoo's last row is the
+    latest trade, not a close (the daily job runs at 09:30 UK time, with London open)."""
+    if closes.empty:
+        return closes
+    end = ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end")
+    last = closes.index[-1]
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if end and now.timestamp() < end and last.date() == now.astimezone(last.tzinfo).date():
+        return closes.iloc[:-1]
+    return closes
+
+
 def fetch(symbol):
     """Returns (close, date, currency), with minor units such as pence converted, or None if there is no price."""
     with warnings.catch_warnings():
@@ -37,7 +50,7 @@ def fetch(symbol):
         hist = ticker.history(period="10d", auto_adjust=False)
     if hist is None or hist.empty:
         return None
-    closes = hist["Close"].dropna()   # today's row can appear before its close does (NaN)
+    closes = closed_days(hist["Close"].dropna(), ticker.history_metadata or {})   # NaN: a day before its close
     if closes.empty:
         return None
     currency = ticker.history_metadata.get("currency")
