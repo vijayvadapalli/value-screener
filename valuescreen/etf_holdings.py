@@ -177,7 +177,19 @@ def universe(etfs: list[str]) -> list[dict]:
             if etf not in entry["etfs"]:
                 entry["etfs"].append(etf)
             entry["weight"] = max(entry["weight"], h["weight"] or 0.0)
-    out = sorted(by_company.values(), key=lambda e: -e["weight"])
-    for e in out:
+    for e in by_company.values():
         e.pop("us")
-    return out
+    return merge_same_symbol(sorted(by_company.values(), key=lambda e: -e["weight"]))
+
+
+def merge_same_symbol(entries: list[dict]) -> list[dict]:
+    """One entry per Yahoo symbol. The funds spell some names differently ('CIA DE MINAS BUENAVENTUR-ADR' and 'Cia De
+    Minas Buenaventura Saa'), so the name match can leave one company twice; both then end up with the same symbol.
+    The first (largest-weight) entry keeps its name; metals and ETFs are combined, in order."""
+    by_symbol = {}
+    for e in entries:
+        kept = by_symbol.setdefault(e["yahoo"], {**e, "metals": [], "etfs": []})
+        for field in ("metals", "etfs"):
+            kept[field] += [x for x in e.get(field, []) if x not in kept[field]]
+        kept["weight"] = max(kept.get("weight") or 0.0, e.get("weight") or 0.0)
+    return list(by_symbol.values())

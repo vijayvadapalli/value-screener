@@ -79,6 +79,8 @@ class ProducerFields(TypedDict, total=False):
     reserve_life: Optional[float]  # years of P&P reserves left (None: no reserves: block)
     full_multiples: Optional[tuple]  # the multiples before the reserve-life cut; None when there was no cut
     reserves_as_of: Optional[dt.date]  # the reserve statement's date
+    full_years: Optional[float]    # the life that supports the full multiples (config 10, or the company's own)
+    full_years_own: Optional[bool]  # True when the company file sets full_years
     v_sell: float
     pe: Optional[float]
     basis: str                     # which earnings block of the file was used

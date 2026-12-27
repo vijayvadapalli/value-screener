@@ -76,11 +76,25 @@ def test_a_short_life_lowers_the_value_and_says_why():
     assert any(label.startswith("Reserve life") for label in labels) and "Multiples after the reserve-life cut" in labels
 
 
+def test_a_company_can_set_its_own_line_for_the_full_multiples():
+    cfg = dict(CFG, as_of=dt.date(2026, 11, 4))
+    usual, own = (run({"AEM": c}, ["AEM"], cfg)["AEM"]
+                  for c in (with_reserves(AEM, life_years=8), with_reserves(AEM, life_years=8, full_years=7)))
+    assert usual["full_multiples"] == (12, 15, 25) and usual["full_years"] == 10 and not usual["full_years_own"]
+    assert own["full_multiples"] is None and own["mult_lo"] == 12 and own["full_years"] == 7
+    step = kinds.of("producer").reserve_life_step(own)
+    assert "7 years or more – this company's own line" in step
+    short = run({"AEM": with_reserves(AEM, life_years=5, full_years=7)}, ["AEM"], cfg)["AEM"]
+    assert 7.2 < short["mult_lo"] < 12                       # cut against 7 years, so less than against 10
+    assert "under 7 years – this company's own line" in kinds.of("producer").reserve_life_step(short)
+
+
 @pytest.mark.parametrize("reserves, problem", [
     ({"as_of": "2025-12-31", "units": 10}, "reserves.source is required"),
     ({"source": "x", "units": 10}, "reserves.as_of is required"),
     ({"as_of": "2025-12-31", "source": "x"}, r"units \(P&P reserves, > 0\) or life_years"),
     ({"as_of": "2025-12-31", "source": "x", "units": 10, "metal": "copper"}, "needs yearly_production"),
+    ({"as_of": "2025-12-31", "source": "x", "life_years": 5, "full_years": 0}, "full_years must be a number above 0"),
 ])
 def test_a_reserves_block_must_be_complete(reserves, problem):
     c = copy.deepcopy(AEM)

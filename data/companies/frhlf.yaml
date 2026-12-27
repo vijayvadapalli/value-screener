@@ -19,6 +19,7 @@ reserves:
   as_of: '2025-12-31'
   units: 63.0
   yearly_production: 5.947
+  full_years: 7
   source: Freehold Royalties P+P reserves 63 MMboe at 31 Dec 2025; yearly output = 2025 production 16,294 boe/d
 price:
   value: 11.88
@@ -35,5 +36,7 @@ assumptions:
 - Owner earnings proxy = Q2 net income C$57.0m; funds from operations were C$78m (C$0.47 a share)
 - Shares ≈ 166m are derived (FFO ÷ FFO per share), not reported
 - Oil reserves deplete; the table keeps 12/15/25x for comparability with the other royalty companies
+- Reserve life line 7 years, not 10 (reserves.full_years) – operators keep drilling Freehold's land, so a P+P life of about 10 years is normal
+  for oil and is replaced on a shorter cycle than a mine's
 - Net debt C$251m (Q2 2026)
 - 'Next report estimated: Q3 2025 was released 13 Nov 2025; Q3 2026 not out on 13 Nov 2026'

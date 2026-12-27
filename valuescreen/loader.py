@@ -84,6 +84,8 @@ def check_reserves(c: dict) -> None:
                                      # value; a metal in metals: left out counts as no reserves
           yearly_production: 3.4     # optional: when metals: does not give it (no metals block, or another basis)
           life_years: 9.0            # optional: the company's own reserve life, used instead of the two above
+          full_years: 7              # optional: the life that supports the full multiples, instead of config's 10,
+                                     # for reserves replaced on a shorter cycle (an oil royalty); say why in notes
           source: AEM 2025 mineral reserves, 12 Feb 2026
 
     models.reserve_life turns it into the years left today."""
@@ -94,6 +96,8 @@ def check_reserves(c: dict) -> None:
         if not rv.get(f):
             raise ValidationError(f"{t}: reserves.{f} is required")
     rv["as_of"] = _date(rv["as_of"], "reserves.as_of", t)
+    if rv.get("full_years") is not None and not (isinstance(rv["full_years"], (int, float)) and rv["full_years"] > 0):
+        raise ValidationError(f"{t}: reserves.full_years must be a number above 0")
     if rv.get("life_years") is not None:
         if rv["life_years"] < 0:
             raise ValidationError(f"{t}: reserves.life_years cannot be negative")

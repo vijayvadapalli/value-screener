@@ -166,10 +166,16 @@ def life_factor(multiple: float, life: float | None, full_years: float) -> float
     return worth(life) / worth(full_years)
 
 
-def cut_multiples(multiples: tuple, life: float | None, cfg) -> tuple:
-    """The multiples after the reserve-life cut (config reserve_life.full_years), to one decimal; unchanged when the
-    life is long enough or unknown."""
-    full = (cfg.get("reserve_life") or {}).get("full_years", 10)
+def full_years(c, cfg) -> float:
+    """The reserve life that supports the full multiples: config reserve_life.full_years (10), or the company's own
+    `reserves.full_years` where its reserves are normally replaced on a shorter cycle (an oil royalty)."""
+    return (c.get("reserves") or {}).get("full_years") or (cfg.get("reserve_life") or {}).get("full_years", 10)
+
+
+def cut_multiples(multiples: tuple, life: float | None, cfg, full: float | None = None) -> tuple:
+    """The multiples after the reserve-life cut (below `full` years, by default config reserve_life.full_years), to
+    one decimal; unchanged when the life is long enough or unknown."""
+    full = full or (cfg.get("reserve_life") or {}).get("full_years", 10)
     if life is None or life >= full:
         return tuple(multiples)
     return tuple(round(m * life_factor(m, life, full), 1) for m in multiples)
@@ -191,11 +197,14 @@ def value_producer(c, cfg, spot):
     price = c["price"]["value"]
     life = reserve_life(c, cfg, spot) if model == "producer" else None
     full_multiples = (lo, hi, sell_m)
-    lo, hi, sell_m = cut_multiples(full_multiples, life, cfg)
+    full = full_years(c, cfg)
+    lo, hi, sell_m = cut_multiples(full_multiples, life, cfg, full)
     r = dict(oe_rep=oe_rep, oe=oe, nc=nc, mult_lo=lo, mult_hi=hi, v_low=oe * lo + nc, v_high=oe * hi + nc,
              v_sell=oe * sell_m + nc, sell_multiple=sell_m, exp=exp, basis=block,
              reserve_life=life, full_multiples=full_multiples if (lo, hi, sell_m) != full_multiples else None,
-             reserves_as_of=(c.get("reserves") or {}).get("as_of") if life is not None else None)
+             reserves_as_of=(c.get("reserves") or {}).get("as_of") if life is not None else None,
+             full_years=full if life is not None else None,
+             full_years_own=bool((c.get("reserves") or {}).get("full_years")) if life is not None else None)
     r["pe"] = (price - nc) / oe if oe > 0 else None
     if terms:
         metal = r["primary_metal"] = c.get("primary_metal", terms[0][0])

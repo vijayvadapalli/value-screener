@@ -52,10 +52,14 @@ def main():
         if e["yahoo"] not in ok and retry.get(e["yahoo"]) in ok:
             e["ticker"] = e["yahoo"] = retry[e["yahoo"]]
         (kept if e["yahoo"] in ok else dropped).append(e)
+    kept = etf_holdings.merge_same_symbol(kept)     # a .V retry can give two entries the same symbol
     path = ROOT / "data" / "lists" / f"{args.name.lower()}.yaml"
+    # the list's own settings (screen:, history_years: …) stay; only the name, folder and companies are rewritten
+    settings = {k: v for k, v in (yaml.safe_load(path.read_text()) if path.exists() else {}).items()
+                if k not in ("name", "folder", "tickers")}
     path.write_text(f"# Written by tools/make_etf_list.py from {', '.join(etfs)} holdings on {dt.date.today()}. Re-run it to refresh.\n"
-                    + yaml.safe_dump({"name": f"{args.name} ({', '.join(etfs)})", "folder": args.name.lower(), "tickers": kept},
-                                     sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
+                    + yaml.safe_dump({"name": f"{args.name} ({', '.join(etfs)})", **settings, "folder": args.name.lower(),
+                                      "tickers": kept}, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
     print(f"Wrote {len(kept)} companies to {path.relative_to(ROOT)}")
     if dropped:
         print(f"No Yahoo price, left out ({len(dropped)}): " + ", ".join(f"{e['yahoo']} ({e['name']})" for e in dropped))

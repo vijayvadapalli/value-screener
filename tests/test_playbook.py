@@ -310,6 +310,19 @@ def test_etf_tickers_become_yahoo_symbols():
     assert eh.name_key("Barrick Mining Corp") == eh.name_key("BARRICK MINING CORP.")
 
 
+def test_one_company_spelled_two_ways_by_the_funds_is_one_entry():
+    from valuescreen import etf_holdings as eh
+    entries = [{"ticker": "BVN", "yahoo": "BVN", "name": "CIA DE MINAS BUENAVENTUR-ADR", "metals": ["silver"], "etfs": ["SIL"], "weight": 3.27},
+               {"ticker": "NST.AX", "yahoo": "NST.AX", "name": "Northern Star", "metals": ["gold"], "etfs": ["GDX"], "weight": 3.1},
+               {"ticker": "BVN", "yahoo": "BVN", "name": "Cia De Minas Buenaventura Saa", "metals": ["gold", "silver"],
+                "etfs": ["GDX", "GDXJ"], "weight": 3.0}]
+    merged = eh.merge_same_symbol(entries)
+    assert [e["yahoo"] for e in merged] == ["BVN", "NST.AX"]
+    assert merged[0] == {"ticker": "BVN", "yahoo": "BVN", "name": "CIA DE MINAS BUENAVENTUR-ADR", "metals": ["silver", "gold"],
+                         "etfs": ["SIL", "GDX", "GDXJ"], "weight": 3.27}
+    assert entries[0]["etfs"] == ["SIL"]                                  # the input is left as it was
+
+
 def _miner_raw(**changes):
     raw = {"name": "Test Gold", "currency": "CAD", "report_ccy": "USD", "fx": 1.4, "usd": 0.7, "price": 20.0,
            "price_date": "2026-11-12", "shares": 100e6, "sales_now": 900e6, "profit_now": 150e6, "ocf_ttm": 300e6,

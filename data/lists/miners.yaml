@@ -471,8 +471,12 @@ tickers:
   name: CIA DE MINAS BUENAVENTUR-ADR
   metals:
   - silver
+  - gold
   etfs:
   - SIL
+  - GDX
+  - GDXJ
+  - SILJ
   weight: 3.27
 - ticker: NST.AX
   yahoo: NST.AX
@@ -491,6 +495,7 @@ tickers:
   etfs:
   - GDXJ
   - SILJ
+  - SIL
   weight: 3.1
 - ticker: PPTA
   yahoo: PPTA
@@ -513,17 +518,6 @@ tickers:
   - GDXJ
   - SIL
   weight: 3.07
-- ticker: BVN
-  yahoo: BVN
-  name: Cia De Minas Buenaventura Saa
-  metals:
-  - gold
-  - silver
-  etfs:
-  - GDX
-  - GDXJ
-  - SILJ
-  weight: 3.04
 - ticker: SA
   yahoo: SA
   name: Seabridge Gold Inc
@@ -1183,14 +1177,6 @@ tickers:
   etfs:
   - URNJ
   weight: 0.67
-- ticker: HYMC
-  yahoo: HYMC
-  name: HYCROFT MINING HOLDING CO-A
-  metals:
-  - silver
-  etfs:
-  - SIL
-  weight: 0.66
 - ticker: AAUC
   yahoo: AAUC
   name: Allied Gold Corp
@@ -1230,8 +1216,10 @@ tickers:
   name: SUNSHINE SILVER MINING & REF
   metals:
   - silver
+  - gold
   etfs:
   - SIL
+  - GDXJ
   weight: 0.6
 - ticker: USA.TO
   yahoo: USA.TO
@@ -1933,14 +1921,6 @@ tickers:
 - ticker: GSKR.V
   yahoo: GSKR.V
   name: Goldsky Resources Corp
-  metals:
-  - gold
-  etfs:
-  - GDXJ
-  weight: 0.11
-- ticker: SSMR
-  yahoo: SSMR
-  name: Sunshine Silver Mining & Refining Co
   metals:
   - gold
   etfs:

@@ -81,13 +81,15 @@ class ProducerKind(Kind):
         life = r.get("reserve_life")
         if life is None:
             return None
+        full = r.get("full_years") or 10
+        own = " – this company's own line, as its reserves are replaced on a shorter cycle" if r.get("full_years_own") else ""
         if not r.get("full_multiples"):
-            return (f"<b>Reserve life</b>: proven + probable reserves last about {life:.0f} years at today's output – "
-                    "long enough for the full multiples (10 years or more).")
+            return (f"<b>Reserve life</b>: proven + probable reserves last about {life:.1f} years at today's output – "
+                    f"long enough for the full multiples ({full:g} years or more{own}).")
         before = " / ".join(f"{m:g}x" for m in r["full_multiples"])
         after = " / ".join(f"{m:g}x" for m in (r["mult_lo"], r["mult_hi"], r["sell_multiple"]))
         return (f"<b>Short reserve life</b>: proven + probable reserves last about {life:.1f} years at today's output, "
-                f"under 10, so each multiple is cut to what that many years of earnings are worth: {before} → <b>{after}</b>.")
+                f"under {full:g} years{own}, so each multiple is cut to what that many years of earnings are worth: {before} → <b>{after}</b>.")
 
     def example(self, r, c):
         if not has_earnings(r):
