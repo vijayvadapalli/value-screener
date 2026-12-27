@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 from . import growth_data, growth_screen, history, loader, longterm, markets, price_chart, pricedb, prices, report
-from . import buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
+from . import alerts, buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
 from .site import lists as site_lists, out as site_out, private as site_private
 from .site.parts import ReportExtras
@@ -55,6 +55,9 @@ def _parser():
                                  "no page data is written to web/data/")
     r.add_argument("--config", help="path to config.yaml")
     r.add_argument("--no-profit", action="store_true", help="skip the profit-vs-price figures (no Yahoo / Screener.in calls)")
+    r.add_argument("--alerts", action="store_true", help="with --list: a Mac notification for each company that moved into "
+                                                         "or out of its buy or sell zone since the last --alerts run "
+                                                         "(alerts.py; the daily job)")
     r.add_argument("--pages", metavar="NAME", help="with --out: one file per company, <out>/NAME/<ticker>.json (its page and "
                                                    "price chart), and <out>/assets/vs-company.js, which draws them; "
                                                    "used by portfolio-manager")
@@ -310,6 +313,8 @@ def main(argv=None):
     results = run(companies, tickers, cfg)
     if a.list and loader.list_settings(a.list).get("price_cases"):
         price_cases.attach(results, companies, cfg)
+    if a.alerts and a.list:
+        log += alerts.check(results, list_title(a.list), cfg["as_of"])
     vals, grow = ranked(results)
     out = Path(a.out) if a.out else loader.output_folder(folder)
     out.mkdir(parents=True, exist_ok=True)

@@ -84,8 +84,9 @@ stress_gold: [3000, 3500]        # producers: value at 12x if gold falls to thes
 
 # Price cases (valuescreen/price_cases.py), shown on the company pages of lists with `price_cases: true` (core): the
 # value at 12x / 15x / 25x (NAV for developers and physical holders) at each of these prices, one metal at a time,
-# the others at spot. Today's spot is always added as a row. An assumption, not a reported figure.
+# the others at spot. Today's spot and spot ± price_case_moves are always added as rows. An assumption, not a reported figure.
 # US$/oz (gold, silver) or US$/lb (uranium, copper). Silver, uranium and copper are placeholders until chosen.
+price_case_moves: [-0.2, 0.2]   # every price-case table also has spot moved by these (−20% / +20%)
 price_cases:
   gold: [3500, 4000, 5000]
   silver: [40, 50, 65]

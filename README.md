@@ -116,13 +116,17 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
 
 | Job | When | What |
 |---|---|---|
-| `com.valuescreener.daily` | Mon–Fri 22:30 | `tools/update.sh core watchlist` (closing prices, price history, the two reports with live metal prices), then `tools/publish_site.sh` if all of them succeeded |
+| `com.valuescreener.daily` | Mon–Fri 22:30 | `tools/update.sh core watchlist` (closing prices, price history, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
 | `com.valuescreener.weekly` | Saturday 08:00 | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
 
 - **One at a time:** both share a lock (`tools/one_at_a_time.sh`, `output/.run.lock`). A job that finds the other
   running waits, up to 4 hours; a lock left by a run that died is taken over. A run missed while the Mac slept runs
   when it wakes. Each runs under `caffeinate -i` so the Mac does not idle-sleep halfway (closing the lid still sleeps it).
 - **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`.
+- **Price alerts:** each daily run (`--alerts`, `valuescreen/alerts.py`) sends a Mac notification when a company moves
+  into or out of its buy zone (start or add), its sell zone, or is cheap but held at blue – and writes it to
+  `output/alerts.log`. It compares with the zones recorded at the last daily run (`output/alerts.json`), so a company
+  in two lists alerts once, and a run by hand (without `--alerts`) never uses up an alert.
 - **By hand:** `tools/scheduled.sh daily` or `tools/scheduled.sh weekly --quick` (each waits its turn too), or
   `launchctl kickstart gui/$(id -u)/com.valuescreener.daily`. These publish the site just as the scheduled runs do
   (`tools/weekly.py --no-publish` runs the weekly routine without the upload). Stop a job with
@@ -310,8 +314,9 @@ A plain P/E screen on miners mostly measures the metal, so core, oil and miners 
 translated: price ≤ fair value (15x at spot), still ≤ fair value with the metal 20% lower, volume growth ≥ 5% a year,
 and ≥ 10% a year over a 5-year hold with earnings flat (`valuescreen/resource_screen.py`).
 
-- **Price cases** (`price_cases: true`): each core company page shows its value with the metal at fixed prices
-  (`price_cases:` in `config.yaml`), one metal at a time. Cameco sells under contracts, so its file carries its own MD&A
+- **Price cases** (`price_cases: true` in core, watchlist and miners): each company page shows its value with the
+  metal at fixed prices (`price_cases:` in `config.yaml`) and at spot −20% / +20% (`price_case_moves`), one metal at a
+  time. A company without a `metals:` block (IVN, KAP, PDN, oil) has no link to the metal price and gets none. Cameco sells under contracts, so its file carries its own MD&A
   table of realised price at each spot price (`price_sensitivity:`), updated each quarter.
 - **Forward** (`forward:` in a company file, `valuescreen/forward.py`): owner earnings for coming years from the
   company's own outlook, capital plan and contract table, each line sourced, with consensus as a check only. Shown
@@ -494,6 +499,7 @@ The full picture, with diagrams and status: [docs/ARCHITECTURE.md](docs/ARCHITEC
 valuescreen/loader.py         read and check company, list and config files; settings.py FX and tiers
 valuescreen/models.py         the valuation models (reserve life too); leases.py (Hut 8), v2.py (Nifty v2 rules)
 valuescreen/dilution.py, runway.py   fully diluted shares; cash runway for juniors
+valuescreen/alerts.py         price alerts: a Mac notification when a company changes zone (the daily job)
 valuescreen/kinds/            one class per model: its zone, headline, steps, key figures, cards and chart data
 valuescreen/rules.py          zones, signals, buy levels, flags, stale checks;  engine.py runs models + rules
 valuescreen/screening.py      the rules shared by the full valuation and the screens

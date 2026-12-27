@@ -481,6 +481,7 @@ export interface Curve {
 export interface PriceCaseRow {
   price: number;
   spot: boolean;  // today's spot price
+  change: number;  // the case price against today's spot: -0.2 = 20% below
   values: number[];
   price_to_nav: number | null;  // NAV tables: today's share price ÷ the NAV in this case; null otherwise
 }

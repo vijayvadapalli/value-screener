@@ -499,6 +499,7 @@ class Curve(TypedDict):
 class PriceCaseRow(TypedDict):
     price: float
     spot: bool                              # today's spot price
+    change: float                           # the case price against today's spot: -0.2 = 20% below
     values: List[float]
     price_to_nav: Optional[float]           # NAV tables: today's share price ÷ the NAV in this case; null otherwise
 

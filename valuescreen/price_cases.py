@@ -9,6 +9,8 @@ what the value would be if that metal price held. Shown on the company page as "
   developers               NAV per share from the NPV curve (and any metal held) at the case price
   physical holders         NAV per share at the case price
 
+Each table also has today's spot and spot moved by config price_case_moves (−20% / +20%).
+
 Pure functions:  cases(c, r, cfg) → list of {metal, kind, rows: [{price, spot, values}]} or []
 """
 from __future__ import annotations
@@ -16,6 +18,14 @@ from __future__ import annotations
 from .models import value_company
 
 MIN_SHARE = 0.15     # a by-product below this share of metal revenue at spot gets no table of its own
+
+
+def case_prices(metal: str, cfg: dict) -> list[float]:
+    """The fixed prices for the metal (config price_cases), today's spot, and spot moved by each of config
+    price_case_moves (−20% / +20%) – so every table shows how the value moves with the metal from today."""
+    spot = cfg["spot"][metal]
+    moved = {round(spot * (1 + m), 2 if spot < 100 else 0) for m in cfg.get("price_case_moves", [])}
+    return sorted(set(cfg["price_cases"][metal]) | {spot} | moved)
 
 
 def metals_for(c: dict, r: dict, cfg: dict) -> list[str]:
@@ -46,12 +56,11 @@ def cases(c: dict, r: dict, cfg: dict) -> list[dict]:
     out = []
     for metal in metals_for(c, r, cfg):
         spot = cfg["spot"][metal]
-        prices = sorted(set(cfg["price_cases"][metal]) | {spot})
         rows = []
-        for p in prices:
+        for p in case_prices(metal, cfg):
             v = value_company(c, cfg, {metal: p})
             values = ((v["v_low"], v["v_high"], v["v_sell"]) if r["model"] == "producer" else (v["nav"],))
-            rows.append(dict(price=p, spot=p == spot, values=values))
+            rows.append(dict(price=p, spot=p == spot, change=p / spot - 1, values=values))
         out.append(dict(metal=metal, kind="multiples" if r["model"] == "producer" else "nav", rows=rows, note=note(c)))
     return out
 

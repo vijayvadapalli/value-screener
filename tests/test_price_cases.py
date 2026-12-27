@@ -38,6 +38,16 @@ def test_rows_sorted_and_rising_with_the_metal():
     assert lows == sorted(lows) and lows[0] < lows[-1]
 
 
+def test_every_table_shows_spot_twenty_percent_lower_and_higher():
+    cfg = dict(CFG, price_case_moves=[-0.2, 0.2])
+    res = run(COS, ["AEM"], cfg)
+    price_cases.attach(res, COS, cfg)
+    rows = res["AEM"]["price_cases"][0]["rows"]
+    assert [x["price"] for x in rows] == [3144, 3500, 3930, 4000, 4716, 5000]     # spot 3,930 ± 20%
+    assert [round(x["change"], 3) for x in rows if x["price"] in (3144, 3930, 4716)] == [-0.2, 0, 0.2]
+    assert price_cases.case_prices("silver", dict(cfg, spot=dict(cfg["spot"], silver=52.86))) == [40, 42.29, 52.86, 63.43, 65]
+
+
 def test_small_by_products_get_no_table():
     """FSM's silver is a small share of its metal revenue; WPM's silver is large."""
     res = _cases("FSM", "WPM")

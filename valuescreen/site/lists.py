@@ -201,7 +201,7 @@ def _price_cases(r: dict) -> list[dict]:
         heads = ([f"{r['mult_lo']}x", f"{r['mult_hi']}x", f"{r['sell_multiple']}x sell"] if t["kind"] == "multiples"
                  else ["NAV / share", "Price ÷ NAV"])
         tables.append({"metal": t["metal"], "unit": "lb" if t["metal"] in ("uranium", "copper") else "oz", "kind": t["kind"],
-                       "headers": heads, "rows": [{"price": x["price"], "spot": bool(x["spot"]), "values": list(x["values"]),
+                       "headers": heads, "rows": [{"price": x["price"], "spot": bool(x["spot"]), "change": x["change"], "values": list(x["values"]),
                                                    "price_to_nav": (r["price"] / x["values"][0] if t["kind"] == "nav"
                                                                     and x["values"][0] > 0 else None)}
                                                   for x in t["rows"]], "note": t.get("note") or ""})

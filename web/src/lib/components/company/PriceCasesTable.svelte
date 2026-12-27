@@ -3,7 +3,7 @@
   one metal moved. Green = at or above today's price.
 -->
 <script lang="ts">
-	import { money, times } from '#lib/format.ts';
+	import { money, pct, times } from '#lib/format.ts';
 	import type { PriceCases } from '#lib/types.ts';
 
 	let { tables, price, currency }: { tables: PriceCases[]; price: number; currency: string } = $props();
@@ -21,7 +21,7 @@
 		<tbody>
 			{#each t.rows as row (row.price)}
 				<tr class={{ bold: row.spot }}>
-					<td>{metalPrice(row.price)}{#if row.spot}{' '}<small>today's spot</small>{/if}</td>
+					<td>{metalPrice(row.price)}{' '}<small>{row.spot ? "today's spot" : `${pct(row.change, 0, true)} vs spot`}</small></td>
 					{#each row.values as v, i (i)}<td class={{ pos: v >= price }}>{money(v, currency)}</td>{/each}
 					{#if t.kind === 'nav'}<td>{times(row.price_to_nav, 2)}</td>{/if}
 				</tr>

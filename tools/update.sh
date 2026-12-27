@@ -11,5 +11,6 @@ $PY tools/update_history.py       # price history for the charts
 
 for list in ${@:-core watchlist oil tech}; do
   echo "== $list"
-  $PY -m valuescreen run --list "$list" --live-metals   # share prices: the closes stored above
+  $PY -m valuescreen run --list "$list" --live-metals --alerts   # share prices: the closes stored above; a Mac
+                                                                 # notification for each move into or out of a zone
 done
