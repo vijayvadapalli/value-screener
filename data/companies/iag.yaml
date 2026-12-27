@@ -22,6 +22,11 @@ metals:
   royalty: 0.13
   aisc: 2184
 tax_rate: 0.3
+reserves:
+  as_of: '2025-12-31'
+  units: 12.09
+  source: 'IAMGOLD attributable P&P: Côté 70% of 13.6 Moz (technical report, effective 31 Oct 2026, 10 Dec 2026) + Essakane 85% 1.425 Moz + Westwood
+    1.148 Moz (MRMR at 31 Dec 2025); dated 31 Dec 2025 to be conservative'
 price:
   value: 17.47
   currency: USD

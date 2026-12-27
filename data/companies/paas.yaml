@@ -24,6 +24,12 @@ metals:
   units: 6.07
   realised: 63.74
 tax_rate: 0.227273
+reserves:
+  as_of: '2026-06-30'
+  units:
+    gold: 6.327
+    silver: 511.1
+  source: Pan American Silver reserves at 30 Jun 2026 (P&P 511.1 Moz silver, 6.33 Moz gold, incl. 44% of Juanicipio), 16 Sep 2026
 price:
   value: 33.92
   currency: USD

@@ -21,6 +21,10 @@ metals:
   units: 0.118361
   realised: 4258
 tax_rate: 0.361
+reserves:
+  as_of: '2025-12-31'
+  units: 15.9
+  source: Alamos Gold 2025 mineral reserves (P&P 15.9 Moz gold, 31 Dec 2025), 17 Feb 2026
 price:
   value: 27.81
   currency: USD

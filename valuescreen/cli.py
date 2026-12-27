@@ -4,7 +4,8 @@
   python -m valuescreen run --list watchlist
   python -m valuescreen run --tickers AEM,NEM,HL --spot gold=4100,silver=52
   python -m valuescreen run --etf URNM
-  python -m valuescreen run --list core --live
+  python -m valuescreen run --list core --live          # today's share and metal prices, fetched now
+  python -m valuescreen run --list core --live-metals   # today's metal prices; share prices as tools/update_prices.py stored them
   python -m valuescreen run --list core --technicals   # also 200-day average, RSI and MACD (needs yfinance)
   python -m valuescreen run --list nifty50          # a list with `folder: nifty50` uses data/nifty50/companies
   python -m valuescreen run --folder nifty50 --all  # the same folder without a list
@@ -42,10 +43,14 @@ def _parser():
     r.add_argument("--folder", help="company folder: data/<folder>/companies, results in output/<folder> "
                                     "(default: the list's own `folder:`, else data/companies and output/)")
     r.add_argument("--etf", action="append", default=[], help="ETF look-through, e.g. URNM (repeatable)")
-    r.add_argument("--live", action="store_true", help="fetch live share and metal prices (needs yfinance)")
+    live = r.add_mutually_exclusive_group()
+    live.add_argument("--live", action="store_true", help="fetch live share and metal prices (needs yfinance)")
+    live.add_argument("--live-metals", action="store_true",
+                      help="fetch live metal prices only; share prices are the closes tools/update_prices.py stored "
+                           "(the daily and weekly jobs, which run it first)")
     r.add_argument("--technicals", action="store_true", help="price vs 200-day average, RSI and MACD (needs yfinance)")
     r.add_argument("--spot", help="override spot, e.g. gold=4100,silver=52,uranium=95")
-    r.add_argument("--asof", help="date for stale checks (default: config as_of, or today with --live)")
+    r.add_argument("--asof", help="date for stale checks (default: config as_of, or today with --live / --live-metals)")
     r.add_argument("--out", help="folder for the working files (default: output/ or output/<folder>); "
                                  "no page data is written to web/data/")
     r.add_argument("--config", help="path to config.yaml")
@@ -292,12 +297,13 @@ def main(argv=None):
     log = []
     if a.asof:
         cfg["as_of"] = dt.date.fromisoformat(a.asof)
-    elif a.live:
+    elif a.live or a.live_metals:
         cfg["as_of"] = prices.today()
     etfs = [loader.load_etf(x) for x in a.etf]
     tickers = _pick_tickers(a, companies, etfs, folder, log)
-    if a.live:
+    if a.live or a.live_metals:
         log += prices.refresh_spot(cfg)
+    if a.live:   # --live-metals: the share prices loader.load_companies took from the price database
         log += prices.refresh_prices(companies, tickers)
     cfg["spot"].update(_parse_spot(a.spot))
 

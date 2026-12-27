@@ -132,6 +132,49 @@ def curve_delta_ps(c, cfg, spot) -> float:
     return usd_m / c["shares_m"] * fx(cfg, "USD", _pc(c))
 
 
+def reserve_life(c, cfg, spot=None) -> float | None:
+    """Years of reserves left at cfg["as_of"]: proven + probable reserves ÷ yearly production (or the company's own
+    reserve life, `life_years`) at the reserve date, less the time since. None without a `reserves:` block.
+    With reserves per metal, both sides are valued at spot (the realised price without one), so the life is that of
+    the company's whole output (a metal sold but left out of the reserves counts as none left)."""
+    rv = c.get("reserves")
+    if not rv:
+        return None
+    if rv.get("life_years") is not None:
+        life = rv["life_years"]
+    elif isinstance(rv["units"], dict):
+        price = {m["metal"]: (spot or {}).get(m["metal"], m["realised"]) for m in c["metals"]}
+        yearly = {m["metal"]: m["units"] * c["period"]["per_year"] for m in c["metals"]}
+        life = (sum(u * price[m] for m, u in rv["units"].items())
+                / sum(yearly[m] * price[m] for m in yearly))
+    elif rv.get("yearly_production"):
+        life = rv["units"] / rv["yearly_production"]
+    else:
+        metal = rv.get("metal") or c["metals"][0]["metal"]
+        life = rv["units"] / (sum(m["units"] for m in c["metals"] if m["metal"] == metal) * c["period"]["per_year"])
+    elapsed = (cfg["as_of"] - rv["as_of"]).days / 365.25
+    return max(life - max(elapsed, 0.0), 0.0)
+
+
+def life_factor(multiple: float, life: float | None, full_years: float) -> float:
+    """How much of a multiple a reserve life supports: what `life` years of earnings are worth against `full_years`
+    of them, at the rate the multiple implies (1 ÷ multiple). 1 from `full_years` up; 0 with no reserves left."""
+    if life is None or life >= full_years:
+        return 1.0
+    rate = 1 / multiple
+    worth = lambda years: (1 - (1 + rate) ** -years) / rate  # noqa: E731 – an annuity of `years` years
+    return worth(life) / worth(full_years)
+
+
+def cut_multiples(multiples: tuple, life: float | None, cfg) -> tuple:
+    """The multiples after the reserve-life cut (config reserve_life.full_years), to one decimal; unchanged when the
+    life is long enough or unknown."""
+    full = (cfg.get("reserve_life") or {}).get("full_years", 10)
+    if life is None or life >= full:
+        return tuple(multiples)
+    return tuple(round(m * life_factor(m, life, full), 1) for m in multiples)
+
+
 # ---------------------------------------------------------------- models
 def value_producer(c, cfg, spot):
     """Producer, streamer, royalty and cash-flow (oil) models."""
@@ -146,8 +189,13 @@ def value_producer(c, cfg, spot):
     exp = sum(s * spot[m] for m, s, _, inc in terms if inc)          # value of a 100% move in scenario metals
     nc = net_cash_ps(c, cfg)
     price = c["price"]["value"]
+    life = reserve_life(c, cfg, spot) if model == "producer" else None
+    full_multiples = (lo, hi, sell_m)
+    lo, hi, sell_m = cut_multiples(full_multiples, life, cfg)
     r = dict(oe_rep=oe_rep, oe=oe, nc=nc, mult_lo=lo, mult_hi=hi, v_low=oe * lo + nc, v_high=oe * hi + nc,
-             v_sell=oe * sell_m + nc, sell_multiple=sell_m, exp=exp, basis=block)
+             v_sell=oe * sell_m + nc, sell_multiple=sell_m, exp=exp, basis=block,
+             reserve_life=life, full_multiples=full_multiples if (lo, hi, sell_m) != full_multiples else None,
+             reserves_as_of=(c.get("reserves") or {}).get("as_of") if life is not None else None)
     r["pe"] = (price - nc) / oe if oe > 0 else None
     if terms:
         metal = r["primary_metal"] = c.get("primary_metal", terms[0][0])

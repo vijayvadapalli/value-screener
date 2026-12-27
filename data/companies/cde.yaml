@@ -25,6 +25,13 @@ metals:
   units: 4.3
   realised: 62.22
 tax_rate: 0.372522
+reserves:
+  as_of: '2025-12-31'
+  units:
+    gold: 7.38
+    silver: 282.1
+  source: Coeur 2025 reserves (4.4 Moz gold, 274.4 Moz silver) + New Gold's Rainy River and New Afton (2.98 Moz gold, 7.7 Moz silver; acquired
+    20 Mar 2026), all at 31 Dec 2025; New Afton's 591 Mlb copper left out
 price:
   value: 12.45
   currency: USD

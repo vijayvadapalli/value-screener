@@ -41,7 +41,7 @@ COLUMNS = [
         ("Research files", ["data/private research,", "decision log"], PRIVATE),
     ]),
     ("ENGINE", AMBER, [
-        ("Valuation models", ["producer, cash-flow, NAV, growth", "DCF, leases; price cases, forward"], BUILT),
+        ("Valuation models", ["producer (reserve life), cash-flow,", "NAV, DCF, leases; cases, forward"], BUILT),
         ("Rules", ["zones, signals, tiers, caps,", "flags, Nifty v2, bad loans"], BUILT),
         ("Profit vs price", ["grades A–D"], BUILT),
         ("Screens & backtests", ["growth (India, US, tech) and", "its backtest; resource screen"], BUILT),

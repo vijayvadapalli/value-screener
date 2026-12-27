@@ -60,7 +60,8 @@ def steps(quick: bool):
         out.append(("prices – Midcap 150", ["tools/update_prices.py", "--folder", "midcap150"]))
     out.append(("price history", ["tools/update_history.py"]))
     out.append(("uranium spot history (Cameco)", ["-m", "valuescreen.longterm"]))
-    out += [(f"report – {name}", ["-m", "valuescreen", "run", "--list", name, "--live"]) for name in LISTS]
+    # live metal prices; the share prices are the closes the first steps stored
+    out += [(f"report – {name}", ["-m", "valuescreen", "run", "--list", name, "--live-metals"]) for name in LISTS]
     if not quick:
         out += [("report – nifty50", ["-m", "valuescreen", "run", "--list", "nifty50"]),
                 # no profit-vs-price section: it would ask Screener.in for 150 more pages a run (it throttles); the screen

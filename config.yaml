@@ -34,6 +34,10 @@ multiples:                   # owner-earnings multiples [cautious, fair]
   sell: 25                   # price at or above this multiple of owner earnings = SELL zone
   fair_band: [15, 20]        # shown for reference
 
+reserve_life:                # producers with a `reserves:` block: life = proven + probable reserves ÷ yearly production
+  full_years: 10             # below this, each multiple is cut to what the remaining years of earnings are worth
+                             # (an annuity at the rate the multiple implies): 5 years → 12x becomes 7.2x
+
 growth_dcf:
   discount_rate: 0.10            # US and everything not listed below
   discount_rate_by_currency:     # Playbook: 12% for India (no-growth multiple ≈ 12.1x instead of 13.1x)

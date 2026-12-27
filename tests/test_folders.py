@@ -95,3 +95,13 @@ def test_validate_reports_an_invalid_file_in_any_folder(project):
     (project / "data" / "nifty50" / "companies" / "bad.yaml").write_text("ticker: BAD\n")
     with pytest.raises(loader.ValidationError, match="BAD: missing required field"):
         cli.main(["validate"])
+
+
+@pytest.mark.parametrize("flag, shares_fetched", [("--live", True), ("--live-metals", False)])
+def test_live_metals_fetches_metal_prices_but_not_share_prices(project, monkeypatch, flag, shares_fetched):
+    from valuescreen import prices
+    called = []
+    monkeypatch.setattr(prices, "refresh_spot", lambda cfg: called.append("metals") or [])
+    monkeypatch.setattr(prices, "refresh_prices", lambda companies, tickers: called.append("shares") or [])
+    assert cli.main(["run", "--list", "plain", flag]) == 0
+    assert called == (["metals", "shares"] if shares_fetched else ["metals"])

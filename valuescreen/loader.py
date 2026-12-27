@@ -65,10 +65,54 @@ def validate_company(c: dict, src: str = "") -> dict:
         for f in ("metal", "units", "realised"):
             if f not in x:
                 raise ValidationError(f"{t}: each metal needs '{f}'")
+    if c.get("reserves"):
+        check_reserves(c)
     c.setdefault("assumptions", [])
     c.setdefault("notes", [])
     c.setdefault("yahoo", c["ticker"])
     return c
+
+
+def check_reserves(c: dict) -> None:
+    """`reserves:` – a producer's proven + probable reserves, attributable to it, from its own reserve statement:
+
+        reserves:
+          as_of: '2025-12-31'        # the statement's date
+          metal: gold                # the metal the life is counted in (default: the first in metals:)
+          units: 54.3                # P&P reserves in the unit of metals[].units (Moz, Mlb)
+                                     # or one per metal, {gold: 7.4, silver: 282}: the life is then weighted by
+                                     # value; a metal in metals: left out counts as no reserves
+          yearly_production: 3.4     # optional: when metals: does not give it (no metals block, or another basis)
+          life_years: 9.0            # optional: the company's own reserve life, used instead of the two above
+          source: AEM 2025 mineral reserves, 12 Feb 2026
+
+    models.reserve_life turns it into the years left today."""
+    t, rv = c["ticker"], c["reserves"]
+    if c["model"] != "producer":
+        raise ValidationError(f"{t}: reserves: is for producers (model producer), not {c['model']}")
+    for f in ("as_of", "source"):
+        if not rv.get(f):
+            raise ValidationError(f"{t}: reserves.{f} is required")
+    rv["as_of"] = _date(rv["as_of"], "reserves.as_of", t)
+    if rv.get("life_years") is not None:
+        if rv["life_years"] < 0:
+            raise ValidationError(f"{t}: reserves.life_years cannot be negative")
+        return
+    if isinstance(rv.get("units"), dict):
+        sold = {m["metal"] for m in c.get("metals", [])}
+        for metal, units in rv["units"].items():
+            if metal not in sold:
+                raise ValidationError(f"{t}: reserves.units has {metal}, which metals: does not list")
+            if not isinstance(units, (int, float)) or units < 0:
+                raise ValidationError(f"{t}: reserves.units.{metal} must be a number, 0 or more")
+        if not any(rv["units"].values()) or rv.get("yearly_production") or rv.get("metal"):
+            raise ValidationError(f"{t}: reserves.units per metal needs one above 0, and no metal or yearly_production")
+        return
+    if not isinstance(rv.get("units"), (int, float)) or rv["units"] <= 0:
+        raise ValidationError(f"{t}: reserves needs units (P&P reserves, > 0) or life_years")
+    metal = rv.get("metal") or next((m["metal"] for m in c.get("metals", [])), None)
+    if not rv.get("yearly_production") and not any(m["metal"] == metal for m in c.get("metals", [])):
+        raise ValidationError(f"{t}: reserves needs yearly_production – metals: has no {metal or 'metal'} to count it from")
 
 
 def apply_ltm(c: dict) -> dict:

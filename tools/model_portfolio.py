@@ -4,7 +4,7 @@
     python tools/model_portfolio.py --profile resources  # just one (balanced | resources)
 
 Run the screens first so their figures are current (each caches its own day):
-    python -m valuescreen run --list core --live      # and oil, tech – full company files
+    python -m valuescreen run --list core --live-metals   # and oil, tech – full company files
     python tools/screen_us.py                         # S&P 500 / Nasdaq-100, fills the price database
     python tools/screen_miners.py                     # miners from the ETF holdings
 

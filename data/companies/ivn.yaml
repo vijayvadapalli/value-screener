@@ -12,6 +12,10 @@ period:
 earnings:
   adj_net_income: 50.641
 shares_m: 1430
+reserves:
+  as_of: '2025-12-31'
+  life_years: 25
+  source: 'Kamoa-Kakula technical report, 31 Mar 2026: probable reserves 13.1 Mt copper, life of mine about 25 years'
 price:
   value: 6.1
   currency: CAD

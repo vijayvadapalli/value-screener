@@ -26,6 +26,13 @@ metals:
   units: 60.126
   realised: 6.91
 tax_rate: 0.33
+reserves:
+  as_of: '2025-12-31'
+  units:
+    gold: 118.2
+    silver: 442.0
+    copper: 27558.0
+  source: 'Newmont 2025 reserves, attributable P&P: 118.2 Moz gold, 442 Moz silver, 12.5 Mt copper (31 Dec 2025), 19 Feb 2026'
 price:
   value: 108.69
   currency: USD

@@ -158,6 +158,11 @@ forward:
     currency: CAD
     source: Yahoo Finance, CCO.TO earnings estimate
     date: '2026-11-17'
+reserves:
+  as_of: '2025-12-31'
+  units: 433.0
+  yearly_production: 21.0
+  source: Cameco reserves at 31 Dec 2025 (433 Mlb U3O8, Cameco's share); yearly output = 2025 share of production 21.0 Mlb
 price:
   value: 67.65
   currency: USD

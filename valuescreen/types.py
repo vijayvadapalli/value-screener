@@ -73,9 +73,12 @@ class Zone(TypedDict, total=False):
 
 class ProducerFields(TypedDict, total=False):
     oe_rep: float                  # owner earnings as reported, before re-pricing to spot
-    mult_lo: int
-    mult_hi: int
-    sell_multiple: int
+    mult_lo: float                 # 12 – less when a short reserve life cuts it
+    mult_hi: float                 # 15
+    sell_multiple: float           # 25
+    reserve_life: Optional[float]  # years of P&P reserves left (None: no reserves: block)
+    full_multiples: Optional[tuple]  # the multiples before the reserve-life cut; None when there was no cut
+    reserves_as_of: Optional[dt.date]  # the reserve statement's date
     v_sell: float
     pe: Optional[float]
     basis: str                     # which earnings block of the file was used

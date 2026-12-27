@@ -45,7 +45,7 @@ flowchart LR
   end
 
   subgraph ENG["Engine (pure Python)"]
-    MOD["Valuation models<br/>producer · cash-flow · developer NAV · physical NAV<br/>growth reverse DCF · leases · liquid"]:::done
+    MOD["Valuation models<br/>producer (reserve-life cut) · cash-flow · developer NAV · physical NAV<br/>growth reverse DCF · leases · liquid"]:::done
     RUL["Rules<br/>zones · signals · tiers · caps · flags · Nifty v2 · bad loans"]:::done
     PVP["Profit vs price<br/>grades A–D"]:::done
     QS["Quick screens<br/>miners (~270) · S&P 500 + Nasdaq-100 · NSE<br/>Midcap 150 growth screen"]:::done
@@ -112,7 +112,7 @@ flowchart LR
 |---|---|
 | `loader.py`, `settings.py` | read and validate company files, lists, config (each model checks its own fields); last-12-month earnings. `settings.py`: FX and tiers – the lookups the models need, kept apart from file reading |
 | `types.py` | the shape of a valuation result as typed dicts – for editors and type checkers; a test fails if the engine produces an undeclared key |
-| `models.py`, `leases.py` | the valuation models (producer / streamer / royalty, oil cash-flow, developer NAV, physical NAV, growth reverse DCF at 10% US / 12% India, contracted leases, liquid assets) |
+| `models.py`, `leases.py` | the valuation models (producer / streamer / royalty, with the reserve-life cut, oil cash-flow, developer NAV, physical NAV, growth reverse DCF at 10% US / 12% India, contracted leases, liquid assets) |
 | `rules.py`, `v2.py` | zones (a band plus details; the text is written from them), signals (green / blue / red), buy and add levels, flags, stale-data check; Nifty v2 earnings data |
 | `growth_screen.py` | the growth screen – Dr. Amit Gupta's filter and rules – one set of rules (`judge`) with an adapter per market: India (Midcap 150, Nifty 50 – P/E ≤ 15, EPS growth ≥ 20% over 5 and 3 years, 5-year return ≥ 12%, promoter flags) and the US (a little more liberal – P/E ≤ 18, growth ≥ 15%, return ≥ 10%, insiders shown); shortlist and near misses at the top of the report. `apply_filters` adds the settings panel's default switches (`growth_screen.default_filters`: promoter rule, no government-owned, the list only, no cyclicals) so the page, its answer and the backtest read as the panel does at its defaults. `quality_figures` / `quality_guards`: the quality check (ROE and debt to equity from `v2.balance_annual`, financials apart) – off by default, on for the Nifty 50 via its `screen_rules` |
 | `buy_zone.py` | core's buy-zone and review lists: valuation green, price ≤ 5% above the nearest support (auto or watched), 14-day RSI < 30 – all three = buy zone, two = review – from the chart data; the private decision log (`data/private/decisions/<list>.yaml`, public entries only on the report) |
@@ -145,7 +145,7 @@ flowchart LR
 ### Commands (`tools/` and `python -m valuescreen`)
 | Command | Does |
 |---|---|
-| `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live` | full valuations → the list's page data in `web/data/lists/` |
+| `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live-metals` | full valuations → the list's page data in `web/data/lists/`; `--live-metals` fetches today's metal prices (share prices from the price database), `--live` share prices too |
 | `update_prices.py` | the latest close of every company into `output/prices.sqlite` (table `latest`); runs use it over the file's price, so company files change only with new results |
 | `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
@@ -249,9 +249,10 @@ flowchart TD
 | Daily prices out of the company files: closes in `output/prices.sqlite`, so a company file changes only with new results | built |
 | One run at a time: the daily and weekly jobs share a lock (`tools/one_at_a_time.sh`), so a late wake runs them one after the other | built |
 | **Stage 5** – private pages in the app: the research report (each week's capture) and the decision logs, as a local-only build from `web/data-private/` (`private_site.sh`); the last Python HTML (`page.py`, `assets/`, `vendor/`) deleted, so Python writes only data. The portfolio pages are portfolio-manager's own app | built |
+| Reserve life for producers: `reserves:` in the company file (core producers and royalties that publish one), multiples cut below 10 years (`models.reserve_life`, `cut_multiples`); the daily and weekly jobs fetch only metal prices live (`--live-metals`), share prices come from the stored closes | built |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco first; more producers next, then decide) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
-| To do – gaps against paid services: mine life, fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
+| To do – gaps against paid services: fully diluted shares, cash runway, sensitivity, alerts, insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
 | Later – Markets page (ratios such as SILJ/GDXJ, URNM/GLD, gold/silver; weekly and YTD change), "after a sell-off" forward returns, signal scorecard, thesis tracker, price history for Nifty 50 and the S&P 500 | ideas |
 
 ## 8. Principles
@@ -324,7 +325,7 @@ first.
 ### Build
 | Gap | Who has it | Here today | What to build |
 |---|---|---|---|
-| **Mine life and reserves** | Capital IQ, Mining Intelligence | None – owner earnings × a fixed multiple | `mine_life` (and reserves) in producer files; cap the multiple when the life is short |
+| **Mine life and reserves** – built Dec 2026 | Capital IQ, Mining Intelligence | `reserves:` in producer files; multiples cut below 10 years. Not yet: Franco-Nevada, Royal Gold, Metalla (no P&P life published) and the miners folder | Reserves for the rest when they publish one |
 | **Fully diluted shares** | Capital IQ, company filings | Basic shares only | Warrants and options in company files; value per fully diluted share for juniors |
 | **Cash runway** | Specialist mining data | Partly (`liquid` model) | Cash ÷ quarterly burn for explorers and developers, with a flag under ~4 quarters |
 | **Metal-price sensitivity** | Broker models | `--spot` overrides, one run at a time | Value at −20% / spot / +20% metal prices in each miner's section |

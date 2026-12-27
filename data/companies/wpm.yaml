@@ -22,6 +22,10 @@ metals:
   units: 7.0
   realised: 62.13
 tax_rate: 0.1588
+reserves:
+  as_of: '2025-12-31'
+  life_years: 23
+  source: 'Wheaton Precious Metals: P&P reserve mine life 23 years (reserves at 31 Dec 2025), June 2026 presentation'
 price:
   value: 136.91
   currency: USD

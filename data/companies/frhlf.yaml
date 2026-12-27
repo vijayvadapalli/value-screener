@@ -15,6 +15,11 @@ earnings:
 shares_m: 166
 balance:
   net_cash: -251
+reserves:
+  as_of: '2025-12-31'
+  units: 63.0
+  yearly_production: 5.947
+  source: Freehold Royalties P+P reserves 63 MMboe at 31 Dec 2025; yearly output = 2025 production 16,294 boe/d
 price:
   value: 11.88
   currency: USD

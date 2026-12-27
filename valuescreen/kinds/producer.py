@@ -70,8 +70,24 @@ class ProducerKind(Kind):
             rule = "<b>Rule (tier A)</b>: start a position at or below the 15x value, add at or below 12x; AISC ≤ 60% of spot."
         else:
             rule = "<b>Rule</b>: BUY needs a 20% margin of safety at 12x and AISC ≤ 60% of spot. 25x and above is the sell zone."
-        return [first, second, f"<b>Value</b> = owner earnings × {r['mult_lo']} (cautious) and × {r['mult_hi']} (fair), "
-                               "plus net cash per share.", rule]
+        steps = [first, second, f"<b>Value</b> = owner earnings × {r['mult_lo']} (cautious) and × {r['mult_hi']} (fair), "
+                                "plus net cash per share."]
+        life = self.reserve_life_step(r)
+        return steps + ([life] if life else []) + [rule]
+
+    @staticmethod
+    def reserve_life_step(r) -> str | None:
+        """The reserve-life check in words: long enough for the full multiples, or the cut it made."""
+        life = r.get("reserve_life")
+        if life is None:
+            return None
+        if not r.get("full_multiples"):
+            return (f"<b>Reserve life</b>: proven + probable reserves last about {life:.0f} years at today's output – "
+                    "long enough for the full multiples (10 years or more).")
+        before = " / ".join(f"{m:g}x" for m in r["full_multiples"])
+        after = " / ".join(f"{m:g}x" for m in (r["mult_lo"], r["mult_hi"], r["sell_multiple"]))
+        return (f"<b>Short reserve life</b>: proven + probable reserves last about {life:.1f} years at today's output, "
+                f"under 10, so each multiple is cut to what that many years of earnings are worth: {before} → <b>{after}</b>.")
 
     def example(self, r, c):
         if not has_earnings(r):
@@ -113,6 +129,13 @@ class ProducerKind(Kind):
             rows.append((f"{r['primary_metal'].title()} price the share price assumes ({r['mult_hi']}x / {r['mult_lo']}x)",
                          f"{r['implied_metal_hi']:,.0f} / {r['implied_metal_lo']:,.0f}", False))
         rows.append(("AISC ÷ spot", "–" if r.get("cost_ratio") is None else f"{r['cost_ratio']*100:.0f}%", False))
+        if r.get("reserve_life") is not None:
+            rows.append((f"Reserve life – P&P reserves ÷ yearly output (reserves at {r['reserves_as_of']:%d %b %Y})",
+                         f"{r['reserve_life']:.1f} years", bool(r.get("full_multiples"))))
+            if r.get("full_multiples"):
+                rows.append(("Multiples after the reserve-life cut",
+                             f"{r['mult_lo']:g}x / {r['mult_hi']:g}x / {r['sell_multiple']:g}x (from "
+                             + " / ".join(f"{m:g}x" for m in r["full_multiples"]) + ")", True))
         rows += [(f"Stress: {r['mult_lo']}x value at gold ${g:,.0f}", money(v, ccy), False) for g, v, _ in r.get("stress", [])]
         if r.get("fcf_ps") is not None:
             rows.append(("Free cash flow / share after all capex (yield)",

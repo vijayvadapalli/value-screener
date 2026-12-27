@@ -75,6 +75,7 @@ screen table, each backtest date, the companies list) carries a **Show / Hide** 
 | **Owner earnings** | Profit plus depreciation, minus the spending needed just to keep the business running: the cash an owner could take out. |
 | **Net cash** | Cash minus debt. Negative means more debt than cash. |
 | **Multiple (12x / 15x / 25x)** | How many years of owner earnings a share is worth: 12x = cautious, 15x = fair, 25x = expensive. |
+| **Reserve life** | A miner's proven + probable reserves ÷ what it produces in a year: how many years its mines can keep earning. Under 10 years the multiples are cut (5 years: 12x → 7.2x). |
 | **Cash conversion** | Cash the business really collected ÷ the profit it reported, over 5 years. Under 70% means the profit is not turning into cash. |
 | **FCF yield** | Free cash flow (cash left after all spending) as a % of the share price. Negative = spending more than it earns. |
 | **NAV** | Net asset value: for a developer, what its mine project is worth; for a physical trust, the metal it holds. |
@@ -150,7 +151,7 @@ python tools/update_prices.py --folder nifty50   # Nifty 50
 python tools/update_history.py                   # daily price history for the charts (first run ~15 s, then ~5 s)
 
 # 2. reports: each list's page data, in web/data/
-python -m valuescreen run --list core --live        # --live also fetches today's gold, silver and copper
+python -m valuescreen run --list core --live-metals # today's gold, silver and copper; share prices from step 1
 python -m valuescreen run --list tech
 python -m valuescreen run --list oil
 python -m valuescreen run --list watchlist
@@ -427,7 +428,7 @@ python tools/screen_miners.py                  # screen them all (~5 minutes the
 python tools/screen_miners.py --promote        # draft company files for the shortlist, in data/miners/companies
 python tools/screen_miners.py --promote BTG,OGC,KGC   # ... or for chosen tickers (existing files are never overwritten)
 python tools/update_results.py --folder miners --tickers BTG,KGC --force --dry-run   # fill in the reported quarter
-python -m valuescreen run --list miners --live # full valuations of the companies that have files → /miners
+python -m valuescreen run --list miners --live-metals # full valuations of the companies that have files → /miners
 python tools/model_portfolio.py                # the model portfolios then use the full valuation instead of the quick one
 ```
 
@@ -756,7 +757,7 @@ companies use their Toronto listing, so price and results are both in C$. Files 
 | What | How often | Command |
 |---|---|---|
 | Share prices | before each scan | `python tools/update_prices.py` (add `--dry-run` to preview) |
-| Metal prices | before each scan | gold, silver, copper: add `--live` to a run. Uranium, zinc, lead: edit `spot` in `config.yaml` |
+| Metal prices | before each scan | gold, silver, copper: add `--live-metals` (or `--live`) to a run. Uranium, zinc, lead: edit `spot` in `config.yaml` |
 | Company results | when a company reports | `python tools/update_results.py --all --check`, then see below |
 | Uranium price history | weekly (in `/weekly`) | `python -m valuescreen.longterm` (Cameco's month-end spot, for the Markets chart) |
 
@@ -767,7 +768,10 @@ the price on the day the file was last updated, and the fallback when the databa
 company if Yahoo has no price, quotes another currency, gives an older date, or the price moved more than 50% – check
 those by hand. It converts London pence to pounds.
 
-**Metal prices.** `--live` fetches gold, silver and copper for that run only and does not save them. Uranium has no free
+**Metal prices.** `--live-metals` fetches gold, silver and copper for that run only and does not save them; the share
+prices are the closes `tools/update_prices.py` stored, so its checks hold (the daily and weekly jobs run this way).
+`--live` fetches the share prices again as well, at that moment – for a run between closes, as portfolio-manager's
+hourly pages do – without update_prices' checks, and does not store them either. Uranium has no free
 feed: look up the U3O8 spot price weekly and set `spot.uranium` in `config.yaml`. `as_of: today` there dates the report
 and means the stale-data check counts from today.
 
@@ -820,7 +824,7 @@ to `config.yaml` if it is not there.
 
 ## Judgement calls (all in config.yaml)
 
-Spot prices, FX, multiples (12x / 15x cautious and fair, 25x sell), zone thresholds (20% margin of safety for BUY,
+Spot prices, FX, multiples (12x / 15x cautious and fair, 25x sell), the reserve life that supports the full multiples (10 years), zone thresholds (20% margin of safety for BUY,
 AISC ≤ 60% of spot, developer BUY ≤ 0.8 × NAV), DCF settings (10%, 12% for INR, 15x exit, 5 years), the
 tiers, market-value shades, the gold stress-test prices, the Nifty v2 industry lists, and how old results (100 days)
 and prices (7 days) can be before they are flagged. A STALE company never shows as BUY. Results only count as stale
@@ -831,7 +835,7 @@ not yet reported, or a half-yearly / annual reporter) the file stays current for
 
 | `model:` | For | Value |
 |---|---|---|
-| `producer` | miners, royalty and streaming companies | owner earnings (adj. net income + D&A − sustaining capex; royalties: adj. net income) re-priced to today's metals, × 12 / 15 / 25 + net cash. A company without `metals` (Cameco) keeps its own realised prices. Optional `ltm:` (four quarters) values the last 12 months instead of the latest quarter × 4; optional `cfo` and `capex_total` add free cash flow after all capex. |
+| `producer` | miners, royalty and streaming companies | owner earnings (adj. net income + D&A − sustaining capex; royalties: adj. net income) re-priced to today's metals, × 12 / 15 / 25 + net cash. A company without `metals` (Cameco) keeps its own realised prices. Optional `ltm:` (four quarters) values the last 12 months instead of the latest quarter × 4; optional `cfo` and `capex_total` add free cash flow after all capex. Optional `reserves:` (the company's own proven + probable reserves, attributable; see `loader.check_reserves`) gives the reserve life; under 10 years each multiple is cut to what that many years of earnings are worth against 10, at the multiple's own rate (8 years: 12x → 10.3x, 5 years: 7.2x, 3 years: 4.7x). Reserves can be one figure, one per metal (the life is then weighted by value at spot), or the company's own `life_years`. |
 | `cashflow` | oil & gas | the same at 10x / 13x |
 | `developer` | ABRA, NXE | study NPV at today's metal price × ownership + cash − debt, per share |
 | `physical` | Yellow Cake, Sprott | holdings × spot + other net assets |

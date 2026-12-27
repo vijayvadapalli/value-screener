@@ -23,6 +23,12 @@ metals:
   units: 0.231022
   realised: 62.7
 tax_rate: 0.468
+reserves:
+  as_of: '2025-12-31'
+  units: 2.961
+  yearly_production: 0.293
+  source: 'Fortuna P&P 2.96 Moz gold-equivalent: Lindero and Caylloma at 31 Dec 2025, Séguéla at 31 Mar 2026; yearly output = 2026 guidance midpoint
+    293 koz GEO'
 price:
   value: 8.31
   currency: USD
