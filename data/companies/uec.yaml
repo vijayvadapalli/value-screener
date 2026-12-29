@@ -5,17 +5,19 @@ sector: uranium
 model: liquid
 currency: USD
 period:
-  label: FY2026 (Jul)
-  end: '2026-07-31'
-  per_year: 1
-  reported: '2026-09-29'
-  next_report: 2026-12-10
-shares_m: 515.3
+  label: Q1 FY2027 (Oct)
+  end: '2026-10-31'
+  per_year: 4
+  reported: '2026-12-10'
+  next_report: 2027-03-11
+shares_m: 495.65
 liquid_assets:
-- label: Cash (31 Jul 2026)
-  amount: 495
-- label: Equity securities (implied)
-  amount: 149
+- label: Cash (31 Oct 2026)
+  amount: 434.67
+- label: Equity securities at fair value (31 Oct 2026)
+  amount: 36.81
+- label: Uranium Royalty Corp stake, 28,967,375 shares at US$2.50 (28 Dec 2026)
+  amount: 72.4
 holdings:
   metal: uranium
   units: 1.256
@@ -27,12 +29,13 @@ price:
   source: yfinance UEC
 comment: Speculative – most of the price pays for projects.
 sources:
-- UEC fiscal 2026 results, 29 Sep 2026 (YCharts)
+- UEC 10-Q for the quarter to 31 Oct 2026, filed 10 Dec 2026 (SEC 0001437749-26-039279)
 - Price – Weiss Ratings (12 Oct 2026)
 - Value vs Price report (core list), 11 Nov 2026
 assumptions:
 - Not valued – almost no earnings (FY2026 revenue $37m) and no single feasibility study covers its many US and Canadian projects
-- No debt. Uranium in process (359k lb) not counted
-- Shares derived from the market value, not reported
-- Equity securities ≈ $149m are implied from the balance sheet (derived), not a reported line
-- Next report estimated from last year's Q1 release (10 Dec 2025)
+- No debt (none on the balance sheet). Uranium in process not counted
+- Shares 495.65m outstanding on 8 Dec 2026 (10-Q cover)
+- Uranium Royalty Corp stake (7.6%, equity-accounted at US$93.9m book) taken at market value
+- 1,256,000 lb of physical uranium held at 31 Oct 2026; 1.1m lb of it sold forward to two US utilities at spot prices, delivered 2027–2033
+- 'Next report (Q2, 31 Jan 2027) estimated: early-to-mid March 2027'

@@ -5,24 +5,26 @@ sector: uranium
 model: physical
 currency: USD
 period:
-  label: NAV-Oct-2026
-  end: '2026-10-27'
+  label: NAV-Nov-2026
+  end: '2026-11-24'
   per_year: 4
-  reported: '2026-10-27'
+  reported: '2026-12-02'
 holdings:
   metal: uranium
   units: 24.37
-other_net_assets: 41.7
+other_net_assets: 41.8
 nav_ref:
-  value: 6.65
-  spot: 89.85
+  value: 6.77
+  spot: 89.9
 price:
   value: 5.325
   currency: GBP
   date: '2026-12-24'
   source: yfinance YCA.L
 sources:
-- Yellow Cake NAV update, 27 Oct 2026 (£6.65/share at $89.85/lb)
+- 'Yellow Cake interim report, 2 Dec 2026: NAV estimate £6.77 a share (US$2,233.2m) at 24 Nov 2026 – 24.37m lb at US$89.90/lb plus US$41.8m cash
+  and other net current assets at 30 Sep (as reported in news coverage)'
 - Value vs Price – main report (Q3 results), 4 Nov 2026
 assumptions:
-- NAV scaled from the company's published £6.65 at $89.85/lb; GBP/USD held at 26 Oct
+- NAV scaled from the company's published £6.77 at $89.90/lb (24 Nov 2026); GBP/USD held at that date
+- The committed purchase of 1,160,766 lb from Kazatomprom at US$86.15/lb is not in the holdings until delivered
