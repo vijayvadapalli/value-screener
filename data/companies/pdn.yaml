@@ -19,6 +19,14 @@ balance:
   amount: -28
 - label: 400k lb product loan at $92
   amount: -36.8
+reserves:
+  as_of: '2026-06-30'
+  metal: uranium
+  units: 146.5
+  yearly_production: 4.01
+  source: 'Paladin ore reserves at 30 Jun 2026, 2026 annual report (tables 5 and 6): Langer Heinrich 70.4 Mlb U3O8 at 100%, 52.8 Mlb at Paladin''s
+    75%; PLS 93.7 Mlb, 100% owned. Yearly production 4.01 Mlb = FY27 guidance midpoint 5.35 Mlb × 75% (derived). PLS is not yet built, so the
+    life overstates Langer Heinrich''s own (52.8 ÷ 4.01 = 13 years). https://www.paladinenergy.com/wp-content/uploads/2026/08/61340285.pdf'
 price:
   value: 7.25
   currency: AUD

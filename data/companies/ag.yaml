@@ -24,6 +24,13 @@ metals:
   units: 0.031934
   realised: 4195
 tax_rate: 0.4654
+reserves:
+  as_of: '2025-12-31'
+  units:
+    silver: 101.07
+    gold: 0.61
+  source: 'First Majestic mineral reserves at 31 Dec 2025, 31 Mar 2026: P&P 101.07 Moz silver and 0.61 Moz gold (184.8 Moz silver-equivalent),
+    Los Gatos at First Majestic''s 70%. Los Gatos''s lead, zinc and copper left out, as metals: has none. https://firstmajestic.com/projects/reserves-resources/'
 price:
   value: 11.41
   currency: USD

@@ -342,7 +342,7 @@ first.
 | **Price alerts** – built Dec 2026 | All | A Mac notification from the daily job when a core or watchlist company changes zone (buy start / add, held at blue, sell); `output/alerts.log` | Alerts by email or phone, if wanted |
 | **Insider buying and selling** | GuruFocus, Seeking Alpha, OpenInsider | None | US Form 4 filings through `sec.py`; Canada (SEDI) later |
 | **Portfolio tracking** | Stock Rover, Morningstar, Sharesight | Share quantity only | Cost basis, profit and loss, dividends received, against a benchmark (private) |
-| **Peer comparison for miners** – step 1 built Dec 2026 | Capital IQ, broker research | `peers.py`: a table per group on core, watchlist and miners – EV per ounce of output and reserves, price ÷ value or NAV, margin over AISC, shaded against the group median | Reserves for the producers without them (HL, AG, KAP, PDN, the miners folder) and the royalties' attributable reserves |
+| **Peer comparison for miners** – step 1 built Dec 2026 | Capital IQ, broker research | `peers.py`: a table per group on core, watchlist and miners – EV per ounce of output and reserves, price ÷ value or NAV, margin over AISC, shaded against the group median | Reserves for the miners folder (Zijin, Kinross, B2Gold, Ero, OceanaGold, Peñoles, Chifeng) and the royalties' attributable reserves; HL, AG, KAP and PDN added Dec 2026 |
 | Jurisdiction risk | Fraser Institute survey, specialist data | Manual flags | A jurisdiction field that feeds the tier |
 | Debt maturities | Capital IQ, Koyfin | Net debt only | Maturity schedule for indebted producers |
 | Historical valuation range | GuruFocus, Koyfin | None | Each company's own 10-year P/E or EV/EBITDA band (needs long history) |

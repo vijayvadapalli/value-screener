@@ -22,6 +22,12 @@ metals:
   pass_through: 0.67
   royalty: 0.09
 tax_rate: 0.2
+reserves:
+  as_of: '2025-12-31'
+  metal: uranium
+  units: 735.5
+  source: 'Kazatomprom ore reserves at 31 Dec 2025 (SRK Mineral Resource and Ore Reserve Statements, 17 Jan 2026), in the 2025 integrated annual
+    report: 282.9 thousand tU attributable (531.0 thousand tU at 100%). × 2.59978 lb U3O8 per kgU = 735.5 Mlb. https://www.kazatomprom.kz/storage/6c/kap_ir_2025_encjwwsl.pdf'
 price:
   value: 56.0
   currency: USD

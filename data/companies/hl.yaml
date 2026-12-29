@@ -28,6 +28,13 @@ metals:
   units: 0.012706
   realised: 4279
 tax_rate: 0.213046
+reserves:
+  as_of: '2025-12-31'
+  units:
+    silver: 231.093
+    gold: 0.858
+  source: 'Hecla mineral reserves at 31 Dec 2025, 13 Feb 2026: P&P 231.1 Moz silver and 0.86 Moz gold at Greens Creek, Lucky Friday and Keno Hill
+    (100% owned). Casa Berardi''s 1.16 Moz gold left out – sold to Orezone on 25 Mar 2026. https://www.hecla.com/wp-content/uploads/Reserves-and-Resources-Table.pdf'
 price:
   value: 11.69
   currency: USD
