@@ -13,6 +13,7 @@
 	import GrowthTable from '#lib/components/list/GrowthTable.svelte';
 	import MarketsSection from '#lib/components/list/MarketsSection.svelte';
 	import ResourceScreenSection from '#lib/components/list/ResourceScreenSection.svelte';
+	import PeersSection from '#lib/components/list/PeersSection.svelte';
 	import ScenarioGrids from '#lib/components/list/ScenarioGrids.svelte';
 	import SummaryTable from '#lib/components/list/SummaryTable.svelte';
 	import BacktestSection from '#lib/components/screen/BacktestSection.svelte';
@@ -51,6 +52,7 @@
 		[
 			['buyzone', 'Buy zone', !!page.buy_zone],
 			['screen', 'Screen', !!(page.screen || page.resource_screen)],
+			['peers', 'Peers', !!page.peers],
 			['backtest', 'Backtest', !!page.backtest],
 			['markets', 'Markets', page.markets.length > 0],
 			['heatmaps', 'Heatmaps', page.scenario_grids.length > 0]
@@ -122,6 +124,7 @@
 	{#if page.buy_zone}<BuyZoneSection zone={page.buy_zone} list={page.list} />{/if}
 	{#if screen}<GrowthScreenSection {screen} />{/if}
 	{#if page.resource_screen}<ResourceScreenSection screen={page.resource_screen} list={page.list} />{/if}
+	{#if page.peers}<PeersSection peers={page.peers} list={page.list} />{/if}
 
 	{#if sections.length}
 		<nav class="toc">{#each sections as [id, label], i (id)}{i ? ' · ' : ''}<a href="#{id}">{label}</a>{/each}</nav>

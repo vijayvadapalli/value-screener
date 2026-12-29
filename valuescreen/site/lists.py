@@ -320,6 +320,7 @@ def list_page(list_name: str, results: dict, cfg: dict, profit_rows: list[dict],
         "companies": [summary_row(r, profit.get(r["ticker"]), x.previous or {}, cfg) for r in ordered],
         "screen": screen,
         "resource_screen": resource_screen(x.resource_rows, cfg) if x.resource_rows else None,
+        "peers": x.peers,
         "backtest": backtest(x.backtest, cfg, x.index_name, link, panel=bool(x.screen_style.get("panel")),
                              promoter_note=key == "growth_screen" and bool(x.screen_rows)
                              and G.promoter_rule(cfg[key], x.screen_rows)),

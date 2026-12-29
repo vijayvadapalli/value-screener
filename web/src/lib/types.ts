@@ -196,6 +196,55 @@ export interface ResourceScreen {
   rows: ResourceRow[];
 }
 
+/** One miner against its peers (peers.py). Money in US$ millions; production and reserves in the group's main metal (Moz, Mlb) at today's spot. */
+export interface PeerRow {
+  ticker: string;
+  name: string;
+  model: string;
+  price: number;
+  price_ccy: string;
+  market_cap_usd_m: number | null;
+  ev_usd_m: number | null;  // market value less net cash
+  production: number | null;  // a year's output, metal-equivalent
+  reserves: number | null;  // proven + probable, metal-equivalent
+  reserves_note: string;  // "" | how it was derived | "not on file"
+  ev_per_production: number | null;  // US$ per oz / lb of a year's output
+  ev_per_reserve: number | null;  // US$ per oz / lb of reserves
+  price_to_value: number | null;  // producers: price ÷ the 12x value; developers, physical: price ÷ NAV
+  aisc_margin: number | null;  // 1 − AISC ÷ spot
+  net_debt_years: number | null;  // net debt ÷ a year's owner earnings; below 0 = net cash
+  reserve_life: number | null;  // years
+  implied_metal: number | null;  // physical holders: the metal price today's share price implies
+  runway_quarters: number | null;  // developers: quarters of spending the cash covers
+  signal: Signal;
+  action: string;
+}
+
+/** Each measure's median in the group – null with fewer than three figures. */
+export interface PeerMedians {
+  ev_per_production: number | null;
+  ev_per_reserve: number | null;
+  price_to_value: number | null;
+  aisc_margin: number | null;
+  net_debt_years: number | null;
+  reserve_life: number | null;
+}
+
+export interface PeerGroup {
+  key: string;  // gold, silver, copper, uranium, royalty, developer, physical
+  title: string;
+  kind: "producer" | "nav";  // nav: developers and physical holders, compared on price ÷ NAV
+  unit: string;  // oz | lb | "" – what one unit of production and reserves is
+  equivalent: string;  // "gold-equivalent ounces", ...
+  rows: PeerRow[];
+  medians: PeerMedians;
+}
+
+export interface Peers {
+  groups: PeerGroup[];
+  spot: Record<string, number>;  // the metal prices the equivalents and EVs were worked out at
+}
+
 export interface BacktestPick {
   ticker: string;
   name: string;
@@ -399,6 +448,7 @@ export interface ListPage {
   companies: SummaryRow[];
   screen: GrowthScreen | null;
   resource_screen: ResourceScreen | null;
+  peers: Peers | null;  // miners against their peers (list setting `peers: true`)
   backtest: Backtest | null;
   buy_zone: BuyZone | null;
   markets: MarketRow[];

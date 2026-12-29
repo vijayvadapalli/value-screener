@@ -230,6 +230,7 @@ class ReportExtras:
     screen_rows: list = field(default_factory=list)   # the growth screen (lists with `screen: growth` or `us-growth`)
     screen_style: dict = field(default_factory=dict)  # the screen's options: key, owners, tail (the US variant), panel
     resource_rows: list = field(default_factory=list)  # the resource screen (lists with `screen: resource`)
+    peers: dict | None = None                         # peers.table (list setting `peers: true`); None = no section
     hide_spot: bool = False                           # leave the metal spot prices out of the header (list setting)
     backtest: list = field(default_factory=list)      # backtest.run results (list setting `backtest:`), shown after the screen
     index_name: str = ""

@@ -30,6 +30,8 @@ export default defineConfig({
 			}
 		})
 	],
+	// the README and ARCHITECTURE.md pages show images from the repo's docs/ (lib/server/docs.ts)
+	server: { fs: { allow: ['../docs'] } },
 	test: {
 		expect: { requireAssertions: true },
 		include: ['src/**/*.test.ts']

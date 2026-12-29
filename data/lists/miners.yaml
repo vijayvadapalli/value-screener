@@ -3,6 +3,7 @@ name: miners (GDX, GDXJ, SIL, SILJ, COPX, URNM, URNJ)
 screen: resource        # resource_screen.py: value, metal −20%, volume growth, 5-year return
 history_years: 20   # price history for the charts (tools/update_history.py loads it once; Max button on the charts)
 price_cases: true   # company pages show the value at fixed metal prices and at spot −20% / +20%
+peers: true         # miners against their peers: EV per ounce, price ÷ value, margin, debt (peers.py)
 folder: miners
 tickers:
 - ticker: WPM

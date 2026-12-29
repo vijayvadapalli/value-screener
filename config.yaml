@@ -5,15 +5,15 @@ as_of: today                 # date for stale checks and the report name: "today
 spot:                        # USD per oz (gold, silver) or per lb (uranium U3O8, copper, zinc, lead)
   gold: 4131                 # gold, silver, copper: live from Yahoo futures in the scheduled runs (--live-metals)
   silver: 52.86
-  uranium: 89.78
+  uranium: 89.85
   copper: 6.40
   zinc: 1.67
   lead: 0.86
 
 spot_manual:                 # the hand-entered ones (no free daily feed): when and from where. A run flags one older than
   uranium:                   # manual_spot_max_days. Uranium follows Cameco's month-end spot (data/longterm, refreshed
-    as_of: 2026-11-30        # by the weekly job) whenever that is newer than the date here
-    source: Cameco month-end spot (UxC / TradeTech average)
+    as_of: 2026-12-29        # by the weekly job) whenever that is newer than the date here
+    source: spot range US$89.57–90.13/lb, midpoint (entered by hand)
   zinc:
     as_of: 2026-12-24
     source: LME official cash US$3,688/t (Westmetall)

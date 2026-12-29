@@ -8,6 +8,7 @@
 name: Core
 screen: resource        # resource_screen.py: value, metal −20%, volume growth, 5-year return
 price_cases: true   # company pages show the value at the metal prices in config.yaml `price_cases:`
+peers: true         # miners against their peers: EV per ounce, price ÷ value, margin, debt (peers.py)
 history_years: 20   # price history for the charts (tools/update_history.py loads it once; Max button on the charts)
 buy_zone: true      # buy-zone and review lists with the decision log at the top (buy_zone.py; thresholds in config.yaml)
 tickers:

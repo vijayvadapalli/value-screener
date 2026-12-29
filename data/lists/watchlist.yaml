@@ -2,4 +2,5 @@
 name: Metals watchlist
 history_years: 20   # price history for the charts (tools/update_history.py loads it once; Max button on the charts)
 price_cases: true   # company pages show the value at fixed metal prices and at spot −20% / +20%
+peers: true         # miners against their peers: EV per ounce, price ÷ value, margin, debt (peers.py)
 tickers: [AEM, NEM, AGI, CCJ, IVN, YCA, CDE, FSM, IAG, PAAS, RGLD, WPM, FNV, MTA, ABRA, NXE, HL, AG, DSV, KAP, SPUT, CGN, PDN, DNN, CVX, SLB]

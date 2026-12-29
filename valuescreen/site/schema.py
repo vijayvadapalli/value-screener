@@ -212,6 +212,56 @@ class ResourceScreen(TypedDict):
     rows: List[ResourceRow]
 
 
+class PeerRow(TypedDict):
+    """One miner against its peers (peers.py). Money in US$ millions; production and reserves in the group's main
+    metal (Moz, Mlb) at today's spot."""
+    ticker: str
+    name: str
+    model: str
+    price: float
+    price_ccy: str
+    market_cap_usd_m: Optional[float]
+    ev_usd_m: Optional[float]               # market value less net cash
+    production: Optional[float]             # a year's output, metal-equivalent
+    reserves: Optional[float]               # proven + probable, metal-equivalent
+    reserves_note: str                      # "" | how it was derived | "not on file"
+    ev_per_production: Optional[float]      # US$ per oz / lb of a year's output
+    ev_per_reserve: Optional[float]         # US$ per oz / lb of reserves
+    price_to_value: Optional[float]         # producers: price ÷ the 12x value; developers, physical: price ÷ NAV
+    aisc_margin: Optional[float]            # 1 − AISC ÷ spot
+    net_debt_years: Optional[float]         # net debt ÷ a year's owner earnings; below 0 = net cash
+    reserve_life: Optional[float]           # years
+    implied_metal: Optional[float]          # physical holders: the metal price today's share price implies
+    runway_quarters: Optional[float]        # developers: quarters of spending the cash covers
+    signal: Signal
+    action: str
+
+
+class PeerMedians(TypedDict):
+    """Each measure's median in the group – null with fewer than three figures."""
+    ev_per_production: Optional[float]
+    ev_per_reserve: Optional[float]
+    price_to_value: Optional[float]
+    aisc_margin: Optional[float]
+    net_debt_years: Optional[float]
+    reserve_life: Optional[float]
+
+
+class PeerGroup(TypedDict):
+    key: str                                # gold, silver, copper, uranium, royalty, developer, physical
+    title: str
+    kind: Literal["producer", "nav"]        # nav: developers and physical holders, compared on price ÷ NAV
+    unit: str                               # oz | lb | "" – what one unit of production and reserves is
+    equivalent: str                         # "gold-equivalent ounces", ...
+    rows: List[PeerRow]
+    medians: PeerMedians
+
+
+class Peers(TypedDict):
+    groups: List[PeerGroup]
+    spot: Dict[str, float]                  # the metal prices the equivalents and EVs were worked out at
+
+
 class BacktestPick(TypedDict):
     ticker: str
     name: str
@@ -415,6 +465,7 @@ class ListPage(TypedDict):
     companies: List[SummaryRow]
     screen: Optional[GrowthScreen]
     resource_screen: Optional[ResourceScreen]
+    peers: Optional[Peers]                  # miners against their peers (list setting `peers: true`)
     backtest: Optional[Backtest]
     buy_zone: Optional[BuyZone]
     markets: List[MarketRow]

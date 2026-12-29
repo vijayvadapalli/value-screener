@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 from . import growth_data, growth_screen, history, loader, longterm, markets, price_chart, pricedb, prices, report
-from . import alerts, buy_zone, etf_holdings, price_cases, research, resource_screen, technicals
+from . import alerts, buy_zone, etf_holdings, peers, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
 from .site import lists as site_lists, out as site_out, private as site_private
 from .site.parts import ReportExtras
@@ -398,7 +398,8 @@ def main(argv=None):
                               hide_spot=bool(settings.get("hide_spot")),
                               backtest=_backtest(a.list, companies, cfg, settings, log),
                               index_name={"nifty50": "Nifty 50", "midcap150": "Nifty Midcap 150", "tech": "Nasdaq-100"}.get(a.list or "", "Index"),
-                              buy_zone=bz_rows, decisions=decisions)
+                              buy_zone=bz_rows, decisions=decisions,
+                              peers=peers.table(results, companies, cfg) if settings.get("peers") else None)
         if not a.out and name:   # the app's data (web/data/lists/), from the same figures
             data = site_out.pages(f"list {name}", site_lists.write_list, name, results, companies, cfg, profit_rows, extras, title)
             log.append(f"site data: {len(data)} files in web/data/lists/")

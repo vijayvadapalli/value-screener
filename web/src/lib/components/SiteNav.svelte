@@ -17,6 +17,12 @@
 			{/each}
 		</span>
 	{/each}
+	<span class="group">
+		<span class="group-title">About</span>
+		<a href="/readme#how-to-read-a-report">How to read</a>
+		<a href="/readme" aria-current={here === '/readme' ? 'page' : undefined}>README</a>
+		<a href="/architecture" aria-current={here === '/architecture' ? 'page' : undefined}>Architecture</a>
+	</span>
 </nav>
 
 <style>

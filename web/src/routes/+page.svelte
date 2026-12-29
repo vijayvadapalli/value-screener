@@ -79,6 +79,9 @@
 	<strong>Reading a report:</strong> green means the price is below our buy level, blue is watch / hold, red is expensive
 	or has no valid value. Figures from the previous run are shown in (brackets), and a flag marks any company whose data
 	is out of date. Prices update after each market closes.
+	<a href="/readme#how-to-read-a-report">How to read a report</a> ·
+	<a href="/readme">README</a> ·
+	<a href="/architecture">How it is built</a>
 </p>
 
 <style>

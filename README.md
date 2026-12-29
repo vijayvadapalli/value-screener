@@ -36,6 +36,7 @@ The home page links every report:
 | Model portfolios | `/model/balanced`, `/model/resources` |
 | Nifty 50 | `/nifty50` |
 | Nifty Midcap 150 – growth screen | `/midcap150` |
+| This README, and how it is built (ARCHITECTURE.md) | `/readme`, `/architecture` |
 
 Every company has its own page under its list (`/core/AEM`, `/us-screen/ACN`). Each publish replaces the pages, so
 the addresses never change; the date is on each page. Old `….html` addresses redirect to the new ones.
@@ -56,6 +57,11 @@ ticker for the full working.*
 Every report opens with the answer – who passes the screen, or what is in the buy zone – then the summary table:
 click a column to sort, filter by signal or grade, click a ticker for the company's page. The Nifty 50 and Midcap 150
 pages have three tabs: Dr. Gupta's screen, Value vs price, and Growth priced in.
+
+On core, watchlist and miners, the **Peers** section compares each miner with its group (gold, silver, copper and
+uranium producers, royalties, developers, physical holders): what you pay per ounce of a year's output and of
+reserves, price against our value or NAV, margin over cost and debt. A green cell is more than 10% better than the
+group's median, a red one more than 10% worse. It is for comparison only and changes no signal.
 
 ### Words used in the reports
 
@@ -79,6 +85,8 @@ pages have three tabs: Dr. Gupta's screen, Value vs price, and Growth priced in.
 | **Cash conversion** | Cash the business really collected ÷ the profit it reported, over 5 years. Under 70% means the profit is not turning into cash. |
 | **FCF yield** | Free cash flow (cash left after all spending) as a % of the share price. |
 | **NAV** | Net asset value: for a developer, what its mine project is worth; for a physical trust, the metal it holds. |
+| **EV** (enterprise value) | What buying the whole company costs: market value plus debt, minus cash. |
+| **EV per ounce** | EV ÷ ounces (or pounds) of a year's output or of reserves, in the main metal's equivalent at spot – what you pay for each ounce, so miners of different sizes can be compared. |
 | **AISC** | All-in sustaining cost: what a miner spends to produce one ounce or pound, all costs included. |
 | **Tier A / B / C** | How much the business is trusted (A = best). Tier A gets a looser buy rule. |
 | **Cyclical** | Profits swing with prices (oil, metals, cement, autos), so a cheap-looking year may be a peak. Capped at blue. |
@@ -337,7 +345,7 @@ A first pass from Yahoo's figures: value = net profit × 12 / 15 + net cash, met
 capex – so the full model can differ a lot. Shortlist = cheap producers with positive free cash flow, grade not D.
 The core list is tagged so you can compare. A shortlisted company gets a full company file before any decision.
 
-### Resource screen, price cases and forward estimates (core)
+### Resource screen, peers, price cases and forward estimates (core)
 
 A plain P/E screen on miners mostly measures the metal, so core, oil and miners (`screen: resource`) get it
 translated: price ≤ fair value (15x at spot), still ≤ fair value with the metal 20% lower, volume growth ≥ 5% a year,
@@ -348,6 +356,12 @@ and ≥ 10% a year over a 5-year hold with earnings flat (`valuescreen/resource_
   time. A company without a `metals:` block (PDN, oil) has no link to the metal price and gets none.
   Cameco sells under contracts, so its file carries its own MD&A table of realised price at each spot price
   (`price_sensitivity:`), updated each quarter.
+- **Peers** (`peers: true` in core, watchlist and miners, `valuescreen/peers.py`): a table per group of miners
+  (gold, silver, copper, uranium producers, royalties, developers, physical holders) on the list page. Producers:
+  EV, a year's output and reserves in main-metal equivalent at spot, EV per unit of each, reserve life, price ÷ value
+  at 12x, margin over AISC and net debt ÷ earnings. Developers and physical holders: price ÷ NAV with the implied
+  metal price or cash runway. Each cell is shaded against its group's median (needs three figures). It informs only
+  and changes no signals. Reserves are blank, marked "not on file", where a company file has no `reserves:`.
 - **Forward** (`forward:` in a company file, `valuescreen/forward.py`): owner earnings for coming years from the
   company's own outlook, capital plan and contract table, each line sourced, with consensus as a check only. Shown
   beside the trailing value; the signal stays on reported results. Cameco, Alamos (2026–2028), Agnico Eagle
@@ -541,6 +555,7 @@ valuescreen/screening.py      the rules shared by the full valuation and the scr
 valuescreen/growth_screen.py  the growth screen (Midcap 150, Nifty 50, US);  backtest.py  how its rules did
 valuescreen/resource_screen.py  the resource screen (core, oil, miners)
 valuescreen/price_cases.py, forward.py   value at fixed metal prices; the company's own forward estimates
+valuescreen/peers.py          the peer table for miners (EV per ounce, price ÷ value or NAV, against the group median)
 valuescreen/buy_zone.py       buy-zone and review lists, the decision log
 valuescreen/profit_vs_price.py, growth_data.py   the profit-vs-price grades and their figures
 valuescreen/pricedb.py        prices and daily history (output/prices.sqlite);  chart_levels.py, price_chart.py  the charts' data
