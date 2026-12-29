@@ -128,7 +128,7 @@ flowchart LR
 | `miner_screen.py`, `etf_holdings.py` | miners quick screen from ETF holdings |
 | `us_screen.py`, `us_fundamentals.py`, `us_universe.py`, `sec.py`, `factsdb.py` | S&P 500 / Nasdaq-100 screen from SEC figures, with its database (facts keep their `filed` date for the backtest; every split since listing, loaded once per ticker by `tools/screen_us.py`); the companies that get a page (shortlist, near misses, green signals), their insiders and their 20-year price-chart data with our value lines |
 | `model_portfolio.py` | candidates from every screen, value / quality / momentum scores, sleeves, sizing, risk |
-| `technicals.py`, `prices.py`, `history.py` | 200-day average, RSI, MACD; live prices; previous-run figures |
+| `technicals.py`, `prices.py`, `history.py` | 200-day average, RSI, MACD; live prices, and the hand-entered ones (uranium, zinc, lead: `spot_manual:` date and source; `manual_spot` lists their age, uranium follows Cameco's month-end series when newer); previous-run figures |
 | `pricedb.py` | the price-history database: bars, splits and dividends, weekly / monthly resampling |
 | `chart_levels.py`, `price_chart.py` | SMA 20/50/200, RSI(14), swing highs and lows, support / resistance, automatic trend lines (incl. channel edges and two-touch lines); the price-chart data every page draws |
 | `markets.py`, `longterm.py` | price-only list entries (gold, silver, uranium, WTI, DXY, ETFs): price facts and charts for the Markets section; the long-term monthly series and the Cameco uranium refresh |
@@ -150,6 +150,8 @@ flowchart LR
 | `python -m valuescreen run --list <core/tech/oil/miners/nifty50> --live-metals` | full valuations → the list's page data in `web/data/lists/`; `--live-metals` fetches today's metal prices (share prices from the price database), `--live` share prices too |
 | `update_prices.py` | the latest close of every company into `output/prices.sqlite` (table `latest`) – finished trading days only, so a market still open gives its previous close; runs use it over the file's price, so company files change only with new results |
 | `update_results.py`, `fetch_screener.py`, `add_companies.py` | keep company files current |
+| `draft_results.py` | US companies: drafts the latest quarter filed with the SEC (company facts API: period, net income or diluted EPS, diluted shares, cash, debt) into `output/drafts/`, with what to check – cash and debt counted the way the file's own last quarter was, worked out from the same filings; `--apply TICKER` writes it, refused while something needs a hand. The weekly job runs it |
+| `signal_scorecard.py` | every entry into a buy or sell zone in the signal logs, its return to the latest run against all companies logged in both runs → `output/signal-scorecard.md` and the weekly brief |
 | `screen_miners.py [--promote]`, `screen_us.py`, `screen_universe.py`, `make_etf_list.py`, `make_nse_list.py` | quick screens and their universes |
 | `model_portfolio.py` | the two model portfolios |
 | `update_history.py` | load and update the price history |
@@ -157,8 +159,8 @@ flowchart LR
 | `private_site.sh` | the private pages (research, decision logs) in a local build of the whole site – `output/private/site/`, served on 127.0.0.1:4174; never published |
 | `decide.py` | add an entry to a list's private decision log (`--public` to show it in the report) |
 | `weekly.py` · `/weekly` | the whole routine and the weekly brief; the Claude Code skill adds results updates, the news check and the research capture |
-| `update.sh` · `prune_reports.py` | prices, history and the main reports in one go; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
-| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 09:30 with hourly retry slots to 13:30, weekly (`weekly.py`) Sat 08:00 with slots to Sunday 14:00, each then `prune_reports.py`. A slot runs only if `ready_to_run.sh` agrees: not yet done today / this week (`output/.done-*`), the lid open (a closed lid means seconds-long dark wakes), Yahoo answering. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over. `screen_us.py` run by hand takes the same lock |
+| `update.sh` · `prune_reports.py` | prices, the history of the lists it runs (and the research symbols) and those lists' reports in one go – the other lists' history is the weekly job's; delete the dated HTML copies older runs left in `output/` (newest 15 of each kept) |
+| `scheduled.sh` · `one_at_a_time.sh` | the two launchd jobs: daily (`update.sh core watchlist`, then `publish_site.sh`) Mon–Fri 09:30 with hourly retry slots to 13:30, weekly (`weekly.py`) Sat 08:00 with slots to Sunday 14:00, each then `prune_reports.py`. A slot runs only if `ready_to_run.sh` agrees: not yet done today / this week (`output/.done-*`), the Mac fully awake (`pmset -g systemstate` has graphics: a closed lid or a background dark wake means seconds-long wakes and a crawl), Yahoo answering. They run one at a time under a lock (`output/.run.lock`): a job that finds the other running waits for it (up to 4 hours), and a lock whose process has gone is taken over. `screen_us.py` run by hand takes the same lock. A failed job sends a Mac notification naming its log (`VS_NO_NOTIFY=1` stops it) |
 | `publish_site.sh` | build the app from `web/data/` and upload it to Cloudflare (`wrangler.jsonc`); refuses when a report has no data or the build fails. The daily job runs it after a good run, `weekly.py` as its last step when the tests pass; the token and account ID come from the Keychain |
 | `commit_run.sh` | commit only a run's changed inputs (company files, long-term series, ETF holdings) as its own commit; code left out and listed. Not needed to publish |
 
@@ -253,11 +255,12 @@ flowchart TD
 | **Stage 5** – private pages in the app: the research report (each week's capture) and the decision logs, as a local-only build from `web/data-private/` (`private_site.sh`); the last Python HTML (`page.py`, `assets/`, `vendor/`) deleted, so Python writes only data. The portfolio pages are portfolio-manager's own app | built |
 | Reserve life for producers: `reserves:` in the company file (core producers and royalties that publish one), multiples cut below 10 years (`models.reserve_life`, `cut_multiples`); the daily and weekly jobs fetch only metal prices live (`--live-metals`), share prices come from the stored closes | built |
 | Metal-price sensitivity (price cases at spot ± 20% on core, watchlist and miners) and price alerts (a Mac notification from the daily job when a company changes zone) | built |
+| `metals:` blocks for Ivanhoe (copper, zinc), Kazatomprom (uranium, with `pass_through:` for its contract book), Zijin and Chifeng (gold, copper; from secondary sources, labelled); hand-entered metal prices dated and flagged when old; US results drafted from SEC filings; the signal scorecard; a notification when a scheduled job fails | built |
 | Juniors: fully diluted shares (`dilution:`, options, warrants, units and convertibles in the money) and cash runway (`runway:`, cash ÷ quarterly spending; under 4 quarters flagged and held at blue) – ABRA, NXE, DNN | built |
 | Price cases on core (gold, silver, uranium; Cameco on its own contract table) and forward estimates from the company's own guidance (Cameco, Alamos, Agnico Eagle, Wheaton, Franco-Nevada, Royal Gold; IAMGOLD, the other producers, Metalla and Freehold when 2027 guidance comes out in Jan–Feb 2027, Ivanhoe after its March 2027 mine plan) | built |
 | Later – capital ratios for lenders (CAR / CET1: not in Screener.in or the SEC bulk facts), US tangible book (less goodwill) | ideas |
 | To do – gaps against paid services: insiders, portfolio tracking (see [section 10](#10-to-do--gaps-against-paid-services)) | to do |
-| Later – Markets page (ratios such as SILJ/GDXJ, URNM/GLD, gold/silver; weekly and YTD change), "after a sell-off" forward returns, signal scorecard, thesis tracker, price history for Nifty 50 and the S&P 500 | ideas |
+| Later – Markets page (ratios such as SILJ/GDXJ, URNM/GLD, gold/silver; weekly and YTD change), "after a sell-off" forward returns, thesis tracker, price history for Nifty 50 and the S&P 500 | ideas |
 
 ## 8. Principles
 
@@ -332,8 +335,8 @@ first.
 | **Mine life and reserves** – built Dec 2026 | Capital IQ, Mining Intelligence | `reserves:` in producer files; multiples cut below 10 years. Not yet: Franco-Nevada, Royal Gold, Metalla (no P&P life published) and the miners folder | Reserves for the rest when they publish one |
 | **Fully diluted shares** – built Dec 2026 | Capital IQ, company filings | `dilution:` in ABRA, NXE, DNN; value per fully diluted share | The liquid-model juniors (UEC, UUUU, CanAlaska, Myriad) and the miners folder |
 | **Cash runway** – built Dec 2026 | Specialist mining data | `runway:` in ABRA, NXE, DNN; flag and blue cap under 4 quarters | The liquid-model juniors |
-| **Metal-price sensitivity** – built Dec 2026 | Broker models | Price cases with spot −20% / +20% on core, watchlist and miners | `metals:` blocks for the companies without one (IVN, KAP, PDN, Zijin, Chifeng) |
-| **Signal scorecard** | Seeking Alpha Quant, Stock Rover (vendor backtests) | None | Score past signals from the dated reports in `output/` against what the price did next |
+| **Metal-price sensitivity** – built Dec 2026 | Broker models | Price cases with spot −20% / +20% on core, watchlist and miners; `metals:` in IVN, KAP, Zijin, Chifeng | `metals:` for Paladin |
+| **Signal scorecard** – built Dec 2026 | Seeking Alpha Quant, Stock Rover (vendor backtests) | `tools/signal_scorecard.py` in the weekly brief: each buy or sell entry against all companies over the same window | Read it once there are a few months of history (from about February 2027); by tier and list |
 | **Price alerts** – built Dec 2026 | All | A Mac notification from the daily job when a core or watchlist company changes zone (buy start / add, held at blue, sell); `output/alerts.log` | Alerts by email or phone, if wanted |
 | **Insider buying and selling** | GuruFocus, Seeking Alpha, OpenInsider | None | US Form 4 filings through `sec.py`; Canada (SEDI) later |
 | **Portfolio tracking** | Stock Rover, Morningstar, Sharesight | Share quantity only | Cost basis, profit and loss, dividends received, against a benchmark (private) |

@@ -5,22 +5,25 @@ sector: uranium
 model: physical
 currency: USD
 period:
-  label: NAV 3 Nov 2026
-  end: '2026-11-03'
+  label: NAV 24 Dec 2026
+  end: '2026-12-24'
   per_year: 4
-  reported: '2026-11-03'
+  reported: '2026-12-24'
 holdings:
   metal: uranium
-  units: 81.7
-other_net_assets: 0.0
+  units: 81.697
+other_net_assets: 75.1
 nav_ref:
-  value: 22.22
-  spot: 93.6
+  value: 21.52
+  spot: 89.75
 price:
   value: 17.3
   currency: USD
   date: '2026-12-24'
   source: yfinance U-U.TO
 sources:
-- Sprott Physical Uranium Trust NAV via yellowcakeanalytics.com, 3 Nov 2026
+- 'Sprott Physical Uranium Trust page, 24 Dec 2026: NAV US$21.52 a unit, US$7,407.4m in all; 81,697,348 lb U3O8 worth US$7,332.3m; 344,156,215
+  units'
 - URNM look-through analysis, 4 Nov 2026
+assumptions:
+- Spot behind the NAV = uranium value ÷ pounds = US$89.75/lb; other net assets = total NAV − uranium value = US$75.1m

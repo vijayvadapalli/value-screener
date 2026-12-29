@@ -223,9 +223,32 @@ def _profit_rows(a, tickers, companies, results, folder, out, log):
         raw = growth_data.collect_local(entries, companies, con)
         log.append(f"profit vs price: {len(raw)} of {len(entries)} from the company files and price history (no downloads)")
         return pvp.rows(entries, raw, results, companies)
-    cache = out / "profit_vs_price_cache" / f"{a.list or folder or 'all'}-{dt.date.today().isoformat()}.json"
+    cache = out / "profit_vs_price_cache" / f"{a.list or folder or 'all'}-{week_start(dt.date.today()).isoformat()}.json"
     raw = growth_data.collect(entries, companies, folder, cache, log=log.append)
+    if pricedb.DB.exists():
+        raw = with_stored_closes(raw, pricedb.connect())
     return pvp.rows(entries, raw, results, companies)
+
+
+def week_start(day: dt.date) -> dt.date:
+    """The Saturday a profit-vs-price cache belongs to: statements change once a quarter, so the weekly job (Saturday)
+    fetches them and the daily runs until the next Saturday reuse them."""
+    return day - dt.timedelta(days=(day.weekday() - 5) % 7)
+
+
+def with_stored_closes(raw: dict, con) -> dict:
+    """Each cached Yahoo record with today's close from the price history (output/prices.sqlite) in place of the
+    price it was fetched with, so a week-old cache still grades against the latest price."""
+    out = {}
+    for t, rec in raw.items():
+        last = pricedb.bars(con, rec["symbol"])[-1:] if rec and rec.get("source") == "yahoo" and rec.get("symbol") else []
+        info = pricedb.info(con, rec["symbol"]) if last else None
+        if last and info:
+            price, ccy = pricedb.to_major(last[0]["close"], info.get("currency"))
+            if ccy == rec.get("currency") and last[0]["date"] > (rec.get("price_date") or ""):
+                rec = {**rec, "price": price, "price_date": last[0]["date"]}
+        out[t] = rec
+    return out
 
 
 def _print_summary(cfg, vals, grow, lookthroughs, log, files):

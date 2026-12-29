@@ -16,6 +16,15 @@ shares_m: 26589.7
 balance:
   cash: 103489.7
   debt: 169837.3
+metals:
+- metal: copper
+  units: 620.2
+  realised: 6.4
+- metal: gold
+  units: 0.752
+  realised: 4262
+royalty_rate: 0.05
+tax_rate: 0.25
 price:
   value: 24.94
   currency: HKD
@@ -25,12 +34,15 @@ sources:
 - Zijin Mining Q3-2026 report, 23 Oct 2026 (Q3 net profit attributable RMB 18.356bn; 9M RMB 57.53bn)
 - https://www.ad-hoc-news.de/boerse/news/corporate-news/zijin-mining-stock-nine-month-profit-jumps-51-93-prozent-on-metals-growth/70444118
 - 'Share count: 20,600,893,140 A + 5,988,840,000 H shares (Dec 2025 EGM notice / 2026 monthly returns)'
+- Zijin Q3-2026 mined copper 281,313 t, as reported by miningvisuals.com
 assumptions:
 - Owner earnings = Q3 net profit attributable RMB 18,356m × 4 (D&A and sustaining capex not in the quarterly report; assumed equal)
 - Shares = 26,589.7m A + H – Yahoo's 5,989m for 2899.HK is the H-share line only, which made the quick screen look ~4x too cheap
-- 'NOT re-priced to spot: Q3 sold at gold ~$4,262 and copper ~$6.40 (quarter averages); at today''s lower gold and copper the earnings power is
-  lower – volumes not in the quarterly report'
 - Balance sheet from Yahoo's latest quarter (converted back from HKD at 1.176); not checked against the filing
 - Next report (FY2026) estimated from last year's late-March date
+- 'Metals (estimates from secondary sources): Q3 mined copper 281,313 t = 620.2 Mlb (miningvisuals, citing the Q3 report); Q3 mined gold 23.4
+  t = 0.752 Moz (a broker note, not checked against the report)'
+- Realised = Q3 average spot (gold US$4,262, copper US$6.40); royalty 5% and tax 25% (China corporate rate) are assumptions. Zinc, silver and
+  lithium left out
 notes:
 - In COPX; gold, copper, zinc, silver and lithium; took control of Chifeng Gold (25.85%) on 22 Oct 2026

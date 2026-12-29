@@ -4,24 +4,27 @@ sector: tech
 model: growth
 currency: USD
 period:
-  label: FQ1-27 (Aug)
-  end: '2026-08-31'
+  label: FQ2-27 (Nov)
+  end: '2026-11-30'
   per_year: 4
-  reported: '2026-09-09'
+  reported: '2026-12-15'
+  next_report: 2027-03-16
 earnings:
-  eps_per_period: 1.56
-shares_m: 3000
+  eps_per_period: 1.58
+shares_m: 3139.4
 balance:
-  cash: 37080
-  debt: 125340
+  cash: 34738.0
+  debt: 134851.0
 price:
   value: 120.04
   currency: USD
   date: '2026-12-24'
   source: yfinance ORCL
 sources:
-- Oracle FQ1-2027 release
+- SEC 10-Q filed 2026-12-15 (0001193125-26-497485) – tools/draft_results.py
 - Value vs Price – tech, chips & energy report, 4 Nov 2026
 assumptions:
-- Excludes the $20bn stock + notes raise priced 3 Nov 2026
+- Shares = 3,139.4m outstanding on 10 Dec 2026 (10-Q cover), not the quarter's 3,092m diluted average – the November stock raise is in the cash
+  and debt, so it is in the share count too
+- 'Next report (FQ3-27) estimated: mid-March, as last year'
 notes: []

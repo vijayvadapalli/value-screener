@@ -47,7 +47,10 @@ class ProducerKind(Kind):
         ccy = r["price_ccy"]
         if not has_earnings(r):
             return f"{at} {name} has no positive owner earnings, so there is no earnings value – {act}."
-        repriced = f"re-priced to {r['primary_metal']} at {cfg['spot'][r['primary_metal']]:,.0f}, " if r.get("terms") else ""
+        repriced = ""
+        if r.get("terms"):
+            spot = cfg["spot"][r["primary_metal"]]
+            repriced = f"re-priced to {r['primary_metal']} at {spot:,.{0 if spot >= 100 else 2}f}, "
         text = (f"{at} {name} is worth <b>{money(r['v_low'], ccy)}–{money(r['v_high'], ccy)}</b> a share "
                 f"({r['mult_lo']}–{r['mult_hi']}x owner earnings, {repriced}plus net cash). Margin of safety at "
                 f"{r['mult_lo']}x: <b>{mos}</b> – {act}.")

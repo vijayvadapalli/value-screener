@@ -16,6 +16,16 @@ reserves:
   as_of: '2025-12-31'
   life_years: 25
   source: 'Kamoa-Kakula technical report, 31 Mar 2026: probable reserves 13.1 Mt copper, life of mine about 25 years'
+metals:
+- metal: copper
+  units: 58.5
+  realised: 6.12
+  royalty: 0.058
+- metal: zinc
+  units: 94.8
+  realised: 1.73
+  royalty: 0.112
+tax_rate: 0.3
 price:
   value: 6.1
   currency: CAD
@@ -26,3 +36,7 @@ sources:
 - Value vs Price – main report (Q3 results), 4 Nov 2026
 assumptions:
 - Earnings proxy – cash-flow lines not fully retrievable; net cash not included
+- 'Metals: Kamoa-Kakula Q3 payable copper sold 67,025 t × 39.6% (Ivanhoe''s effective share) = 58.5 Mlb at US$6.12 realised; royalties and production
+  taxes 5.8% of revenue (Q3)'
+- Kipushi Q3 zinc sold 69,384 t × 62% = 94.8 Mlb at US$1.73 realised; royalties 11.2% of revenue (Q3)
+- Tax 30% = DRC corporate rate, an assumption – Q3 effective rates were 58% at Kamoa-Kakula and 34% at Kipushi

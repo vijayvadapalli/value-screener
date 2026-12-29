@@ -4,31 +4,31 @@ sector: tech
 model: growth
 currency: USD
 period:
-  label: Q2-FY27 (Jul)
-  end: '2026-07-26'
+  label: Q3-FY27 (Oct)
+  end: '2026-10-25'
   per_year: 4
-  reported: '2026-08-26'
-  next_report: 2026-11-17
+  reported: '2026-12-09'
+  next_report: 2027-02-24
 earnings:
-  net_income: 59688
+  net_income: 65287.0
   adjustments:
-  - label: gains on equity securities removed
-    amount: -7771
+  - label: gains on investments removed
+    amount: -1767
     tax_rate: 0.21
-shares_m: 24285
+shares_m: 24186.0
 balance:
-  cash: 56586
-  debt: 33366
+  cash: 53512.0
+  debt: 32371.0
 price:
   value: 141.83
   currency: USD
   date: '2026-12-24'
   source: yfinance NVDA
 sources:
-- Nvidia Q2 FY2027 release
+- SEC 10-Q filed 2026-12-09 (0001045810-26-000101) – tools/draft_results.py
 - Value vs Price – tech, chips & energy report, 4 Nov 2026
 assumptions:
 - Equity gains stripped at an ASSUMED 21% tax
-- $42.8bn of marketable equity stakes not counted as cash
-- 'Next report confirmed: Q3 FY27 results 17 Nov 2026'
+- US$44.2bn of marketable equity stakes (and US$61.7bn of private stakes) not counted as cash
+- 'Next report (Q4 FY27) estimated: late February, as last year'
 notes: []

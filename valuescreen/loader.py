@@ -66,6 +66,8 @@ def validate_company(c: dict, src: str = "") -> dict:
         for f in ("metal", "units", "realised"):
             if f not in x:
                 raise ValidationError(f"{t}: each metal needs '{f}'")
+        if not 0 < x.get("pass_through", 1.0) <= 1:
+            raise ValidationError(f"{t}: {x['metal']} pass_through must be above 0 and at most 1")
     if c.get("reserves"):
         check_reserves(c)
     for block, module in (("dilution", dilution), ("runway", runway)):
@@ -149,7 +151,7 @@ def apply_ltm(c: dict) -> dict:
         for m in q.get("metals", []):
             d = metals.setdefault(m["metal"], {"metal": m["metal"], "units": 0.0, "value": 0.0})
             d["units"] += m["units"]; d["value"] += m["units"] * m["realised"]
-            for extra in ("aisc", "royalty"):
+            for extra in ("aisc", "royalty", "pass_through"):
                 if extra in m:
                     d[extra] = m[extra]  # latest quarter's figure
     if metals:

@@ -116,17 +116,19 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
 
 | Job | When | What |
 |---|---|---|
-| `com.valuescreener.daily` | Mon–Fri 09:30 (again hourly to 13:30 if it has not run) | `tools/update.sh core watchlist` (the previous day's closing prices, price history, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
-| `com.valuescreener.weekly` | Saturday 08:00 (again Sat 10:00–14:00, Sun 10:00 and 14:00) | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
+| `com.valuescreener.daily` | Mon–Fri 09:30 (again hourly to 13:30 if it has not run) | `tools/update.sh core watchlist` (the previous day's closing prices, the price history of these two lists and the research symbols, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
+| `com.valuescreener.weekly` | Saturday 08:00 (again Sat 10:00–14:00, Sun 10:00 and 14:00) | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page, drafts of new US results, the signal scorecard and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
 
 - **One at a time:** both share a lock (`tools/one_at_a_time.sh`, `output/.run.lock`). A job that finds the other
   running waits, up to 4 hours; a lock left by a run that died is taken over. A run missed while the Mac slept runs
   when it wakes. Each runs under `caffeinate -i` so the Mac does not idle-sleep halfway (closing the lid still sleeps it).
 - **Only when it can finish:** each launchd slot first runs `tools/ready_to_run.sh`. It skips (one line in the log)
-  if the job already ran today (daily) or this week (weekly) – `output/.done-daily`, `.done-weekly` – if the lid is
-  closed with no external display (the Mac then wakes only for seconds, and a run crawls for hours), or if Yahoo does
-  not answer. A skipped slot waits for the next one. A failed daily run is tried again at the next slot; a weekly one
+  if the job already ran today (daily) or this week (weekly) – `output/.done-daily`, `.done-weekly` – if the Mac is
+  not fully awake (the lid closed, or a background "dark wake" of a few seconds with no display: a run then crawls for
+  hours), or if Yahoo does not answer. A skipped slot waits for the next one, so on a day the Mac is not used by 13:30
+  the daily job does not run. A failed daily run is tried again at the next slot; a weekly one
   is not (a failed step is in the brief).
+- **When a job fails:** a Mac notification names the job and its log (set `VS_NO_NOTIFY=1` to stop it).
 - **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`. Each job ends with `tools/prune_reports.py`, which
   keeps the newest 15 of the dated HTML reports older runs left in `output/` (never the databases or price history).
 - **Price alerts:** each daily run (`--alerts`, `valuescreen/alerts.py`) sends a Mac notification when a company moves
@@ -172,8 +174,10 @@ None of these publish the site: after running them, `tools/publish_site.sh` uplo
 
 Each run writes the list's pages to `web/data/lists/` (`<list>.json` and a file per company) and its working files to
 `output/` (`output/<folder>/` for lists with their own folder): `ranked.csv`, `signals_log.csv` (every run's signals,
-to check later whether the buy zone beat GDX/SIL) and `runs.json` (each run's key figures, so the next report shows
-the previous one in brackets). None of it is in git.
+to check later how the signals did) and `runs.json` (each run's key figures, so the next report shows the previous one
+in brackets). None of it is in git. `python tools/signal_scorecard.py` (the weekly job runs it, into the brief) scores
+every entry into a buy or sell zone in those logs: the return to the latest run against the average of every company
+logged in both runs. Signals younger than a week are left out, and below 90 days of history it says it is a first look.
 
 ## Keeping the data current
 
@@ -181,7 +185,9 @@ the previous one in brackets). None of it is in git.
 |---|---|---|
 | Share prices | daily (the daily job) | `python tools/update_prices.py` |
 | Metal prices | every run | gold, silver, copper live with `--live-metals`; uranium, zinc, lead: `spot:` in `config.yaml` |
+| Hand-entered metal prices | monthly | `spot:` and `spot_manual:` (date, source) in `config.yaml` – the brief lists any older than 30 days |
 | Company results | when a company reports | `python tools/update_results.py --all --check`, then below |
+| US results | weekly (the weekly job drafts them) | `python tools/draft_results.py`, then `--apply TICKER` |
 | Nifty v2 figures | each quarter, after Indian results | `python tools/fetch_screener.py nifty50` (and `midcap150`) |
 | Uranium price history | weekly (the weekly job) | `python -m valuescreen.longterm` |
 
@@ -192,7 +198,9 @@ older date, or the price moved more than 50% – check those by hand. London pen
 
 **Metal prices:** `--live-metals` fetches gold, silver and copper for that run only. `--live` fetches share prices
 again as well, at that moment, without the checks above – for a run between closes, as portfolio-manager's hourly
-pages do. Uranium has no free feed: set `spot.uranium` weekly.
+pages do. Uranium, zinc and lead have no free feed: they are typed into `spot:` with a date and source in
+`spot_manual:`. Every run prints each one's age, and the weekly brief lists those older than `manual_spot_max_days`
+(30). Uranium follows Cameco's month-end spot (`data/longterm`, refreshed by the weekly job) whenever that is newer.
 
 **New results.** `python tools/update_results.py --all --check` lists which companies should have new results out (from
 `period.next_report`, Yahoo's earnings calendar and the time since the period ended). An AI can draft the update:
@@ -208,10 +216,22 @@ comes with a source URL and a quote. It never changes the price, ticker, name, s
 drop a field, changes `reserves` only for a newer reserve statement, and flags numbers that moved more than 50%.
 Check the key figures against the release before saving.
 
+**US results from SEC filings.** `python tools/draft_results.py` (the weekly job runs it) reads the SEC company facts
+of each US-listed company and, where a newer quarter is filed than its file holds, writes a draft to
+`output/drafts/<TICKER>.yaml`: period, net income (or GAAP diluted EPS for an `eps_per_period` file), diluted shares,
+cash and debt, with a list of what to check. Cash and debt are counted the way the file's own last quarter was (cash
+alone, with short-term or also long-term investments; long-term debt, or with its current part), found by working
+that quarter out from the same filings; a figure the file counts some other way is flagged. `python
+tools/draft_results.py --apply NVDA` writes it into the company file and removes the draft, and refuses while
+something needs a hand: hand-made earnings adjustments, a figure more than 30% from the file's, a file that counts
+another way, a `metals:`, `dilution:` or `forward:` block. Canadian and other non-US companies stay with the tools above.
+
 **By hand:** open `data/companies/<ticker>.yaml`, update `period` (label, end, reported, next_report), `earnings`,
 `shares_m`, `balance`, `metals` (units sold this period, realised price, AISC), `tax_rate` and `sources`, then
 `python -m valuescreen validate`. Money is in millions of the file's `currency` for the period; ounces in Moz and
 pounds in Mlb per period; metal prices in USD per oz / lb; `per_year` is 4 for a quarter, 2 for a half, 1 for a year.
+A metal sold under contracts takes `pass_through:` (the share of a spot move that reaches its realised price, from
+the company's own figures), with `realised:` then the period's average spot – Kazatomprom has one.
 
 **Adding a company:** copy the closest file (a producer like `aem.yaml`, a developer like `nxe.yaml`, a physical trust
 like `sput.yaml`, a tech stock like `msft.yaml`) and change the numbers. `yahoo:` is the price symbol (`IVN.TO`,
@@ -325,7 +345,7 @@ and ≥ 10% a year over a 5-year hold with earnings flat (`valuescreen/resource_
 
 - **Price cases** (`price_cases: true` in core, watchlist and miners): each company page shows its value with the
   metal at fixed prices (`price_cases:` in `config.yaml`) and at spot −20% / +20% (`price_case_moves`), one metal at a
-  time. A company without a `metals:` block (IVN, KAP, PDN, oil) has no link to the metal price and gets none.
+  time. A company without a `metals:` block (PDN, oil) has no link to the metal price and gets none.
   Cameco sells under contracts, so its file carries its own MD&A table of realised price at each spot price
   (`price_sensitivity:`), updated each quarter.
 - **Forward** (`forward:` in a company file, `valuescreen/forward.py`): owner earnings for coming years from the
@@ -471,7 +491,8 @@ Did the share price run ahead of profits over about three years?
 | n/m | – | a loss at either end, missing figures, or valued on assets |
 
 Indian companies use Screener.in's 3-year profit growth (the Midcap 150 compares yearly EPS with the stored prices);
-the rest use Yahoo's statements (diluted EPS, so buybacks count), cached per list and day. Profits include one-offs:
+the rest use Yahoo's statements (diluted EPS, so buybacks count), cached per list for a week from Saturday (the
+weekly job fetches them; each day's run grades them against that day's stored close). Profits include one-offs:
 check big jumps in the filing.
 
 ## Publishing
@@ -513,6 +534,7 @@ valuescreen/loader.py         read and check company, list and config files; set
 valuescreen/models.py         the valuation models (reserve life too); leases.py (Hut 8), v2.py (Nifty v2 rules)
 valuescreen/dilution.py, runway.py   fully diluted shares; cash runway for juniors
 valuescreen/alerts.py         price alerts: a Mac notification when a company changes zone (the daily job)
+valuescreen/prices.py         live metal prices; the hand-entered ones and their age
 valuescreen/kinds/            one class per model: its zone, headline, steps, key figures, cards and chart data
 valuescreen/rules.py          zones, signals, buy levels, flags, stale checks;  engine.py runs models + rules
 valuescreen/screening.py      the rules shared by the full valuation and the screens
@@ -532,9 +554,10 @@ valuescreen/site/             the pages as JSON: schema.py (every shape), lists.
 valuescreen/curve_spec.py     each model's own charts as data
 valuescreen/embed/            vs-company.js for portfolio-manager
 web/                          the Svelte app: src/routes/ (pages), src/lib/ (formatting, components, generated types)
-tools/                        update_prices, update_history, update_results, fetch_screener, screen_us, screen_miners,
-                              model_portfolio, research, decide, weekly …; update.sh, publish_site.sh,
-                              private_site.sh, scheduled.sh and one_at_a_time.sh (the jobs and their lock)
+tools/                        update_prices, update_history, update_results, draft_results (US results from SEC),
+                              signal_scorecard, fetch_screener, screen_us, screen_miners, model_portfolio, research,
+                              decide, weekly …; update.sh, publish_site.sh, private_site.sh, scheduled.sh,
+                              ready_to_run.sh and one_at_a_time.sh (the jobs, their guard and their lock)
 ```
 
 ## Disclaimer

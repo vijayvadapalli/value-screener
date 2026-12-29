@@ -1,4 +1,4 @@
-"""tools/ready_to_run.sh: launchd's job slots run only when the job is due, the lid is open and Yahoo answers."""
+"""tools/ready_to_run.sh: launchd's job slots run only when the job is due, the Mac is fully awake and Yahoo answers."""
 import datetime as dt
 import os
 import subprocess
@@ -10,13 +10,13 @@ REACHABLE = f"file://{SCRIPT}"            # curl reads a local file: "Yahoo answ
 UNREACHABLE = "http://127.0.0.1:9/"       # the discard port: nothing listens, the connection is refused
 
 
-def ready(tmp_path, job="daily", lid="open", url=REACHABLE):
-    env = dict(os.environ, VS_DONE_DIR=str(tmp_path), VS_LID=lid, VS_PROBE_URL=url)
+def ready(tmp_path, job="daily", wake="full", url=REACHABLE):
+    env = dict(os.environ, VS_DONE_DIR=str(tmp_path), VS_WAKE=wake, VS_PROBE_URL=url)
     p = subprocess.run([str(SCRIPT), job], env=env, capture_output=True, text=True)
     return p.returncode, p.stdout
 
 
-def test_a_due_job_with_the_lid_open_and_yahoo_answering_runs(tmp_path):
+def test_a_due_job_on_an_awake_mac_with_yahoo_answering_runs(tmp_path):
     assert ready(tmp_path) == (0, "")
 
 
@@ -31,8 +31,8 @@ def test_a_job_already_done_today_or_this_week_is_skipped(tmp_path):
     assert ready(tmp_path, job="weekly")[0] == 1
 
 
-def test_a_closed_lid_or_no_answer_from_yahoo_skips_the_slot(tmp_path):
-    code, why = ready(tmp_path, lid="closed")
-    assert code == 1 and "lid is closed" in why
+def test_a_mac_not_fully_awake_or_no_answer_from_yahoo_skips_the_slot(tmp_path):
+    code, why = ready(tmp_path, wake="dark")
+    assert code == 1 and "not fully awake" in why
     code, why = ready(tmp_path, url=UNREACHABLE)
     assert code == 1 and "does not answer" in why

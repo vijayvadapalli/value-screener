@@ -5,16 +5,20 @@ sector: uranium
 model: liquid
 currency: CAD
 period:
-  label: Q1 FY2027 (31 Jul 2026)
-  end: '2026-07-31'
+  label: Q2 FY2027 (31 Oct 2026)
+  end: '2026-10-31'
   per_year: 4
-shares_m: 221.26
+  reported: '2026-12-17'
+  next_report: 2027-03-31
+shares_m: 221.255
 liquid_assets:
-- label: Cash (31 Jul 2026)
-  amount: 4.33
-- label: Short-term investments (31 Jul 2026)
-  amount: 25.08
-debt: 0.55
+- label: Cash (31 Oct 2026)
+  amount: 2.96
+- label: Short-term investments (31 Oct 2026)
+  amount: 18.5
+- label: Equity securities (31 Oct 2026)
+  amount: 1.808
+debt: 0.517
 price:
   value: 0.17
   currency: USD
@@ -22,10 +26,10 @@ price:
   source: yfinance CVVUF
 comment: Explorer / project generator – no resource study, no earnings. The price pays for exploration upside.
 sources:
-- Yahoo Finance balance sheet for CVVUF / CVV.V, quarter to 31 Jul 2026 (draft, 17 Nov 2026)
+- CanAlaska MD&A and condensed interim statements, three and six months to 31 Oct 2026 (dated 17 Dec 2026, canalaska.com)
 assumptions:
-- DRAFT from Yahoo data, not yet checked against CanAlaska's own filings (SEDAR+)
 - Not valued – explorer with no feasibility study and no revenue
-- Fiscal year ends 30 April, so 31 Jul 2026 is taken as Q1 FY2027
-- Debt C$0.55m is lease liabilities
 - Main listing TSX Venture (CVV.V); CVVUF is the US OTC line (CVVVF is not a ticker on Yahoo)
+- Fiscal year ends 30 April, so 31 Oct 2026 is Q2 FY2027
+- Debt C$0.52m is lease liabilities (current 0.131 + non-current 0.386); payables C$2.4m not deducted
+- 'Next report (Q3, 31 Jan 2027) estimated: by the 60-day filing deadline, end of March 2027'

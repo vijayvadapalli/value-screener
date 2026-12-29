@@ -4,26 +4,27 @@ sector: tech
 model: growth
 currency: USD
 period:
-  label: FQ3-26 (Aug)
-  end: '2026-08-02'
+  label: FQ4-26 (Nov)
+  end: '2026-11-01'
   per_year: 4
-  reported: '2026-09-04'
-  next_report: 2026-12-09
+  reported: '2026-12-16'
+  next_report: 2027-03-11
 earnings:
-  net_income: 13088
-shares_m: 4887
+  net_income: 15719.0
+shares_m: 4883.0
 balance:
-  cash: 23975
-  debt: 59419
+  cash: 28624.0
+  debt: 57223.0
 price:
   value: 398.38
   currency: USD
   date: '2026-12-24'
   source: yfinance AVGO
 sources:
-- Broadcom FQ3-2026 release
+- SEC 10-K filed 2026-12-16 (0001730168-26-000094) – tools/draft_results.py
 - Value vs Price – tech, chips & energy report, 4 Nov 2026
 assumptions:
 - GAAP keeps $2.0bn/qtr VMware amortisation as a cost (cautious)
-- 'Next report confirmed: Q4 FY26 results 9 Dec 2026'
+- Q4 net income = FY26 10-K year less the three filed quarters (no three-month figure in a 10-K)
+- 'Next report (FQ1-27) estimated: early-to-mid March, as last year'
 notes: []

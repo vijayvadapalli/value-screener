@@ -5,16 +5,16 @@ sector: royalty (oil & gas)
 model: producer
 currency: CAD
 period:
-  label: Q2-2026
-  end: '2026-06-30'
+  label: Q3-2026
+  end: '2026-09-30'
   per_year: 4
-  reported: '2026-07-30'
-  next_report: 2026-11-20
+  reported: '2026-11-10'
+  next_report: 2027-03-04
 earnings:
-  net_income: 57.0
-shares_m: 166
+  net_income: 46.5
+shares_m: 164.0
 balance:
-  net_cash: -251
+  net_cash: -234.0
 reserves:
   as_of: '2025-12-31'
   units: 63.0
@@ -26,17 +26,20 @@ price:
   currency: USD
   date: '2026-12-24'
   source: yfinance FRHLF
-comment: Oil and gas royalty – reserves deplete, so 10–13x is fairer. Q3 not yet captured.
+comment: Oil and gas royalty – reserves deplete, so 10–13x is fairer.
 sources:
-- Freehold Royalties Q2 2026 results (Quartr summary, 30 Jul 2026)
+- Freehold Royalties Q3 2026 results, 10 Nov 2026 (BOE Report reproduction of the release)
 - Price – Weiss Ratings (Nov 2026, undated)
 - Value vs Price report (core list), 11 Nov 2026
 assumptions:
 - FRHLF is Freehold Royalties (TSX FRU), a Canadian oil and gas royalty company – not Freegold Ventures
-- Owner earnings proxy = Q2 net income C$57.0m; funds from operations were C$78m (C$0.47 a share)
-- Shares ≈ 166m are derived (FFO ÷ FFO per share), not reported
+- Owner earnings proxy = Q3 net income C$46.5m; funds from operations were C$80.4m (C$0.49 a share)
+- Shares = 164.0m weighted average basic (Q3)
 - Oil reserves deplete; the table keeps 12/15/25x for comparability with the other royalty companies
 - Reserve life line 7 years, not 10 (reserves.full_years) – operators keep drilling Freehold's land, so a P+P life of about 10 years is normal
   for oil and is replaced on a shorter cycle than a mine's
-- Net debt C$251m (Q2 2026)
-- 'Next report estimated: Q3 2025 was released 13 Nov 2025; Q3 2026 not out on 13 Nov 2026'
+- Net debt C$234.0m (Q3 2026)
+- 'Next report (Q4 2026) estimated: early March 2027'
+notes:
+- '10 Nov 2026: 3% gross overriding royalty on 179+ sections of West Duvernay land (operator Refraction Energy) for up to C$65m cash – C$20m at
+  closing (Q4 2026), the rest over 2027–2028; credit facility C$500m, now to Nov 2030'

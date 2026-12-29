@@ -72,7 +72,9 @@ def _metal_terms(c, cfg, spot):
     conv = fx(cfg, "USD", _pc(c))
     for m in c.get("metals", []):
         roy = m.get("royalty", c.get("royalty_rate", 0.0))
-        sens = m["units"] * per_year * (1 - roy) * (1 - tax) / c["shares_m"] * conv
+        # pass_through: the share of a spot move that reaches the realised price (a contract book with fixed prices or
+        # ceilings); `realised` is then the period's average spot, so the re-pricing starts from the spot it earned at
+        sens = m["units"] * m.get("pass_through", 1.0) * per_year * (1 - roy) * (1 - tax) / c["shares_m"] * conv
         yield m["metal"], sens, m["realised"], m["metal"] in cfg["scenario_metals"]
 
 

@@ -43,4 +43,9 @@ elif [ "$job" = weekly ]; then
 fi
 "$PY" tools/prune_reports.py --keep 15
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') $job finished (exit $status)"
+# a failed job says so on screen, not only in the log (VS_NO_NOTIFY=1 stops it)
+if [ "$status" -ne 0 ] && [ -z "${VS_NO_NOTIFY:-}" ]; then
+  osascript -e "display notification \"The $job job failed (exit $status) – see output/logs/$job.log\" with title \"Value Screener\"" \
+    >/dev/null 2>&1
+fi
 exit $status

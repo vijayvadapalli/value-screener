@@ -4,25 +4,28 @@ sector: tech
 model: growth
 currency: USD
 period:
-  label: FQ4-26 (Aug)
-  end: '2026-08-27'
+  label: FQ1-27 (Nov)
+  end: '2026-12-03'
   per_year: 4
-  reported: '2026-09-23'
+  reported: '2026-12-18'
+  next_report: 2027-03-24
 earnings:
-  net_income: 37700
-shares_m: 1147
+  net_income: 47211.0
+shares_m: 1146.0
 balance:
-  cash: 73480
-  debt: 5180
+  cash: 119133.0
+  debt: 4744.0
 price:
   value: 760.19
   currency: USD
   date: '2026-12-24'
   source: yfinance MU
 sources:
-- Micron FQ4-2026 release
+- SEC 10-Q filed 2026-12-18 (0000723125-26-000044) – tools/draft_results.py
 - Value vs Price – tech, chips & energy report, 4 Nov 2026
-assumptions: []
+assumptions:
+- Cash includes long-term marketable debt securities (US$47.7bn), as the earlier quarters did
+- 'Next report (FQ2-27) estimated: late March, as last year'
 notes:
 - 'Memory is highly cyclical: 87% gross margin is near-peak; Goldman ''normalised'' EPS ~$70'
 cyclical: true

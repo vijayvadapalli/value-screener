@@ -23,6 +23,11 @@ For every company the brief lists under "Results to read" whose results are now 
 - Dual listings (A + H shares, ADRs): use the company's total share count, not the one line Yahoo quotes.
 - Set `next_report`: the confirmed date, or an estimate from last year's date (say so in `assumptions`).
 - `python -m valuescreen validate` must pass.
+- US companies listed under "Drafted from SEC filings": read `output/drafts/<TICKER>.yaml` and check it against the
+  release (period label, and for an `eps_per_period` file that it is on GAAP). "ready" → `python tools/draft_results.py
+  --apply TICKER`; "needs a hand" → update the file by hand from the release, using the draft's SEC figures as a check.
+- The brief's "Hand-entered metal prices" lists any older than 30 days: update `spot:` and its `spot_manual:` date and
+  source in `config.yaml` (zinc and lead: LME official cash; uranium: Cameco's month-end spot or a newer published spot).
 
 ## 3. News and risk check
 For the names that matter this week – green signals, names near buy levels, the core list's tier A, and anything

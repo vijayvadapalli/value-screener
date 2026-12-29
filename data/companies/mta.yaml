@@ -4,30 +4,33 @@ sector: royalty
 model: producer
 currency: USD
 period:
-  label: Q2-2026
-  end: '2026-06-30'
+  label: Q3-2026
+  end: '2026-09-30'
   per_year: 4
-  reported: '2026-08-06'
-  next_report: 2026-11-20
+  reported: '2026-11-12'
+  next_report: 2027-03-25
 earnings:
-  adj_net_income: 1.223
-shares_m: 93.496
+  adj_net_income: 0.971
+shares_m: 94.123
 balance:
-  cash: 10.7
+  cash: 13.45
   debt: 13.1
 metals:
 - metal: gold
-  units: 0.001173
-  realised: 4504
-tax_rate: 0.0
+  units: 0.001134
+  realised: 4266
+tax_rate: 0.26
 price:
   value: 6.81
   currency: USD
   date: '2026-12-24'
   source: yfinance MTA
 sources:
-- Metalla Q2-2026 results, Aug 2026
+- Metalla Q3-2026 financial statements, MD&A and release (SEC 6-K, 0001062993-26-005911), 12 Nov 2026
 - Value vs Price – companion report (Q2 / feasibility), 4 Nov 2026
 assumptions:
-- Net income used – no adjusted figure published
-- 'Next report estimated: Q3 2025 was released 13 Nov 2025; Q3 2026 not out on 13 Nov 2026'
+- Adjusted net income = net income US$1.553m less the US$0.582m non-recurring item in the company's adjusted EBITDA reconciliation (no tax effect
+  assumed) – no adjusted net income published
+- 'Metals: 1,134 attributable GEOs at US$4,266 realised (Q3); tax 26% = Q3 tax 0.546 on pre-tax 2.099'
+- Debt = US$13.1m drawn on the revolving facility (statement shows 12.4 net of costs)
+- 'Next report (Q4 / FY2026) estimated: late March 2027'

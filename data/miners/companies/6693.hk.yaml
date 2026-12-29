@@ -16,6 +16,15 @@ shares_m: 2211.3
 balance:
   cash: 14137.5
   debt: 746.8
+metals:
+- metal: gold
+  units: 0.289
+  realised: 4545
+- metal: copper
+  units: 16.3
+  realised: 6.09
+royalty_rate: 0.06
+tax_rate: 0.25
 price:
   value: 29.98
   currency: HKD
@@ -30,8 +39,10 @@ assumptions:
 - Owner earnings = 9-month net profit RMB 2,285m annualised (× 4/3) – Q3 alone (RMB 553m) was hit by the timing of gold sales and takeover costs
 - Shares = 2,211.3m after Zijin's 310.9m new H shares (control from 22 Oct 2026); Yahoo's 547m was the H-share line only
 - Cash includes the new-share proceeds ≈ RMB 7,969m (310.9m × HK$30.19); balance otherwise from Yahoo's latest quarter
-- 'NOT re-priced to spot: gold averaged ~$4,262 in Q3, ~9% above today – volumes not in the quarterly report'
 - Next report (FY2026) estimated from last year's late-March date
+- 'Metals (estimates): 9M gold ≈ 9.0 t = 0.289 Moz (H1 6.2 t; full-year target 12.5–13 t less the 3.5–4 t guided for Q4); 9M Saipan copper ≈ 7,383
+  t = 16.3 Mlb'
+- Realised = 9M average spot (gold US$4,545, copper US$6.09); royalty 6% (Wassa's 5–12% stepped rate, Laos) and tax 25% are assumptions
 notes:
 - Zijin Mining now the controlling shareholder (25.85%)
 - Wassa (Ghana) and Laos operations

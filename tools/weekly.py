@@ -8,6 +8,8 @@
 Steps (each one is an existing command, run in order; a failure is reported and the rest carry on):
   1. share prices into the price database (main, miners, Nifty 50)     tools/update_prices.py
   2. daily price history for the charts                                 tools/update_history.py
+     drafts of US results already filed with the SEC (output/drafts/)   tools/draft_results.py
+     the signal scorecard (output/signal-scorecard.md)                   tools/signal_scorecard.py
   3. full reports with live metal prices: core, tech, oil, miners, watchlist (+ Nifty 50)   python -m valuescreen run
   4. quick screens: miners and S&P 500 / Nasdaq-100                     tools/screen_miners.py, tools/screen_us.py
   5. model portfolios                                                   tools/model_portfolio.py
@@ -29,6 +31,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -59,6 +63,8 @@ def steps(quick: bool):
         out.append(("prices – Nifty 50", ["tools/update_prices.py", "--folder", "nifty50"]))
         out.append(("prices – Midcap 150", ["tools/update_prices.py", "--folder", "midcap150"]))
     out.append(("price history", ["tools/update_history.py"]))
+    out.append(("drafts – US results filed with the SEC", ["tools/draft_results.py"]))
+    out.append(("signal scorecard", ["tools/signal_scorecard.py"]))
     out.append(("uranium spot history (Cameco)", ["-m", "valuescreen.longterm"]))
     # live metal prices; the share prices are the closes the first steps stored
     out += [(f"report – {name}", ["-m", "valuescreen", "run", "--list", name, "--live-metals"]) for name in LISTS]
@@ -125,7 +131,27 @@ def brief(today: dt.date) -> str:
             if r.get("signal") == "green":
                 near.append(f"- **{t}**: green – {r['action']} at {r['price']:,.2f} (buy level {buy:,.2f})" if buy else
                             f"- **{t}**: green – {r['action']}")
+    drafts = []
+    for path in sorted((ROOT / "output" / "drafts").glob("*.yaml")):
+        d = yaml.safe_load(path.read_text())
+        hand = [x for x in d.get("check", []) if not x.startswith(("period label", "note:"))]
+        drafts.append(f"- **{d['ticker']}**: {d['sec']['form']} filed {d['sec']['filed']} → draft `output/drafts/{path.name}`"
+                      + (f" – needs a hand: {'; '.join(hand)}" if hand else
+                         f" – ready: `python tools/draft_results.py --apply {d['ticker']}` after a look"))
     lines += ["## Results to read into the company files", *(due or ["- none overdue"]), *soon, ""]
+    if drafts:
+        lines += ["### Drafted from SEC filings", *drafts, ""]
+
+    # hand-entered metal prices past their age limit
+    old = [f"- **{m['metal']}** {m['price']} from {m['as_of'] or 'an unknown date'} ({m['source']})"
+           + (f", {m['age']} days old" if m["age"] is not None else "") for m in prices_mod.manual_spot(cfg, today) if m["stale"]]
+    lines += [f"## Hand-entered metal prices (older than {cfg.get('manual_spot_max_days', 30)} days)",
+              *(old or ["- none – all current"]), ""]
+
+    # the signal scorecard (tools/signal_scorecard.py)
+    card = ROOT / "output" / "signal-scorecard.md"
+    if card.exists():
+        lines += [card.read_text().strip(), ""]
     lines += ["## At or near our buy levels", *(near or ["- none"]), ""]
 
     # research rules

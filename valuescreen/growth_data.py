@@ -1,7 +1,8 @@
 """Fetching the figures for the profit-vs-price comparison (see profit_vs_price.py for the method).
 
 Indian companies come from Screener.in's 3-year growth figures; everything else from Yahoo Finance statements
-(needs yfinance). collect() caches the raw figures per list and day, so a second run the same day fetches nothing.
+(needs yfinance). collect() caches the raw figures in the file it is given – per list and week for the reports, per
+day for the screens – so a second run fetches nothing.
 """
 from __future__ import annotations
 

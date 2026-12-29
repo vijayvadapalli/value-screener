@@ -5,25 +5,45 @@ sector: uranium
 model: producer
 currency: KZT
 period:
-  label: 1H-2026
-  end: '2026-06-30'
+  label: 9M-2026
+  end: '2026-09-30'
   per_year: 1
-  reported: '2026-08-21'
-  next_report: 2026-11-30
+  reported: '2026-11-27'
+  next_report: 2027-03-15
 earnings:
-  owner_earnings: 468901.2
+  owner_earnings: 456454.7
 shares_m: 259.356608
 balance:
-  net_cash: 157121
+  net_cash: 169637
+metals:
+- metal: uranium
+  units: 39.0
+  realised: 87.41
+  pass_through: 0.67
+  royalty: 0.09
+tax_rate: 0.2
 price:
   value: 56.0
   currency: USD
   date: '2026-12-24'
   source: yfinance KAP.IL
 sources:
-- Kazatomprom 1H2026 financial results, 21 Aug 2026
+- 'Kazatomprom 3Q26 condensed consolidated financial statements (unaudited, Russian), 27 Nov 2026: profit attributable to owners 9M KZT 320,203m
+  (Q3 163,648m); cash 264,222m; short-term debt securities 53,328m; loans and borrowings 147,941m'
 - URNM look-through analysis, 4 Nov 2026
+- Kazatomprom 3Q2026 operations and trading update (Group realised US$73.51/lb 9M; average month-end spot US$87.41/lb 9M)
 assumptions:
-- Full-year attributable profit ≈ H1 × (2026 revenue guidance midpoint ÷ H1 revenue) – sales are H2-weighted
+- Full-year attributable profit ≈ 9M KZT 320,203m × (2026 Group sales guidance midpoint 20,000 tU ÷ 9M Group sales 14,030 tU) = KZT 456,455m –
+  Q4 is the heavy sales quarter
+- Net cash = cash 264,222 + short-term debt securities 53,328 + term deposits 28 − loans and borrowings 147,941 (KZT m, 30 Sep 2026); financing-arrangement
+  and lease liabilities not deducted
 - KZT 490/USD (company guidance rate)
-- 'Next report estimated: 3Q consolidated statements came out 28 Nov last year'
+- 'Metals: 39.0 Mlb a year = 2026 attributable production guidance midpoint (14,500–15,500 tU); realised = 9M-2026 average month-end spot US$87.41
+  (the period''s spot, as pass_through needs)'
+- 'pass_through 0.67: realised moved US$10.54 for a US$15.73 spot move, 9M-2026 vs 9M-2025 (US$73.51 vs 62.97 realised; 87.41 vs 71.68 spot) –
+  the contract book''s fixed and capped prices'
+- Royalty 9% (mineral extraction tax) and tax 20% (Kazakh corporate rate) are assumptions, not from the filing
+- 'Next report (FY2026) estimated: mid-March 2027'
+notes:
+- '27 Nov 2026: the 9M statements came out without the auditor''s review report while internal and law-enforcement investigations run (a board
+  member detained on 23 Nov); the board found nothing requiring adjustment (Forbes Kazakhstan, 27 Nov 2026)'

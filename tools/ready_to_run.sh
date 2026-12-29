@@ -2,11 +2,12 @@
 # Whether a scheduled job should start now:   tools/ready_to_run.sh daily|weekly
 # Exit 0 = go. Exit 1 = skip, with the reason on stdout; launchd starts the job again at its next time slot.
 #   - already done: the job succeeded today (daily) or this week (weekly) – output/.done-<job> holds when
-#   - asleep: the lid is closed with no external display, so the Mac only wakes for seconds at a time and a run
-#     would crawl for hours (Friday 25 Dec 2026: 9½ hours)
+#   - asleep: the Mac is not fully awake – the lid is closed, or it woke only for a background check (a "dark
+#     wake": a few seconds every quarter hour, no display). A run then crawls (25 Dec 2026: 9½ hours; 29 Dec: 19
+#     minutes, the upload alone 14) – so the job waits for a slot when someone is using the Mac
 #   - offline: Yahoo Finance does not answer
 # Only for launchd's runs (VS_SCHEDULED=1, set in the two plists); a run by hand always goes ahead.
-# Tests set VS_DONE_DIR, VS_LID (open/closed) and VS_PROBE_URL.
+# Tests set VS_DONE_DIR, VS_WAKE (full/dark) and VS_PROBE_URL.
 set -u
 job=${1:?usage: tools/ready_to_run.sh daily|weekly}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -21,17 +22,12 @@ if [ "$(cat "$DONE_DIR/.done-$job" 2>/dev/null)" = "$(period)" ]; then
   exit 1
 fi
 
-lid=${VS_LID:-}
-if [ -z "$lid" ]; then
-  state=$(ioreg -r -k AppleClamshellState -d 1 2>/dev/null)
-  if echo "$state" | grep -q '"AppleClamshellState" = Yes' && echo "$state" | grep -q '"AppleClamshellCausesSleep" = Yes'; then
-    lid=closed
-  else
-    lid=open
-  fi
+wake=${VS_WAKE:-}
+if [ -z "$wake" ]; then   # a full wake has graphics; a dark wake (or a closed lid's) only CPU and network
+  if pmset -g systemstate 2>/dev/null | grep -q 'Capabilities are:.*Graphics'; then wake=full; else wake=dark; fi
 fi
-if [ "$lid" = closed ]; then
-  echo "skipped: the lid is closed (the Mac is asleep) – trying again at the next slot"
+if [ "$wake" != full ]; then
+  echo "skipped: the Mac is not fully awake (lid closed, or a background wake) – trying again at the next slot"
   exit 1
 fi
 
