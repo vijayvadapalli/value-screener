@@ -864,7 +864,30 @@ export interface EmbeddedCompany {
   chart: PriceChart | null;
 }
 
-/** A list's buy zone with its whole decision log (buy_zone.py), not only the entries marked public. */
+/** One decision with what the screener said then and says today (buy_zone.review). */
+export interface DecisionReview {
+  date: string;
+  ticker: string;
+  decision: string;  // buy, add, hold, wait, skip, trim, sell, review, rule
+  note: string;  // why
+  revisit: string;  // what would change your mind
+  price: number | null;  // then: the price acted at, or the last close
+  currency: string;
+  value: RichText;  // then: the value as the list showed it ("" in older entries)
+  value_low: number | null;
+  signal: Signal | null;
+  action: string;
+  now_price: number | null;  // today, from this run
+  now_currency: string;
+  now_value: RichText;
+  now_value_low: number | null;
+  now_signal: Signal | null;
+  now_action: string;
+  change: number | null;  // the price since, as a fraction
+  verdict: "right" | "wrong" | "";  // the price moved the way the call wanted (2% or more), or not
+}
+
+/** A list's whole decision log (buy_zone.py), not only the entries marked public, each against today's figures; with the buy zone and review lists where the list has them. */
 export interface DecisionsPage {
   schema: number;
   kind: "decisions";
@@ -872,7 +895,8 @@ export interface DecisionsPage {
   title: string;  // the list's title
   as_of: string;
   file: string;  // the log it reads: data/private/decisions/<list>.yaml
-  buy_zone: BuyZone;  // decisions: every entry, newest first
+  log: DecisionReview[];  // newest first
+  buy_zone: BuyZone | null;  // lists with buy_zone: true (core)
 }
 
 /** A support or resistance level from a capture: one price (lo = hi) or a zone. */
@@ -958,4 +982,55 @@ export interface ResearchPage {
   assets: ResearchAsset[];
   themes: string[];
   macro: MacroNote[];
+}
+
+export interface ChangeEvent {
+  date: string;
+  ticker: string;
+  display_ticker: string;
+  name: string;
+  link: string;  // its company page, or its list's page
+  kind: "signal" | "zone";  // a signal change between runs | a buy- or sell-zone alert alone
+  before: Signal | null;  // signal changes only
+  after: Signal | null;
+  text: string;  // the zone alert, if any: "buy – start, $17.30 at or below the buy level $18.30"
+  tone: "green" | "blue" | "red" | "";
+}
+
+export interface NearBuy {
+  ticker: string;
+  display_ticker: string;
+  name: string;
+  link: string;
+  list_title: string;  // the first list that has it (core first)
+  status: "green" | "held" | "near";  // green | at or below the buy level but held at blue | within 5% above it
+  price: number;
+  price_ccy: string;
+  buy_level: number | null;
+  gap: number | null;  // price ÷ buy level − 1
+  signal: Signal;
+  action: string;
+  caps: string[];  // why it is held at blue
+}
+
+export interface ResultDue {
+  ticker: string;
+  display_ticker: string;
+  name: string;
+  link: string;
+  date: string;  // the next results date in the company file
+  overdue: boolean;  // out (or due) but not yet read into the file
+  label: string;  // the period the file holds now
+}
+
+/** The top of the home page (changes.py): web/data/changes.json, rewritten after every list run. */
+export interface ChangesPage {
+  schema: number;
+  kind: "changes";
+  as_of: string;
+  since: string;  // events from this date on
+  window_days: number;
+  events: ChangeEvent[];  // newest first
+  near_buy: NearBuy[];  // by list (core first), then green, held, near; cheapest first
+  results: ResultDue[];  // overdue first, then by date
 }

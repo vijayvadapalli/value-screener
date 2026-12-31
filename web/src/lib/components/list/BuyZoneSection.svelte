@@ -1,14 +1,19 @@
 <!--
   The buy zone (all three: valuation green, price near support, RSI low) and the review list (two of the three), with
   the decision log beside them (buy_zone.py): on the published list page only the entries marked public, on the private
-  decisions page (`everything`) the whole log.
+  decisions page (`everything`) the whole log – or none (`log={false}`), where the page shows it in full elsewhere.
 -->
 <script lang="ts">
 	import SignalBadge from '#lib/components/SignalBadge.svelte';
 	import { day, num, pct } from '#lib/format.ts';
 	import type { BuyZone, BuyZoneRow } from '#lib/types.ts';
 
-	let { zone, list, everything = false }: { zone: BuyZone; list: string; everything?: boolean } = $props();
+	let {
+		zone,
+		list,
+		everything = false,
+		log = true
+	}: { zone: BuyZone; list: string; everything?: boolean; log?: boolean } = $props();
 
 	const buy = $derived(zone.rows.filter((r) => r.met === 3));
 	const review = $derived(zone.rows.filter((r) => r.met === 2));
@@ -26,14 +31,14 @@
 		and the 14-day RSI below {zone.max_rsi}. <b>Review</b> = two of the three. A prompt to look, not a trade: check the
 		news and the latest results first.
 	</p>
-	<div class="grid">
+	<div class={log ? 'grid' : ''}>
 		<div>
 			<h3>Buy zone</h3>
 			{@render table(buy, 'No company meets all three today.')}
 			<h3>Review</h3>
 			{@render table(review, 'No company meets two of the three today.')}
 		</div>
-		<div>
+		{#if log}<div>
 			<h3>Decision log</h3>
 			{#if zone.decisions.length}
 				<ul class="log">{#each zone.decisions.slice(0, LIMIT) as d, i (i)}{@render entry(d)}{/each}</ul>
@@ -46,7 +51,7 @@
 			{:else}
 				<p class="notes">{everything ? 'No decisions recorded yet.' : 'No decisions published yet.'}</p>
 			{/if}
-		</div>
+		</div>{/if}
 	</div>
 </section>
 

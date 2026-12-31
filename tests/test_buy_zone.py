@@ -3,6 +3,8 @@ import datetime as dt
 
 import json
 
+import pytest
+
 from valuescreen import buy_zone as B
 from valuescreen.site import lists, private
 
@@ -61,5 +63,30 @@ def test_decision_log_round_trip_and_only_public_entries_are_published(tmp_path)
     page = json.loads(private.decisions("core", "Core", rows, log, dict(CFG, as_of=dt.date(2026, 11, 18)),
                                         root=tmp_path / "data-private").read_text())
     assert [d["note"] for d in page["buy_zone"]["decisions"]] == ["at support: a third", "RSI 34"]   # private: all
+    assert [d["note"] for d in page["log"]] == ["at support: a third", "RSI 34"]
     assert page["kind"] == "decisions" and page["file"] == "data/private/decisions/core.yaml"
     assert B.load_decisions("tech", tmp_path) == []
+
+
+def test_each_decision_is_held_against_todays_figures():
+    entries = [{"date": dt.date(2026, 12, 1), "ticker": "AAA", "decision": "buy", "price": 100.0, "currency": "USD"},
+               {"date": dt.date(2026, 12, 2), "ticker": "BBB", "decision": "skip", "price": 10.0, "currency": "USD"},
+               {"date": dt.date(2026, 12, 3), "ticker": "CCC", "decision": "sell", "price": 50.0, "currency": "CAD"},
+               {"date": dt.date(2026, 12, 4), "ticker": "DDD", "decision": "rule", "price": 5.0, "currency": "USD"},
+               {"date": dt.date(2026, 12, 5), "ticker": "EEE", "decision": "hold", "price": 20.0, "currency": "USD"}]
+    now = {"AAA": {"price": 110.0, "price_ccy": "USD", "value": "$120–150", "signal": "blue", "action": "Watch"},
+           "BBB": {"price": 12.0, "price_ccy": "USD"}, "CCC": {"price": 40.0, "price_ccy": "USD"},
+           "DDD": {"price": 9.0, "price_ccy": "USD"}, "EEE": {"price": 20.2, "price_ccy": "USD"}}
+    got = {r["ticker"]: r for r in B.review(entries, now)}
+    assert got["AAA"]["change"] == pytest.approx(0.10) and got["AAA"]["verdict"] == "right"   # a buy, price up
+    assert got["AAA"]["now_value"] == "$120–150" and got["AAA"]["now_signal"] == "blue"
+    assert got["BBB"]["verdict"] == "wrong"                     # skipped, and it rose
+    assert got["CCC"]["change"] is None and got["CCC"]["verdict"] == ""     # quoted in another currency now
+    assert got["DDD"]["verdict"] == ""                          # a rule is not a call on the price
+    assert got["EEE"]["verdict"] == ""                          # under 2%: too small to say
+
+
+def test_older_entries_without_figures_still_load(tmp_path):
+    (tmp_path / "core.yaml").write_text("- date: 2026-11-10\n  ticker: aaa\n  decision: wait\n")
+    (entry,) = B.load_decisions("core", tmp_path)
+    assert entry["ticker"] == "AAA" and entry["value"] == "" and entry["signal"] is None and entry["revisit"] == ""

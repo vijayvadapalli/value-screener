@@ -12,13 +12,16 @@ A company is in the **buy zone** when all three hold (thresholds under `buy_zone
 so the support, the RSI and the price are the ones the chart shows, in the chart's currency.
 
 The decision log – what you decided and why – lives in data/private/decisions/<list>.yaml, private and never
-committed (tools/decide.py adds an entry). Only entries marked `public: true` reach the published report; the full log
-goes to the private build's page (site/private.decisions → web/data-private/decisions/<list>.json).
+committed (tools/decide.py adds an entry, for a company in any list). Each entry keeps what the screener said at the
+time – price, value, signal – and what would change your mind, so the call can be judged later against what happened.
+Only entries marked `public: true` reach the published report; the full log, with each call against today's price and
+value, goes to the private build's page (site/private.decisions → web/data-private/decisions/<list>.json).
 
     rows(results, charts, cfg)            → [{ticker, conditions, met, missing, ...}] for every company with a chart
     split(rows)                           → (buy zone, review)
     load_decisions(list_name)             → entries, newest first
     append_decision(list_name, entry)     → adds one to the log (tools/decide.py)
+    review(entries, now)                  → each entry with today's price, value and signal, and how the price moved
 """
 from __future__ import annotations
 
@@ -83,7 +86,9 @@ def decisions_file(list_name: str) -> Path:
 
 
 def load_decisions(list_name: str, folder: Path | None = None) -> list[dict]:
-    """The log's entries, newest first: {date, ticker, decision, note, price, public}. Missing file → []."""
+    """The log's entries, newest first: {date, ticker, decision, note, revisit, price, currency, value, value_low,
+    signal, action, public} – the figures are what the screener said when the entry was made (None in older entries).
+    Missing file → []."""
     f = (folder or FOLDER) / f"{list_name}.yaml"
     if not f.exists():
         return []
@@ -95,7 +100,10 @@ def load_decisions(list_name: str, folder: Path | None = None) -> list[dict]:
         d = x.get("date")
         d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
         out.append({"date": d, "ticker": str(x["ticker"]).upper(), "decision": str(x.get("decision") or ""),
-                    "note": str(x.get("note") or ""), "price": x.get("price"), "public": x.get("public") is True})
+                    "note": str(x.get("note") or ""), "revisit": str(x.get("revisit") or ""), "price": x.get("price"),
+                    "currency": str(x.get("currency") or ""), "value": str(x.get("value") or ""),
+                    "value_low": x.get("value_low"), "signal": x.get("signal") or None, "action": str(x.get("action") or ""),
+                    "public": x.get("public") is True})
     return sorted(out, key=lambda x: x["date"], reverse=True)
 
 
@@ -113,3 +121,30 @@ def append_decision(list_name: str, entry: dict, folder: Path | None = None) -> 
     item = {k: v for k, v in entry.items() if v is not None}
     f.write_text(text + yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     return f
+
+
+# which way the price should go for the call to look right: a buy wants it up, a sell or a pass wants it down
+WANTS_UP = {"buy", "add", "hold"}
+WANTS_DOWN = {"sell", "trim", "skip", "wait"}
+
+
+def review(entries: list[dict], now: dict[str, dict]) -> list[dict]:
+    """Each entry with today's figures from `now` (ticker → {price, price_ccy, value, value_low, signal, action}, the
+    list page's rows): how far the price has moved since, and whether that is the way the call wanted ("right",
+    "wrong", or "" for a move under 2%, a review or rule, a different currency or a missing price)."""
+    out = []
+    for e in entries:
+        n = now.get(e["ticker"]) or {}
+        change = None
+        if e.get("price") and n.get("price") and (not e.get("currency") or e["currency"] == n.get("price_ccy")):
+            change = n["price"] / e["price"] - 1
+        verdict = ""
+        if change is not None and abs(change) >= 0.02:
+            if e["decision"] in WANTS_UP:
+                verdict = "right" if change > 0 else "wrong"
+            elif e["decision"] in WANTS_DOWN:
+                verdict = "right" if change < 0 else "wrong"
+        out.append({**e, "now_price": n.get("price"), "now_currency": n.get("price_ccy") or "", "now_value": n.get("value") or "",
+                    "now_value_low": n.get("value_low"), "now_signal": n.get("signal"), "now_action": n.get("action") or "",
+                    "change": change, "verdict": verdict})
+    return out

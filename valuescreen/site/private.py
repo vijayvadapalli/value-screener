@@ -1,7 +1,8 @@
 """The private pages' data, written to web/data-private/ and shown only by the local, private build of the app
 (tools/private_site.sh). Never published: the site that goes to Cloudflare is built from web/data/ alone.
 
-    decisions(list_name, title, rows, entries, cfg)              → decisions/<list>.json: the buy zone with the whole log
+    decisions(list_name, title, rows, entries, cfg, results)     → decisions/<list>.json: the whole log against today's
+                                                                   figures, and the buy zone where the list has one
     research(week, rows, changed, charts, links, weeks)          → research/<date>.json, and research/<date>/<asset>.chart.json
 """
 from __future__ import annotations
@@ -9,6 +10,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from .. import buy_zone as bz
+from .. import kinds
 from .. import research as R
 from . import out, schema
 from .lists import buy_zone
@@ -16,10 +19,22 @@ from .screens import chart_page
 
 
 # ------------------------------------------------------------------------------------------------- decisions
-def decisions(list_name: str, title: str, rows: list[dict], entries: list[dict], cfg: dict, root: Path | None = None) -> Path:
-    """A list's buy zone and review lists with every decision in its log, not only the ones marked public."""
+def now_figures(results: dict[str, dict]) -> dict[str, dict]:
+    """Today's price, value and signal per company, as the list page shows them – what each decision is held against."""
+    return {t: {"price": r["price"], "price_ccy": r["price_ccy"], "value": out.rich(kinds.of(r["model"]).value_cell(r)[0]),
+                "value_low": r.get("v_low"), "signal": r["signal"], "action": r["action"]} for t, r in results.items()}
+
+
+def decisions(list_name: str, title: str, rows: list[dict] | None, entries: list[dict], cfg: dict,
+              results: dict[str, dict] | None = None, root: Path | None = None) -> Path:
+    """Every decision in a list's log, not only the ones marked public, each against today's figures; with the buy
+    zone and review lists where the list has them (`rows`, None otherwise)."""
+    keep = ("date", "ticker", "decision", "note", "revisit", "price", "currency", "value", "value_low", "signal", "action",
+            "now_price", "now_currency", "now_value", "now_value_low", "now_signal", "now_action", "change", "verdict")
+    log = [{k: e[k] for k in keep} for e in bz.review(entries, now_figures(results or {}))]
     page = {"schema": out.SCHEMA_VERSION, "kind": "decisions", "list": list_name, "title": title, "as_of": cfg["as_of"],
-            "file": f"data/private/decisions/{list_name}.yaml", "buy_zone": buy_zone(rows, entries, cfg, private=True)}
+            "file": f"data/private/decisions/{list_name}.yaml", "log": log,
+            "buy_zone": buy_zone(rows, entries, cfg, private=True) if rows is not None else None}
     return out.write(page, f"decisions/{list_name}.json", schema.DecisionsPage, private=True, root=root)
 
 

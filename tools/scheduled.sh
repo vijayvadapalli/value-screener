@@ -3,13 +3,14 @@
 # you can run them by hand the same way:
 #   tools/scheduled.sh daily               Mon–Fri 09:30   prices, price history and the core and watchlist reports,
 #                                                          then the site is published if they all succeeded
-#   tools/scheduled.sh weekly [options]    Sat 08:00       tools/weekly.py (options go to it), which publishes the
+#   tools/scheduled.sh weekly [options]    Sat 10:00       tools/weekly.py (options go to it), which publishes the
 #                                                          site as its last step
-# launchd also starts each job at later slots (daily: hourly to 13:30; weekly: Sat 10:00–14:00, Sun 10:00 and
-# 14:00). A slot runs only if the job has not yet succeeded today (daily) or this week (weekly), the lid is open
-# and Yahoo answers – see tools/ready_to_run.sh; a skipped slot just waits for the next one.
-# Each then deletes the old dated files in output/ (tools/prune_reports.py). The jobs run one at a time
-# (tools/one_at_a_time.sh): one that finds the other running waits for it to finish.
+# launchd also starts each job at later slots (daily: hourly to 13:30; weekly: Sat 12:00, 14:00 and 16:00, Sun 12:00
+# and 14:00). A slot runs only if the job has not yet succeeded today (daily) or this week (weekly), the Mac is fully
+# awake (not asleep or in a background wake) and Yahoo answers – see tools/ready_to_run.sh; a skipped slot just
+# waits for the next one.
+# Each then deletes the old dated files in output/ and keeps the last 30 runs in each log (tools/prune_reports.py).
+# The jobs run one at a time (tools/one_at_a_time.sh): one that finds the other running waits for it to finish.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 job=${1:-}

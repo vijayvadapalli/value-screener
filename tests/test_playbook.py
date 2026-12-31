@@ -214,6 +214,15 @@ def test_previous_run_is_the_latest_earlier_date(tmp_path):
     assert prev["_date"] == "2026-11-01" and prev["AEM"]["margin_of_safety"] == -0.2
 
 
+def test_two_lists_on_one_day_both_keep_their_figures(tmp_path):
+    # core and the watchlist share output/runs.json and run one after the other
+    runs = tmp_path / "runs.json"
+    history.save(runs, dt.date(2026, 11, 1), {"FNV": {"signal": "blue"}, "AEM": {"signal": "red"}})
+    history.save(runs, dt.date(2026, 11, 1), {"AEM": {"signal": "blue"}, "HL": {"signal": "green"}})
+    prev = history.previous(runs, dt.date(2026, 11, 2))
+    assert {t: prev[t]["signal"] for t in ("FNV", "AEM", "HL")} == {"FNV": "blue", "AEM": "blue", "HL": "green"}
+
+
 # ------------------------------------------------------------------------------------------------- reports
 def test_list_page_has_a_summary_row_and_a_page_per_company():
     from valuescreen import wording

@@ -26,7 +26,7 @@ from pathlib import Path
 from . import growth_data, growth_screen, history, loader, longterm, markets, price_chart, pricedb, prices, report
 from . import alerts, buy_zone, etf_holdings, peers, price_cases, research, resource_screen, technicals
 from . import profit_vs_price as pvp
-from .site import lists as site_lists, out as site_out, private as site_private
+from .site import changes as site_changes, lists as site_lists, out as site_out, private as site_private
 from .site.parts import ReportExtras
 from .wording import list_title
 from .engine import etf_lookthrough, ranked, run
@@ -387,9 +387,13 @@ def main(argv=None):
                    f"{len(decisions)} decisions in the log, {sum(d['public'] for d in decisions)} public")
         if not pcharts:
             log.append("buy zone: no price charts, so no support or RSI – run python tools/update_history.py")
-        if not a.out:   # the whole log, for the private build only (web/data-private/); never published
-            site_out.pages(f"decisions {name}", site_private.decisions, name, title, bz_rows, decisions, cfg)
-            log.append(f"private data: web/data-private/decisions/{name}.json (tools/private_site.sh shows it)")
+    elif results and buy_zone.decisions_file(name).exists():   # a decision log on a list without a buy zone
+        decisions = buy_zone.load_decisions(name)
+        log.append(f"{len(decisions)} decisions in the log, {sum(d['public'] for d in decisions)} public")
+    if results and (bz_rows is not None or decisions) and not a.out:
+        # the whole log against today's figures, for the private build only (web/data-private/); never published
+        site_out.pages(f"decisions {name}", site_private.decisions, name, title, bz_rows, decisions, cfg, results)
+        log.append(f"private data: web/data-private/decisions/{name}.json (tools/private_site.sh shows it)")
     if results:
         extras = ReportExtras(previous=previous or {}, tech=tech, lookthroughs=lookthroughs,
                               scenario_grids=report.scenario_grids(vals, grow, cfg), log_lines=log,
@@ -409,6 +413,8 @@ def main(argv=None):
             log.append(f"company files: {max(len(data) - 1, 0)} in {out / a.pages}/, drawn by {out}/assets/vs-company.js")
     files.append(out / "ranked.csv")
     history.save(runs, cfg["as_of"], results)
+    if a.list and not a.out:   # the home page's "what changed", now that this run's figures are saved
+        site_out.pages("what changed", site_changes.write, cfg["as_of"])
     _print_summary(cfg, vals, grow, lookthroughs, log, files)
     return 0
 

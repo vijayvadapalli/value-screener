@@ -23,7 +23,15 @@ everything fits together, what is built and what is next. The rules follow the V
 
 ## The site
 
-The home page links every report:
+The home page opens with **What changed** over the last 7 days, across every list:
+- **Signals and alerts:** each company's signal against its own previous run, and every buy- or sell-zone alert,
+  newest first.
+- **At or near the buy level:** green, cheap but held at blue (with the reason), or within 5% above the buy level –
+  by list, core first.
+- **Results:** out but not yet read into the company file, and due in the next two weeks.
+
+Each list run rewrites it (`web/data/changes.json`, `valuescreen/site/changes.py`). A company in two lists shows once,
+linked to the first. Below it, the home page links every report:
 
 | List | Page |
 |---|---|
@@ -125,7 +133,7 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
 | Job | When | What |
 |---|---|---|
 | `com.valuescreener.daily` | Mon–Fri 09:30 (again hourly to 13:30 if it has not run) | `tools/update.sh core watchlist` (the previous day's closing prices, the price history of these two lists and the research symbols, the two reports with live metal prices and price alerts), then `tools/publish_site.sh` if all of them succeeded |
-| `com.valuescreener.weekly` | Saturday 08:00 (again Sat 10:00–14:00, Sun 10:00 and 14:00) | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page, drafts of new US results, the signal scorecard and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
+| `com.valuescreener.weekly` | Saturday 10:00 (again Sat 12:00, 14:00 and 16:00, Sun 12:00 and 14:00) | `tools/weekly.py`: every list, the screens, the model portfolios, the private research page, drafts of new US results, the signal scorecard and the tests, then publishes (if the tests passed) and writes `output/private/weekly-brief.md` |
 
 - **One at a time:** both share a lock (`tools/one_at_a_time.sh`, `output/.run.lock`). A job that finds the other
   running waits, up to 4 hours; a lock left by a run that died is taken over. A run missed while the Mac slept runs
@@ -138,7 +146,8 @@ Two launchd jobs on this Mac run `tools/scheduled.sh` and keep the site current 
   is not (a failed step is in the brief).
 - **When a job fails:** a Mac notification names the job and its log (set `VS_NO_NOTIFY=1` to stop it).
 - **Logs:** `output/logs/daily.log`, `output/logs/weekly.log`. Each job ends with `tools/prune_reports.py`, which
-  keeps the newest 15 of the dated HTML reports older runs left in `output/` (never the databases or price history).
+  keeps the newest 15 of the dated HTML reports older runs left in `output/` (never the databases or price history)
+  and the last 30 runs in each log.
 - **Price alerts:** each daily run (`--alerts`, `valuescreen/alerts.py`) sends a Mac notification when a company moves
   into or out of its buy zone (start or add), its sell zone, or is cheap but held at blue – and writes it to
   `output/alerts.log`. It compares with the zones recorded at the last daily run (`output/alerts.json`), so a company
@@ -183,7 +192,7 @@ None of these publish the site: after running them, `tools/publish_site.sh` uplo
 Each run writes the list's pages to `web/data/lists/` (`<list>.json` and a file per company) and its working files to
 `output/` (`output/<folder>/` for lists with their own folder): `ranked.csv`, `signals_log.csv` (every run's signals,
 to check later how the signals did) and `runs.json` (each run's key figures, so the next report shows the previous one
-in brackets). None of it is in git. `python tools/signal_scorecard.py` (the weekly job runs it, into the brief) scores
+in brackets; lists that share a folder – core, watchlist, tech, oil – each add their companies to the day's entry). None of it is in git. `python tools/signal_scorecard.py` (the weekly job runs it, into the brief) scores
 every entry into a buy or sell zone in those logs: the return to the latest run against the average of every company
 logged in both runs. Signals younger than a week are left out, and below 90 days of history it says it is a first look.
 
@@ -394,15 +403,20 @@ The core report opens with two lists (`buy_zone:` in `config.yaml`, `valuescreen
 | **Review** | two of the three – the missing one is named |
 
 A list is a prompt to look, not a trade. Record what you decided and why in the private decision log
-(`data/private/decisions/core.yaml`, never committed):
+(`data/private/decisions/<list>.yaml`, never committed), for a company in any list:
 
 ```bash
-python tools/decide.py AEM wait "RSI 34, not oversold yet; support 152 holds"
+python tools/decide.py AEM wait "price already assumes US$4,057 gold" --revisit "a close under $140"
 python tools/decide.py FNV buy "first third at support" --price 181.40 --public
+python tools/decide.py AG rule "Mexican silver mines replace reserves as they mine" --list miners
 ```
 
-Decisions: buy, add, hold, wait, skip, trim, sell, review. Only `--public` entries appear on the published page; the
-whole log is on the private site.
+Decisions: buy, add, hold, wait, skip, trim, sell, review, and rule (a judgement call on how a company is valued).
+Each entry keeps what the screener said that day – price (or `--price`, the price you acted at), value and signal, from
+the list's last run – and what would change your mind (`--revisit`). The private page `/private/decisions/<list>`
+shows every call next to today's price, value and signal, with how far the price has moved since and whether that is
+the way the call wanted. The record is the point: your reasoning at the time, which nothing can rebuild later. Only
+`--public` entries appear on the published page (lists with a buy zone).
 
 ## Private pages (on this Mac only)
 

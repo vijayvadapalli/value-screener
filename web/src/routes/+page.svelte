@@ -1,8 +1,9 @@
-<!-- The home page: what the site is, then every report as a card with its last run and signal split (and, in the
-  private build, the private pages). -->
+<!-- The home page: what the site is, what changed lately, then every report as a card with its last run and signal
+  split (and, in the private build, the private pages). -->
 <script lang="ts">
 	import { SECTIONS } from '#lib/reports.ts';
 	import { day } from '#lib/format.ts';
+	import WhatChanged from '#lib/components/WhatChanged.svelte';
 	import type { PageProps } from './$types';
 	import type { ReportSummary } from './+page.server.ts';
 
@@ -23,6 +24,10 @@
 	analyst targets – and that value is compared with today's share price. Miners are also re-priced to today's metal
 	prices.
 </p>
+
+{#if data.changes}
+	<WhatChanged page={data.changes} />
+{/if}
 
 {#each SECTIONS as section (section.title)}
 	<h2>{section.title}</h2>
@@ -69,7 +74,7 @@
 		{#each data.privatePages.decisions as list (list)}
 			<a class="card" href="/private/decisions/{list}">
 				<strong>Decisions – {list}</strong>
-				<span class="about">The buy zone and review lists with your whole decision log.</span>
+				<span class="about">Every decision you recorded, each against today's price, value and signal.</span>
 			</a>
 		{/each}
 	</div>

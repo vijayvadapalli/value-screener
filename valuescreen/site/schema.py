@@ -893,15 +893,40 @@ class EmbeddedCompany(TypedDict):
 
 # ================================================================================================= private pages
 # Written to web/data-private/ and shown only by the private, local build (tools/private_site.sh); never published.
+class DecisionReview(TypedDict):
+    """One decision with what the screener said then and says today (buy_zone.review)."""
+    date: str
+    ticker: str
+    decision: str                           # buy, add, hold, wait, skip, trim, sell, review, rule
+    note: str                               # why
+    revisit: str                            # what would change your mind
+    price: Optional[float]                  # then: the price acted at, or the last close
+    currency: str
+    value: RichText                         # then: the value as the list showed it ("" in older entries)
+    value_low: Optional[float]
+    signal: Optional[Signal]
+    action: str
+    now_price: Optional[float]              # today, from this run
+    now_currency: str
+    now_value: RichText
+    now_value_low: Optional[float]
+    now_signal: Optional[Signal]
+    now_action: str
+    change: Optional[float]                 # the price since, as a fraction
+    verdict: Literal["right", "wrong", ""]  # the price moved the way the call wanted (2% or more), or not
+
+
 class DecisionsPage(TypedDict):
-    """A list's buy zone with its whole decision log (buy_zone.py), not only the entries marked public."""
+    """A list's whole decision log (buy_zone.py), not only the entries marked public, each against today's figures;
+    with the buy zone and review lists where the list has them."""
     schema: int
     kind: Literal["decisions"]
     list: str
     title: str                              # the list's title
     as_of: str
     file: str                               # the log it reads: data/private/decisions/<list>.yaml
-    buy_zone: BuyZone                       # decisions: every entry, newest first
+    log: List[DecisionReview]               # newest first
+    buy_zone: Optional[BuyZone]             # lists with buy_zone: true (core)
 
 
 class ResearchLevel(TypedDict):
@@ -989,6 +1014,58 @@ class ResearchPage(TypedDict):
     macro: List[MacroNote]
 
 
+# ================================================================================================= what changed
+class ChangeEvent(TypedDict):
+    date: str
+    ticker: str
+    display_ticker: str
+    name: str
+    link: str                               # its company page, or its list's page
+    kind: Literal["signal", "zone"]         # a signal change between runs | a buy- or sell-zone alert alone
+    before: Optional[Signal]                # signal changes only
+    after: Optional[Signal]
+    text: str                               # the zone alert, if any: "buy – start, $17.30 at or below the buy level $18.30"
+    tone: Literal["green", "blue", "red", ""]
+
+
+class NearBuy(TypedDict):
+    ticker: str
+    display_ticker: str
+    name: str
+    link: str
+    list_title: str                         # the first list that has it (core first)
+    status: Literal["green", "held", "near"]   # green | at or below the buy level but held at blue | within 5% above it
+    price: float
+    price_ccy: str
+    buy_level: Optional[float]
+    gap: Optional[float]                    # price ÷ buy level − 1
+    signal: Signal
+    action: str
+    caps: List[str]                         # why it is held at blue
+
+
+class ResultDue(TypedDict):
+    ticker: str
+    display_ticker: str
+    name: str
+    link: str
+    date: str                               # the next results date in the company file
+    overdue: bool                           # out (or due) but not yet read into the file
+    label: str                              # the period the file holds now
+
+
+class ChangesPage(TypedDict):
+    """The top of the home page (changes.py): web/data/changes.json, rewritten after every list run."""
+    schema: int
+    kind: Literal["changes"]
+    as_of: str
+    since: str                              # events from this date on
+    window_days: int
+    events: List[ChangeEvent]               # newest first
+    near_buy: List[NearBuy]                 # by list (core first), then green, held, near; cheapest first
+    results: List[ResultDue]                # overdue first, then by date
+
+
 # Every page type, for tools/site_types.py and the tests.
 PAGES = (ListPage, CompanyPage, PriceChart, UsScreenPage, UsCompanyPage, MinersScreenPage, ModelPortfolioPage,
-         EmbeddedCompany, DecisionsPage, ResearchPage)
+         EmbeddedCompany, DecisionsPage, ResearchPage, ChangesPage)

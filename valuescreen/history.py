@@ -24,6 +24,9 @@ def save(path: Path, as_of, results: dict):
         runs = json.loads(path.read_text()) if path.exists() else {}
     except (OSError, ValueError):
         runs = {}
-    runs[as_of.isoformat()] = {t: {k: r.get(k) for k in KEYS if isinstance(r.get(k), (int, float, str, type(None)))}
-                               for t, r in results.items()}
+    # merged into the day's entry: lists sharing a folder (core, watchlist, tech, oil) each add their companies
+    # rather than replace the list that ran before them
+    day = runs.setdefault(as_of.isoformat(), {})
+    day.update({t: {k: r.get(k) for k in KEYS if isinstance(r.get(k), (int, float, str, type(None)))}
+                for t, r in results.items()})
     path.write_text(json.dumps(runs, indent=1, sort_keys=True))

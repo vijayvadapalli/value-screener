@@ -1,9 +1,9 @@
-// The home page: every report with the date of its last run and how its companies split by signal – and, in the
-// private build only, the private pages.
+// The home page: what changed lately (changes.json), every report with the date of its last run and how its
+// companies split by signal – and, in the private build only, the private pages.
 
 import { PRIVATE_DIR, hasPage, listPrivate, readPage } from '#lib/server/data.ts';
 import { SECTIONS } from '#lib/reports.ts';
-import type { SignalCounts } from '#lib/types.ts';
+import type { ChangesPage, SignalCounts } from '#lib/types.ts';
 import type { PageServerLoad } from './$types';
 
 export interface ReportSummary {
@@ -41,5 +41,6 @@ export const load: PageServerLoad = () => {
 	const privatePages = PRIVATE_DIR
 		? { research: listPrivate('research').reverse(), decisions: listPrivate('decisions') }
 		: null;
-	return { summaries, privatePages };
+	const changes = hasPage('changes.json') ? readPage<ChangesPage>('changes.json') : null;
+	return { summaries, changes, privatePages };
 };
